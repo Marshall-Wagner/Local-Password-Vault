@@ -3,106 +3,106 @@
 An offline password manager for Windows and Android. Your passwords are stored in a single
 encrypted file on your device. Nothing is ever sent over the network.
 
-- **Encrypted at rest:** AES-256-GCM, with a key derived from your master password using Argon2id.
+- Encrypted at rest: AES-256-GCM, with a key derived from your master password using Argon2id.
   The Windows and Android apps use the same vault file format, so one vault opens on both.
-- **Password generator:** random passwords of 15–64 characters from the OS's secure random source.
-- **2FA codes:** works as your authenticator app. Store a site's two-factor key and the app shows the
+- Password generator: random passwords of 15-64 characters from the OS's secure random source.
+- 2FA codes: works as your authenticator app. Store a site's two-factor key and the app shows the
   current 6-digit code (TOTP), like Google Authenticator or Authy.
-- **Import:** Proton Pass exports (ZIP, PGP-encrypted, JSON or CSV), Bitwarden (including password-protected
-  `.json` exports), Chrome/Edge, Firefox, LastPass, 1Password and KeePass CSVs, plus archives (`.zip`,
-  `.tar`, `.tar.gz`, `.tgz`, `.gz`, `.bz2`, `.xz`).
-- **Strength analysis:** entropy for every stored password, plus a security report that flags weak,
+- Import: Proton Pass exports (ZIP, PGP-encrypted, JSON or CSV), Bitwarden (including password-protected
+  .json exports), Chrome/Edge, Firefox, LastPass, 1Password and KeePass CSVs, plus archives (.zip,
+  .tar, .tar.gz, .tgz, .gz, .bz2, .xz).
+- Strength analysis: entropy for every stored password, plus a security report that flags weak,
   reused and pattern-based passwords.
-- **Quick unlock with a PIN:** a 4–6 digit PIN unlocks the vault again after it auto-locks. The master
+- Quick unlock with a PIN: a 4-6 digit PIN unlocks the vault again after it auto-locks. The master
   password is still needed when the app starts. See [Quick unlock with a PIN](#quick-unlock-with-a-pin).
-- **Export and backup:** encrypted exports that Bitwarden or Proton Pass can import (and this app too), or
+- Export and backup: encrypted exports that Bitwarden or Proton Pass can import (and this app too), or
   an unencrypted CSV or JSON. See [Export and backup](#export-and-backup).
-- **Android extras:** autofill in other apps and browsers. See [Android app](#android-app).
-- **Browser extension:** fill logins and 2FA codes in Firefox, Chrome, Edge or Opera (also Opera GX and
+- Android extras: autofill in other apps and browsers. See [Android app](#android-app).
+- Browser extension: fill logins and 2FA codes in Firefox, Chrome, Edge or Opera (also Opera GX and
   Brave) on Windows, and save new ones, straight from the same vault. See
   [Browser extension](#browser-extension).
 
 ## Getting started
 
-1. Double-click **`Local Password Vault.exe`**. It is a single self-contained program, so no
+1. Double-click Local Password Vault.exe. It is a single self-contained program, so no
    Python or anything else needs to be installed. You can also run from source with
-   `Launch Password Vault.bat`.
-2. Choose a master password. It must be at least 12 characters and rated *Fair* or better.
-   **It cannot be recovered.** If you forget it, the vault is unreadable.
-3. Your vault is saved to `data\vault.lpv` in the same folder as the exe.
+   Launch Password Vault.bat.
+2. Choose a master password. It must be at least 12 characters and rated Fair or better.
+   It cannot be recovered. If you forget it, the vault is unreadable.
+3. Your vault is saved to data\vault.lpv in the same folder as the exe.
 
 ### Where the vault is stored
 
-- The default is a `data\` folder next to the `.exe`. Keep them together and the whole folder
+- The default is a data\ folder next to the .exe. Keep them together and the whole folder
   is portable, for example on a USB stick.
 - If the exe is in a folder you can't write to, such as Program Files, the vault goes to
-  `%APPDATA%\Local Password Vault\vault.lpv` instead.
+  %APPDATA%\Local Password Vault\vault.lpv instead.
 - The app remembers the last vault you unlocked, so it still opens the right one if you move
   the exe or create a shortcut. Only the file path is remembered, in
-  `%APPDATA%\Local Password Vault\config.json`.
-- To switch vaults, use *Open another vault...* or *New vault file...* on the unlock screen,
-  or start the app with `"Local Password Vault.exe" --vault D:\path\to\vault.lpv`.
+  %APPDATA%\Local Password Vault\config.json.
+- To switch vaults, use Open another vault... or New vault file... on the unlock screen,
+  or start the app with "Local Password Vault.exe" --vault D:\path\to\vault.lpv.
 
 ### Building the .exe yourself
 
-Double-click **`build_exe.bat`**. It:
+Double-click build_exe.bat. It:
 
-1. sets up `.venv`;
-2. installs PyInstaller and the libraries in `requirements.txt` (cryptography; Pillow and zxing-cpp
+1. sets up .venv;
+2. installs PyInstaller and the libraries in requirements.txt (cryptography; Pillow and zxing-cpp
    for reading QR codes);
 3. runs the tests;
-4. builds `Local Password Vault.exe` (about 23 MB) into this folder;
+4. builds Local Password Vault.exe (about 23 MB) into this folder;
 5. finishes with a self-test that creates, encrypts and unlocks a throwaway vault using the
    built exe, and reads a QR code;
 6. packages the browser extension (see [Browser extension](#browser-extension)).
 
-Rebuild after changing any code. The icon is generated by `packaging\make_icon.py`.
+Rebuild after changing any code. The icon is generated by packaging\make_icon.py.
 
 The exe isn't code-signed, so Windows SmartScreen may warn you if you copy it to another PC
-through a download or email. Click *More info → Run anyway*. Some antivirus products also
+through a download or email. Click More info > Run anyway. Some antivirus products also
 flag PyInstaller-built programs by mistake.
 
-**Backups:** copy `data\vault.lpv` somewhere safe (a USB stick or cloud drive). The copy is
+Backups: copy data\vault.lpv somewhere safe (a USB stick or cloud drive). The copy is
 encrypted, so it is safe to store anywhere. Every save also keeps the previous version as
-`vault.lpv.bak`.
+vault.lpv.bak.
 
 ## Importing your Proton Pass passwords
 
-1. In Proton Pass, go to **Settings → Export**.
+1. In Proton Pass, go to Settings > Export.
 2. Choose a format:
-   - **PGP-encrypted (recommended):** the export stays encrypted on disk, and you enter its
+   - PGP-encrypted (recommended): the export stays encrypted on disk, and you enter its
      passphrase when importing. The app decrypts it by itself, in memory. (For unusual PGP files it
      can't read, it uses GnuPG if installed: included with Git for Windows, or
      [Gpg4win](https://gpg4win.org).)
-   - **ZIP (JSON):** the most complete format. It includes custom fields, cards, identities,
+   - ZIP (JSON): the most complete format. It includes custom fields, cards, identities,
      aliases and trashed items.
-   - **CSV:** works too, but loses custom fields and doesn't mark trashed items.
-3. In this app, go to **File → Import passwords / archive...** (Ctrl+I) and pick the exported
-   `.zip`, `.pgp`, `.json` or `.csv` file.
-4. Check the preview, then click **Import**. Each Proton vault becomes a folder; trashed items
-   go into a folder like `Personal (Trash)`. Items already in your vault are skipped.
+   - CSV: works too, but loses custom fields and doesn't mark trashed items.
+3. In this app, go to File > Import passwords / archive... (Ctrl+I) and pick the exported
+   .zip, .pgp, .json or .csv file.
+4. Check the preview, then click Import. Each Proton vault becomes a folder; trashed items
+   go into a folder like Personal (Trash). Items already in your vault are skipped.
 5. If the export was not encrypted, the app offers to delete it afterwards. Also empty the
    Recycle Bin and delete any other copies, for example in Downloads.
 
 Passkeys can't be exported from Proton Pass, so they are not imported. The passwords for
 those logins are.
 
-Archives are read **in memory**, so exports inside a ZIP or TAR are never extracted to disk.
-Nested archives and legacy password-protected ZIPs are supported. AES-encrypted ZIPs, `.7z`
-and `.rar` are not; extract those with 7-Zip first.
+Archives are read in memory, so exports inside a ZIP or TAR are never extracted to disk.
+Nested archives and legacy password-protected ZIPs are supported. AES-encrypted ZIPs, .7z
+and .rar are not; extract those with 7-Zip first.
 
 ### Importing from Bitwarden
 
-In Bitwarden, go to **Tools → Export vault** and choose one of these:
+In Bitwarden, go to Tools > Export vault and choose one of these:
 
-- **`.json (Encrypted)` with "Password protected":** you choose a file password, and the export stays
+- .json (Encrypted) with "Password protected": you choose a file password, and the export stays
   encrypted on disk. When importing, this app asks for that password. Both of Bitwarden's key
   settings work: PBKDF2-SHA256 and Argon2id.
-- **`.json` or `.csv`:** unencrypted. Delete the file after importing.
+- .json or .csv: unencrypted. Delete the file after importing.
 
-Exports made with **"Account restricted"** can't be imported. They are locked with your Bitwarden
+Exports made with "Account restricted" can't be imported. They are locked with your Bitwarden
 account key, which only Bitwarden can unlock, and the app explains this if you try. Export again
-with *Password protected* instead.
+with Password protected instead.
 
 The password-protected format follows Bitwarden's published design: PBKDF2 or Argon2id, then
 AES-256-CBC with HMAC-SHA256. It is tested with files made to that design, but not yet with an
@@ -110,51 +110,51 @@ export made by Bitwarden itself.
 
 ## Export and backup
 
-**Windows:** **File → Export / backup...** (Ctrl+E). **Android:** **More → Export / backup**.
+Windows: File > Export / backup... (Ctrl+E). Android: More > Export / backup.
 
-**Encrypted export:** protected by a passphrase you choose (asked twice, together with your master
+Encrypted export: protected by a passphrase you choose (asked twice, together with your master
 password; it must differ from the master password, because an export can be guessed at much faster than
 the vault). Both kinds import back into this app on Windows and Android, so either also works as a backup.
 
-- **Encrypted .json (for Bitwarden):** Bitwarden's own *password protected* export (Argon2id, then
-  AES-256-CBC with HMAC-SHA256). In Bitwarden, import it as *Bitwarden (json)*. It keeps folders, notes,
+- Encrypted .json (for Bitwarden): Bitwarden's own password protected export (Argon2id, then
+  AES-256-CBC with HMAC-SHA256). In Bitwarden, import it as Bitwarden (json). It keeps folders, notes,
   extra fields, 2FA keys, web addresses and password history. An item with both a username and an email
-  gets the email as a field named *Email* (Bitwarden logins have one username box).
-- **PGP .zip (for Proton Pass):** Proton Pass's own encrypted export, `Proton Pass/data.pgp` in a ZIP
+  gets the email as a field named Email (Bitwarden logins have one username box).
+- PGP .zip (for Proton Pass): Proton Pass's own encrypted export, Proton Pass/data.pgp in a ZIP
   (OpenPGP: AES-256, iterated and salted SHA-256, integrity-protected), so any PGP program such as GnuPG
-  or Kleopatra can open it too. In Proton Pass, import it as *Proton Pass*. Each folder becomes a Proton
+  or Kleopatra can open it too. In Proton Pass, import it as Proton Pass. Each folder becomes a Proton
   vault. Proton Pass has no password history, and cards, identities and other items become notes with
   their details as extra fields.
 
 Neither format has been tried in Bitwarden or Proton Pass themselves yet: they follow those apps'
 published formats (Proton Pass's from its open-source code), and the PGP files are checked with GnuPG.
 
-**Unencrypted export:**
+Unencrypted export:
 
-- **CSV or JSON:** for moving to another password manager. These files contain every
+- CSV or JSON: for moving to another password manager. These files contain every
   password in plain text, so the app asks for your master password first. Delete them when you're done.
-  - **CSV** has the columns `name, url, username, email, password, note, totp, folder, type`, which most
+  - CSV has the columns name, url, username, email, password, note, totp, folder, type, which most
     password managers can import.
-  - **JSON** keeps everything, including extra fields and password history.
+  - JSON keeps everything, including extra fields and password history.
 
   Both import back into this app on either platform, and both apps write the same formats.
 
-**Moving between computers:** to use the same vault on another Windows PC, copy the vault file
-(`data\vault.lpv`) and choose **Open another vault...** on that PC's unlock screen. To add one vault's
-items to another vault, export *Encrypted .json (for Bitwarden)* and import it there; the import preview
+Moving between computers: to use the same vault on another Windows PC, copy the vault file
+(data\vault.lpv) and choose Open another vault... on that PC's unlock screen. To add one vault's
+items to another vault, export Encrypted .json (for Bitwarden) and import it there; the import preview
 skips items that are already in the vault.
 
 ## Password generator
 
-Open it with **Tools → Password generator** (Ctrl+G), or the *Generate...* button when editing
+Open it with Tools > Password generator (Ctrl+G), or the Generate... button when editing
 an item. You can choose:
 
 - the length, from 15 to 64 characters;
 - which character types to use: upper/lowercase letters, digits and an editable symbol set;
-- whether to avoid look-alike characters (`I l 1 | O 0 o`).
+- whether to avoid look-alike characters (I l 1 | O 0 o).
 
 At least one character from each selected type is guaranteed. The generator shows the exact
-entropy of the result: length × log2(alphabet size).
+entropy of the result: length x log2(alphabet size).
 
 ## Two-factor (2FA) codes
 
@@ -162,37 +162,37 @@ The vault can be your authenticator app. It makes the 6-digit codes that sites s
 Google, Microsoft and Discord ask for after your password. These are time-based one-time
 passwords (TOTP, RFC 6238), the same standard Google Authenticator and Authy use.
 
-**Setting it up for a site:**
+Setting it up for a site:
 
-1. On the website, turn on two-factor authentication and choose **Authenticator app**. It shows a
+1. On the website, turn on two-factor authentication and choose Authenticator app. It shows a
    QR code.
-2. Add the key to the site's item in the vault (**Edit**, then the 2FA field):
-   - **Windows:** while the website shows the QR code, click **Read the QR code: From screen**. The app
+2. Add the key to the site's item in the vault (Edit, then the 2FA field):
+   - Windows: while the website shows the QR code, click Read the QR code: From screen. The app
      hides its own windows for a moment, finds the QR code anywhere on your screen(s), and fills in the
-     key. **Copied picture** reads a screenshot you copied (Windows+Shift+S), and **Picture file...** a
-     saved image. You can also click the site's *"Can't scan the QR code?"* link and paste the key it
-     shows (for example `JBSW Y3DP EHPK 3PXP`), or an `otpauth://` link.
-   - **Android:** tap **Scan QR code** and photograph the QR code on your PC screen, or take a
-     screenshot of it on the phone and tap **From screenshot**. You can also paste the key.
+     key. Copied picture reads a screenshot you copied (Windows+Shift+S), and Picture file... a
+     saved image. You can also click the site's "Can't scan the QR code?" link and paste the key it
+     shows (for example JBSW Y3DP EHPK 3PXP), or an otpauth:// link.
+   - Android: tap Scan QR code and photograph the QR code on your PC screen, or take a
+     screenshot of it on the phone and tap From screenshot. You can also paste the key.
 
    A new item also gets its title and username from the QR code if you haven't typed them yet. The
    screen picture is only searched in memory; it's never saved.
 3. The editor shows the current code. Enter it on the website to finish turning on 2FA.
 
-**Using it:**
+Using it:
 
-- **Windows:** the item's details show the current code and a countdown to the next one. Click **Copy**,
-  or use **Copy 2FA code** on the toolbar or **Ctrl+O**.
-- **Android:** the item shows a large code with a countdown ring and a Copy button. When autofill fills
+- Windows: the item's details show the current code and a countdown to the next one. Click Copy,
+  or use Copy 2FA code on the toolbar or Ctrl+O.
+- Android: the item shows a large code with a countdown ring and a Copy button. When autofill fills
   a login, the code is copied for you, so you can paste it on the next page. Apps and browsers that
   offer their code box to autofill (for example Chrome) get it filled directly.
 
 Codes are made on your device from the stored key and the clock, with nothing sent anywhere. Keep
 your device's clock set automatically, because codes depend on the correct time. SHA-1, SHA-256 and
-SHA-512 keys, 6–10 digit codes, custom periods and Steam Guard (`steam://` keys) are supported.
+SHA-512 keys, 6-10 digit codes, custom periods and Steam Guard (steam:// keys) are supported.
 2FA keys imported from Proton Pass or Bitwarden work straight away.
 
-**Keep a backup.** Once a site's 2FA is tied to this vault, losing the vault means using the site's
+Keep a backup. Once a site's 2FA is tied to this vault, losing the vault means using the site's
 recovery codes. Save those codes when you turn 2FA on; the item's Notes are a good place for them.
 Also back up the vault file itself.
 
@@ -202,24 +202,24 @@ Every password gets two numbers:
 
 | Measure | Meaning |
 |---|---|
-| **Charset entropy** | `length × log2(pool)`, where the pool is the size of the character classes used (a–z 26, A–Z 26, 0–9 10, symbols 33). This is the textbook figure, and it assumes every character was chosen at random. |
-| **Effective entropy** | A pattern-aware estimate. The password is split into the cheapest set of guessable pieces: common passwords, dictionary words (including capitalisation, leetspeak like `P@ssw0rd`, and reversed words), the item's own site or username, sequences (`abc`, `1234`), keyboard walks (`qwerty`), repeats and years. The rest is costed as random characters. |
+| Charset entropy | length x log2(pool), where the pool is the size of the character classes used (a-z 26, A-Z 26, 0-9 10, symbols 33). This is the textbook figure, and it assumes every character was chosen at random. |
+| Effective entropy | A pattern-aware estimate. The password is split into the cheapest set of guessable pieces: common passwords, dictionary words (including capitalisation, leetspeak like P@ssw0rd, and reversed words), the item's own site or username, sequences (abc, 1234), keyboard walks (qwerty), repeats and years. The rest is costed as random characters. |
 
 The rating uses the effective figure:
 
 | Rating | Effective bits |
 |---|---|
 | Very Weak | under 28 |
-| Weak | 28–35 |
-| Fair | 36–59 |
-| Strong | 60–79 |
+| Weak | 28-35 |
+| Fair | 36-59 |
+| Strong | 60-79 |
 | Very Strong | 80 or more |
 
-The two figures can differ a lot. For example, `P@ssw0rd2024!` has 85 bits of charset entropy
+The two figures can differ a lot. For example, P@ssw0rd2024! has 85 bits of charset entropy
 but only about 20 effective bits.
 
 The main list shows each item's strength, and weak items are highlighted in red. To see the
-full report, open **Tools → Password security report** (Ctrl+R). It shows:
+full report, open Tools > Password security report (Ctrl+R). It shows:
 
 - a vault health score;
 - counts for each rating;
@@ -231,23 +231,23 @@ Double-click an item in the report to edit it.
 
 ### Password checker (no vault needed)
 
-Click **Open password checker** on the launch screen to test any password before you have a vault. Inside
-the app it's also on the toolbar (**Check password**), under **Tools → Password checker...**, and on
-**Ctrl+P**. On the create-vault screen, **Check in detail...** opens it with the master password you're
+Click Open password checker on the launch screen to test any password before you have a vault. Inside
+the app it's also on the toolbar (Check password), under Tools > Password checker..., and on
+Ctrl+P. On the create-vault screen, Check in detail... opens it with the master password you're
 typing.
 
-Type or paste a password and it updates live. The optional *Site or username* field helps it spot
+Type or paste a password and it updates live. The optional Site or username field helps it spot
 passwords that contain the site's name or your username. There are two tabs:
 
-- **Strength and entropy** shows:
+- Strength and entropy shows:
   - length, character pool and the number of possible passwords;
   - charset and effective entropy;
   - the rating, the guessable parts it found, and tips.
-  - **If this were your vault's master password:** how long guessing it would take against a stolen
+  - If this were your vault's master password: how long guessing it would take against a stolen
     vault file. Each guess must run Argon2id with 256 MiB of memory. The app times one guess on your
     PC (about 0.2 s) and also estimates the time for an average graphics card (RTX 4060) and a
-    cracking rig (8 × RTX 5090).
-- **Brute-force time on typical hardware** is the same calculator as the per-item window: choose the
+    cracking rig (8 x RTX 5090).
+- Brute-force time on typical hardware is the same calculator as the per-item window: choose the
   hardware and how the site stores passwords, and see the times for that choice. Your own benchmarks
   appear in the hardware list too.
 
@@ -256,24 +256,24 @@ and the fields are cleared when the window closes.
 
 ### Brute-force time on typical hardware
 
-Click an item, then click **Brute-force time on typical hardware...** under its strength meter.
-You can also right-click the item, use **Item → Estimate brute-force time...** (Ctrl+T), or use
+Click an item, then click Brute-force time on typical hardware... under its strength meter.
+You can also right-click the item, use Item > Estimate brute-force time... (Ctrl+T), or use
 the button in the security report.
 
-The window shows how long it would take, **on average**, to guess the password by trying
+The window shows how long it would take, on average, to guess the password by trying
 combinations. Pick:
 
-- **The attacker's hardware.** Choose a typical setup or a specific graphics card:
-  - **Typical setups:** an average home PC (one RTX 4060, 2023), a high-end gaming PC (one
-    RTX 5090, 2025), a cracking rig (8 × RTX 5090), or a large cluster (100 × RTX 5090).
-  - **Individual cards:** GTX 1080 Ti (2017), Tesla V100 (2017), RTX 2080 Ti (2018), Radeon VII
+- The attacker's hardware. Choose a typical setup or a specific graphics card:
+  - Typical setups: an average home PC (one RTX 4060, 2023), a high-end gaming PC (one
+    RTX 5090, 2025), a cracking rig (8 x RTX 5090), or a large cluster (100 x RTX 5090).
+  - Individual cards: GTX 1080 Ti (2017), Tesla V100 (2017), RTX 2080 Ti (2018), Radeon VII
     (2019), RTX 3090 (2020), RTX 4090 (2022) and RTX 5060 Ti (2025).
-- **What protects the password.** Websites store passwords with a fast hash (MD5, the worst
+- What protects the password. Websites store passwords with a fast hash (MD5, the worst
   case), SHA-256, PBKDF2 (600,000 rounds) or bcrypt (cost 10). Your own vault file protects its
-  master password with **Argon2id (this vault)**, which is also in the list.
-  - Argon2id is *memory-hard*: each guess with this vault's settings (256 MiB, 4 passes) pushes
+  master password with Argon2id (this vault), which is also in the list.
+  - Argon2id is memory-hard: each guess with this vault's settings (256 MiB, 4 passes) pushes
     about 3.2 GB through the graphics card's memory.
-  - So its speed is estimated from each card's published memory bandwidth (bandwidth ÷ 3.2 GB).
+  - So its speed is estimated from each card's published memory bandwidth (bandwidth / 3.2 GB).
     This is the best case for the attacker, so the times err on the safe side.
   - Example: an RTX 4060 manages about 84 guesses per second, and an RTX 5090 about 560. Your own
     processor is measured directly: about 5 guesses per second.
@@ -281,14 +281,14 @@ combinations. Pick:
 It shows these estimates for the hardware and protection you picked (change either and the
 figures update):
 
-- **Average time:** half of all combinations tried.
-- **Worst case:** every combination tried.
-- **Smart attacker:** an attacker who tries common passwords, words and patterns first. This
+- Average time: half of all combinations tried.
+- Worst case: every combination tried.
+- Smart attacker: an attacker who tries common passwords, words and patterns first. This
   is the figure that matters for passwords people make up. A random password has no patterns
   to exploit, so for it this is the same as brute force, and the app says so.
-- **Online:** guessing through the website's login form.
+- Online: guessing through the website's login form.
 
-Guessing speeds are published per-card `hashcat -b` results; benchmarks of multi-card rigs are
+Guessing speeds are published per-card hashcat -b results; benchmarks of multi-card rigs are
 divided by the number of cards:
 
 | Card (year) | MD5 per second | SHA-256 per second | bcrypt per second (cost 5) | hashcat | Source |
@@ -305,25 +305,25 @@ divided by the number of cards:
 
 Notes on the figures:
 
-- **Conversion to real website settings.** hashcat benchmarks bcrypt at cost 5 and PBKDF2 at 999
-  rounds. The app converts these to the settings websites use: cost 10 (32× the work) and 600,000
-  rounds (600× the work).
-- **Missing PBKDF2 figures.** Only the Tesla V100, RTX 2080 Ti and RTX 4090 benchmarks include
+- Conversion to real website settings. hashcat benchmarks bcrypt at cost 5 and PBKDF2 at 999
+  rounds. The app converts these to the settings websites use: cost 10 (32x the work) and 600,000
+  rounds (600x the work).
+- Missing PBKDF2 figures. Only the Tesla V100, RTX 2080 Ti and RTX 4090 benchmarks include
   PBKDF2-SHA256. For the other cards, it's estimated from the card's own SHA-256 speed. The app marks
-  any estimated value with `~`.
-- **Accuracy.** Different hashcat versions were used, so treat the numbers as estimates.
+  any estimated value with ~.
+- Accuracy. Different hashcat versions were used, so treat the numbers as estimates.
 
 #### Adding your own graphics card
 
-hashcat's *benchmark mode* (`-b`) only measures speed; it doesn't crack anything.
+hashcat's benchmark mode (-b) only measures speed; it doesn't crack anything.
 
-1. **Download hashcat.** Get it from the official site, [hashcat.net](https://hashcat.net/hashcat/),
-   and extract the `.7z` archive with [7-Zip](https://www.7-zip.org/). Keep your graphics
+1. Download hashcat. Get it from the official site, [hashcat.net](https://hashcat.net/hashcat/),
+   and extract the .7z archive with [7-Zip](https://www.7-zip.org/). Keep your graphics
    driver up to date. On NVIDIA cards, hashcat may warn about a missing CUDA toolkit; it
    still runs (using OpenCL), or you can install the CUDA Toolkit for the fastest results.
-2. **Open PowerShell in that folder.** Shift + right-click inside the folder and choose
-   **Open PowerShell window here** (or **Open in Terminal**).
-3. **Run the benchmark** for the four hash types the app compares. It runs your GPU at full
+2. Open PowerShell in that folder. Shift + right-click inside the folder and choose
+   Open PowerShell window here (or Open in Terminal).
+3. Run the benchmark for the four hash types the app compares. It runs your GPU at full
    load for a few minutes:
 
    ```powershell
@@ -332,85 +332,85 @@ hashcat's *benchmark mode* (`-b`) only measures speed; it doesn't crack anything
 
    The modes are MD5 (0), SHA-256 (1400), PBKDF2-HMAC-SHA256 (10900) and bcrypt (3200). In
    the older Command Prompt, run this instead:
-   `for %m in (0 1400 10900 3200) do hashcat.exe -b -m %m >> benchmark.txt`
-4. **Add it to the app.** In the brute-force window, click **Add my benchmark...** and load
-   `benchmark.txt`, or paste hashcat's output.
+   for %m in (0 1400 10900 3200) do hashcat.exe -b -m %m >> benchmark.txt
+4. Add it to the app. In the brute-force window, click Add my benchmark... and load
+   benchmark.txt, or paste hashcat's output.
    - The app reads the GPU name and speeds.
    - It converts hashcat's light benchmark settings (bcrypt cost 5, PBKDF2 999 rounds) to the
      ones websites use (cost 10, 600,000 rounds).
    - Your card then appears as its own hardware choice.
 
 The same window has copy-able instructions. Custom profiles are saved in
-`%APPDATA%\Local Password Vault\config.json`, and you can remove one with **Remove**.
+%APPDATA%\Local Password Vault\config.json, and you can remove one with Remove.
 
 ## Appearance and customisation
 
-Open **View → Appearance...** (Ctrl+,), or click *Appearance...* on the unlock screen.
-Changes preview live; *Cancel* undoes them.
+Open View > Appearance... (Ctrl+,), or click Appearance... on the unlock screen.
+Changes preview live; Cancel undoes them.
 
-- **Theme:**
-  - The default is *Midnight*, a dark theme with a navy-blue background.
-  - *Follow Windows* switches automatically when you change Windows' light/dark setting.
-  - The other choices are *Light*, *Dark*, *Sepia* and *High contrast*.
+- Theme:
+  - The default is Midnight, a dark theme with a navy-blue background.
+  - Follow Windows switches automatically when you change Windows' light/dark setting.
+  - The other choices are Light, Dark, Sepia and High contrast.
   - Title bars match the theme, using a dark title bar on Windows 10/11 and a tinted one on
     Windows 11.
-  - For a quick switch, use **View → Theme**.
-- **Accent colour:** eight presets, any custom colour, or the theme's own. It is used for
+  - For a quick switch, use View > Theme.
+- Accent colour: eight presets, any custom colour, or the theme's own. It is used for
   buttons, selection, focus outlines and checkboxes.
-- **Background:** ten presets (Navy, Charcoal, Black, Forest, Plum, Purple, Slate, Light grey,
+- Background: ten presets (Navy, Charcoal, Black, Forest, Plum, Purple, Slate, Light grey,
   Warm white, Pale blue), any custom colour, or the theme's own.
   - Panels, input fields, borders, text and the strength colours are derived from the
     background automatically.
   - They're checked to stay readable (WCAG contrast 4.5:1 or better) on any background, and
     tests verify this across 61 colours and all five themes.
-- **Fonts:** the interface font and size, plus a separate font and size for passwords
-  (monospace fonts only, so look-alike characters such as `Il1|O0o` stay distinguishable).
-  - The defaults are *Segoe UI Variable Text* at 10 pt for the interface and *Cascadia Mono*
+- Fonts: the interface font and size, plus a separate font and size for passwords
+  (monospace fonts only, so look-alike characters such as Il1|O0o stay distinguishable).
+  - The defaults are Segoe UI Variable Text at 10 pt for the interface and Cascadia Mono
     at 11 pt for passwords.
-  - Where those aren't installed (e.g. Windows 10), the app uses *Segoe UI* and *Consolas*.
+  - Where those aren't installed (e.g. Windows 10), the app uses Segoe UI and Consolas.
   - Cascadia Mono is used rather than Cascadia Code because Code's ligatures can merge
-    characters like `!=` into one symbol.
+    characters like != into one symbol.
   - Every part of the app uses these two fonts: the interface font (bold or larger for headings)
     and the password font for passwords, the generator and benchmark text. A test opens every
     window and checks this. Windows' own dialogs (file pickers, message boxes, the colour picker)
     and title bars use Windows' system font.
-  **Ctrl +**, **Ctrl -** and **Ctrl 0** make all text bigger, smaller or the default size.
-- **Item list:** row spacing (compact, normal or comfortable), which columns to show, whether
+  Ctrl +, Ctrl - and Ctrl 0 make all text bigger, smaller or the default size.
+- Item list: row spacing (compact, normal or comfortable), which columns to show, whether
   weak passwords are shown in colour, and striped rows.
 
 The app also remembers its window size and position (including whether it was maximized).
-Under **File → Security settings** you can choose to lock the vault whenever the window is
+Under File > Security settings you can choose to lock the vault whenever the window is
 minimized.
 
-Appearance preferences are stored in `%APPDATA%\Local Password Vault\config.json`. That file
+Appearance preferences are stored in %APPDATA%\Local Password Vault\config.json. That file
 contains no secrets, so the unlock screen can use your theme before you unlock.
 
 ## Quick unlock with a PIN
 
-You can unlock with a 4–6 digit PIN instead of typing the master password every time the vault
+You can unlock with a 4-6 digit PIN instead of typing the master password every time the vault
 auto-locks. This works like Bitwarden's and Proton Pass's PIN unlock.
 
-- **Turning it on:** on Windows, use **File → Security settings → Set PIN...**; on Android, use
-  **Settings → Unlock with a PIN**. Obvious PINs such as `1111` or `1234` are refused.
-- **When it works:** after you've unlocked with the master password once, the PIN unlocks the vault
-  whenever it locks: auto-lock, the Lock button, or (Android) leaving the app. *Use master password
-  instead* is always there.
-- **When the master password is needed:**
+- Turning it on: on Windows, use File > Security settings > Set PIN...; on Android, use
+  Settings > Unlock with a PIN. Obvious PINs such as 1111 or 1234 are refused.
+- When it works: after you've unlocked with the master password once, the PIN unlocks the vault
+  whenever it locks: auto-lock, the Lock button, or (Android) leaving the app. Use master password
+  instead is always there.
+- When the master password is needed:
   - when the app starts (Windows) or after the app is closed or the phone restarts (Android);
-  - after **5 wrong PINs**.
-- **Android option, *Keep PIN unlock after the app restarts*:** keeps the PIN working across
+  - after 5 wrong PINs.
+- Android option, Keep PIN unlock after the app restarts: keeps the PIN working across
   restarts. The data it needs is protected by the phone's hardware key store, so a copy of the app's
   files taken off the phone is useless. But for someone holding your phone, the vault there is then
   only as strong as the PIN. Leave it off if that worries you.
 
-**How it's protected:**
+How it's protected:
 
-- While the app is open, the vault key is kept only **encrypted with a key derived from the PIN**
+- While the app is open, the vault key is kept only encrypted with a key derived from the PIN
   (Argon2id, 64 MiB). The plain key is wiped when the vault locks.
-- The PIN itself is stored only **encrypted with the vault key**, in `config.json` on Windows or in
+- The PIN itself is stored only encrypted with the vault key, in config.json on Windows or in
   the app's private storage on Android. That way it can be set up again after the next master-password
   unlock, and it can't be read without the master password.
-- The vault file never changes: it is still protected only by your master password. A 4–6 digit PIN
+- The vault file never changes: it is still protected only by your master password. A 4-6 digit PIN
   has at most a million combinations, so it can never protect a copied vault file. It only guards an
   app that's already open.
 
@@ -419,111 +419,111 @@ device, PIN unlock turns itself off and the app tells you to set the PIN again.
 
 ## Android app
 
-`Local Password Vault.apk` in this folder is the Android version (Android 8.0 or newer, about 3 MB). It
+Local Password Vault.apk in this folder is the Android version (Android 8.0 or newer, about 3 MB). It
 uses the same vault file as Windows, with the same encryption, strength analysis, brute-force calculator,
 importers, exports and 2FA codes, and no internet permission.
 
-**Installing:** copy the `.apk` to the phone and open it. Android asks you to allow installing apps
+Installing: copy the .apk to the phone and open it. Android asks you to allow installing apps
 from the app you opened it with (Files, Chrome...), once. The app isn't from the Play Store, so
-Play Protect may show a warning; choose *Install anyway*. To build it yourself, see
+Play Protect may show a warning; choose Install anyway. To build it yourself, see
 [Development](#development).
 
-**Using the same vault on both:** to move your Windows vault to the phone, copy `data\vault.lpv` to the
-phone and choose *Open a vault file (.lpv)...* on the start screen. To bring the phone's vault back to
-Windows, use **Settings → Save a copy of the vault file (.lpv)...**, then **Open another vault...** on
+Using the same vault on both: to move your Windows vault to the phone, copy data\vault.lpv to the
+phone and choose Open a vault file (.lpv)... on the start screen. To bring the phone's vault back to
+Windows, use Settings > Save a copy of the vault file (.lpv)..., then Open another vault... on
 the Windows unlock screen. The two copies don't sync automatically, so edit on one side and copy the
 file across.
 
-**What's different on Android:**
+What's different on Android:
 
-- **Autofill:** Settings → *Turn on autofill...* makes the vault fill logins in other apps and browsers.
-  - In Chrome, also enable Settings → Autofill services → *Autofill using another service*.
-  - Firefox works directly. Turn off Firefox's own *Save passwords* so it doesn't offer to save as well.
-  - If the vault is locked, the suggestion says *Tap to unlock and fill*.
-  - *Search vault...* lets you pick any item. You can tick a box to remember the site or app for next
+- Autofill: Settings > Turn on autofill... makes the vault fill logins in other apps and browsers.
+  - In Chrome, also enable Settings > Autofill services > Autofill using another service.
+  - Firefox works directly. Turn off Firefox's own Save passwords so it doesn't offer to save as well.
+  - If the vault is locked, the suggestion says Tap to unlock and fill.
+  - Search vault... lets you pick any item. You can tick a box to remember the site or app for next
     time.
   - After you sign in with a new or changed password, the app offers to save or update it.
-  - Apps are only matched to items you have linked to them (`androidapp://...`), so a look-alike app
+  - Apps are only matched to items you have linked to them (androidapp://...), so a look-alike app
     can't get another app's password. Websites match by site, the same way as the browser extension
     (see [Which sites an item fills on](#which-sites-an-item-fills-on)).
-- **Export / backup:** see [Export and backup](#export-and-backup).
-- **Security:** screenshots and the recent-apps preview are blocked (you can change this in Settings).
+- Export / backup: see [Export and backup](#export-and-backup).
+- Security: screenshots and the recent-apps preview are blocked (you can change this in Settings).
   Copied passwords are hidden from the clipboard preview and cleared after the delay set in Settings.
   Auto-lock works as on Windows, with an extra option to lock as soon as you leave the app. Android
   backups of the app are disabled.
-- **Unlock speed:** Argon2id with 256 MiB takes about 1–3 s on a phone. The app fills the 4 lanes in
+- Unlock speed: Argon2id with 256 MiB takes about 1-3 s on a phone. The app fills the 4 lanes in
   parallel, and the result is identical to the Windows app's.
-- **PGP exports** (Proton Pass's and this app's) are decrypted inside the app, as on Windows.
+- PGP exports (Proton Pass's and this app's) are decrypted inside the app, as on Windows.
 
 ## Browser extension
 
-The extension fills your logins and 2FA codes in **Firefox, Chrome, Edge and Opera** (Opera GX and
+The extension fills your logins and 2FA codes in Firefox, Chrome, Edge and Opera (Opera GX and
 Brave too) on Windows. It works together with the Windows app, so your vault stays in its one
 encrypted file. The browser starts the app in the background for the extension; the app shows no
-window and needs no internet. The code is the same for every browser: `browser-extension\firefox` for
-Firefox and `browser-extension\chrome` for the others.
+window and needs no internet. The code is the same for every browser: browser-extension\firefox for
+Firefox and browser-extension\chrome for the others.
 
-**Step 1, connect your browser to the app.** In the app, choose **Tools → Firefox extension...** or
-**Tools → Chrome / Edge / Opera extension...** and click **Connect**. This adds a small registry entry
+Step 1, connect your browser to the app. In the app, choose Tools > Firefox extension... or
+Tools > Chrome / Edge / Opera extension... and click Connect. This adds a small registry entry
 for your Windows user so the browser can start the app for the extension. It needs no administrator
-rights, and **Disconnect** removes it. If you move the exe, the app updates the entry the next time it
+rights, and Disconnect removes it. If you move the exe, the app updates the entry the next time it
 starts.
 
-**Step 2, add the extension to the browser.**
+Step 2, add the extension to the browser.
 
-- **Firefox:** normal Firefox only keeps extensions signed by Mozilla. Signing your own copy is free and
+- Firefox: normal Firefox only keeps extensions signed by Mozilla. Signing your own copy is free and
   automatic, and it isn't published anywhere:
   1. Sign in at [addons.mozilla.org/developers](https://addons.mozilla.org/developers/) with a free
-     Mozilla account. Choose **Submit a New Add-on → On your own**.
-  2. Upload `browser-extension\local-password-vault-firefox.zip` (the exe build re-creates it).
-  3. Download the signed `.xpi` file, drag it into Firefox and click **Add**.
+     Mozilla account. Choose Submit a New Add-on > On your own.
+  2. Upload browser-extension\local-password-vault-firefox.zip (the exe build re-creates it).
+  3. Download the signed .xpi file, drag it into Firefox and click Add.
 
-  To try it without signing: open `about:debugging` → **This Firefox** → **Load Temporary
-  Add-on...** and choose `browser-extension\firefox\manifest.json`. Firefox removes it when it
+  To try it without signing: open about:debugging > This Firefox > Load Temporary
+  Add-on... and choose browser-extension\firefox\manifest.json. Firefox removes it when it
   closes.
-- **Chrome, Edge, Opera, Opera GX, Brave:**
-  1. Open the extensions page: `chrome://extensions`, `edge://extensions` or `opera://extensions`.
-  2. Turn on **Developer mode**.
-  3. Click **Load unpacked** and choose the `browser-extension\chrome` folder.
+- Chrome, Edge, Opera, Opera GX, Brave:
+  1. Open the extensions page: chrome://extensions, edge://extensions or opera://extensions.
+  2. Turn on Developer mode.
+  3. Click Load unpacked and choose the browser-extension\chrome folder.
   4. Pin the padlock to the toolbar from the Extensions menu (the puzzle piece, or the cube in Opera).
 
   Leave the folder where it is, because the browser loads the extension from there. Edge may remind
   you at startup that a developer-mode extension is on; keep it on.
 
-**Using it:**
+Using it:
 
-- **Unlocking:** click the padlock button in the browser's toolbar. Unlock with your master password,
+- Unlocking: click the padlock button in the browser's toolbar. Unlock with your master password,
   or with your PIN if you set one in the app (after one master-password unlock).
-- **Filling:** on a login page, logins saved for that site are listed first. Click **Fill**, or
-  press **Ctrl+Shift+L** to fill the first one. Click an item to see its details, copy fields, or
-  get its live **2FA code** (**Copy** or **Fill**).
-- **2FA codes after filling:** when you fill a login whose item has a 2FA key, the current code is
+- Filling: on a login page, logins saved for that site are listed first. Click Fill, or
+  press Ctrl+Shift+L to fill the first one. Click an item to see its details, copy fields, or
+  get its live 2FA code (Copy or Fill).
+- 2FA codes after filling: when you fill a login whose item has a 2FA key, the current code is
   copied too, so you can paste it on the next page. You can switch this off at the bottom of the popup.
-- **Saving:** after you sign in with a new or changed password, a bar offers to **Save** or
-  **Update** it. The old password is kept in the item's history.
-- **Adding a website to an item:** if a login isn't suggested on a site it belongs to (say the same
-  account works on a second domain), search for it, open its details and click **Add *site* to this
-  item**. The page's address (without the path) is saved in the item, so it's listed and filled there
+- Saving: after you sign in with a new or changed password, a bar offers to Save or
+  Update it. The old password is kept in the item's history.
+- Adding a website to an item: if a login isn't suggested on a site it belongs to (say the same
+  account works on a second domain), search for it, open its details and click Add site to this
+  item. The page's address (without the path) is saved in the item, so it's listed and filled there
   from then on. Only do this on a site you're sure is the real one.
-- **Generator:** **Generate** makes a password with the app's generator. **Fill on page** puts it
+- Generator: Generate makes a password with the app's generator. Fill on page puts it
   into a sign-up or change-password form.
-- **Locking:** **Lock** locks the extension. It also locks after the vault's auto-lock time
+- Locking: Lock locks the extension. It also locks after the vault's auto-lock time
   without use, and when the browser closes.
-- **Switching vaults:** the extension always uses the vault file the app opened last.
-- **Colours:** the popup and the save bar use the Windows app's theme, including a custom accent or
-  background (**View → Appearance...** in the app). After changing it, the extension picks it up the next
+- Switching vaults: the extension always uses the vault file the app opened last.
+- Colours: the popup and the save bar use the Windows app's theme, including a custom accent or
+  background (View > Appearance... in the app). After changing it, the extension picks it up the next
   time you open the popup.
 
-**How it keeps your passwords safe:**
+How it keeps your passwords safe:
 
 - Only this extension can start the app's browser helper (the browser enforces this). Web pages
   can't talk to it at all.
-- Passwords are filled only when you click **Fill** or press Ctrl+Shift+L, never automatically.
-  Logins are only suggested for their own site, so a look-alike site such as `github.com.evil.net`
+- Passwords are filled only when you click Fill or press Ctrl+Shift+L, never automatically.
+  Logins are only suggested for their own site, so a look-alike site such as github.com.evil.net
   gets nothing. If you pick an item for a different site, the extension asks first.
 - Logins and 2FA codes only go into the page's own frames, never into an embedded advert or another
-  company's frame, even when you choose *Fill anyway*. They are sent only to those frames in the first
-  place (the extension asks the browser which frames the page has - its *webNavigation* permission).
+  company's frame, even when you choose Fill anyway. They are sent only to those frames in the first
+  place (the extension asks the browser which frames the page has - its webNavigation permission).
 - Only sign-ins you really make are offered for saving: one faked by a script on the page, or made in
   another site's frame, is ignored. If saving fails (say the vault locked meanwhile), the popup offers the
   login again after you unlock.
@@ -534,34 +534,34 @@ starts.
 
 ### Which sites an item fills on
 
-Items match by **site**, the way browsers decide what belongs together, using the
-[Public Suffix List](https://publicsuffix.org/): an item for `login.example.co.uk` fills on
-`www.example.co.uk`. On shared hosting each name is its own site, so an item for `alice.github.io`
-never fills on `bob.github.io`. The Windows app, the extension and Android autofill all use the same
-list (`pwvault\public_suffixes.txt`). `packaging\update_public_suffixes.py` refreshes it.
+Items match by site, the way browsers decide what belongs together, using the
+[Public Suffix List](https://publicsuffix.org/): an item for login.example.co.uk fills on
+www.example.co.uk. On shared hosting each name is its own site, so an item for alice.github.io
+never fills on bob.github.io. The Windows app, the extension and Android autofill all use the same
+list (pwvault\public_suffixes.txt). packaging\update_public_suffixes.py refreshes it.
 
 ## Security design
 
-- **No hash of your master password is stored.** Argon2id (256 MiB of memory, 4 passes) turns
+- No hash of your master password is stored. Argon2id (256 MiB of memory, 4 passes) turns
   it into a 256-bit key. It takes about 0.15 s on this PC and is very expensive to brute-force
   on GPUs.
-- **The whole vault is encrypted**, including titles, usernames, URLs and notes, not just the
+- The whole vault is encrypted, including titles, usernames, URLs and notes, not just the
   passwords. It uses AES-256-GCM with a fresh random nonce on every save. The file header,
   which holds the KDF parameters and salt, is authenticated too, so any tampering is detected.
-- Passwords in a password manager have to be **encrypted rather than hashed**. A hash can't be
+- Passwords in a password manager have to be encrypted rather than hashed. A hash can't be
   reversed, and you need the real password back to log in.
-- **Saves are atomic**: the app writes a temp file, then renames it, so a crash can't corrupt
+- Saves are atomic: the app writes a temp file, then renames it, so a crash can't corrupt
   the vault. The app and the browser extension's helper take turns through a lock file
-  (`vault.lpv.lock`), so neither can overwrite the other's change. Changing the master password
+  (vault.lpv.lock), so neither can overwrite the other's change. Changing the master password
   re-encrypts the vault with a new salt and also replaces the backup.
-- **Copied secrets are protected**: they are excluded from Windows clipboard history (Win+V)
+- Copied secrets are protected: they are excluded from Windows clipboard history (Win+V)
   and cloud clipboard sync, and are cleared after 20 seconds. You can change this delay in
   Settings.
-- **Auto-lock** after 5 minutes idle (configurable). Unlocking is slowed down after repeated
+- Auto-lock after 5 minutes idle (configurable). Unlocking is slowed down after repeated
   wrong master passwords. With PIN unlock on, a locked vault keeps only a PIN-encrypted copy of its
   key, and 5 wrong PINs wipe it.
 
-**Limitations:** this protects your data *at rest*, meaning a stolen laptop, a copied file or
+Limitations: this protects your data at rest, meaning a stolen laptop, a copied file or
 a backup. While the vault is unlocked, its contents are in memory, and Python can't reliably
 wipe strings from memory. Like any password manager, it can't protect you from malware or a
 keylogger already running on the PC.
@@ -608,10 +608,10 @@ android/         Android app (Kotlin + Jetpack Compose)
   app/src/test/  unit tests, incl. parity tests against fixtures produced by the Python code
 ```
 
-To run the tests, use `.venv\Scripts\python.exe -m unittest discover -s tests -t .`.
+To run the tests, use .venv\Scripts\python.exe -m unittest discover -s tests -t ..
 
-**Building the Android app** needs Android Studio (for its JDK and the Android SDK). Open the `android`
-folder in Android Studio and use *Build → Generate APKs*, or from a terminal in `android\`:
+Building the Android app needs Android Studio (for its JDK and the Android SDK). Open the android
+folder in Android Studio and use Build > Generate APKs, or from a terminal in the android folder:
 
 ```powershell
 $env:JAVA_HOME = "C:\Program Files\Android\Android Studio\jbr"
@@ -619,17 +619,17 @@ $env:ANDROID_HOME = "$env:LOCALAPPDATA\Android\Sdk"
 .\gradlew.bat testDebugUnitTest assembleRelease
 ```
 
-The APK is written to `android\app\build\outputs\apk\release\`. Builds made this way are signed with
+The APK is written to android\app\build\outputs\apk\release. Builds made this way are signed with
 Android Studio's debug key, so they install directly for testing. The published APKs are signed with the
-developer's own key instead (*Build → Generate Signed App Bundle or APK*). Android only installs an update
+developer's own key instead (Build > Generate Signed App Bundle or APK). Android only installs an update
 signed with the same key as the installed app, so a debug-signed build can't update a published one.
 The Android unit tests check that it reads and writes the same vault files as the Windows app and gives
 identical entropy, brute-force, import and 2FA results.
 
 ## License
 
-[MIT](LICENSE) © 2026 Marshall Wagner.
+[MIT](LICENSE). Copyright (c) 2026 Marshall Wagner.
 
-The copies of the [Public Suffix List](https://publicsuffix.org/) (`pwvault/public_suffixes.txt`,
-`android/app/src/main/resources/public_suffixes.txt` and `browser-extension/firefox/psl.js`) are under the
+The copies of the [Public Suffix List](https://publicsuffix.org/) (pwvault/public_suffixes.txt,
+android/app/src/main/resources/public_suffixes.txt and browser-extension/firefox/psl.js) are under the
 [Mozilla Public License 2.0](https://mozilla.org/MPL/2.0/), as their headers say.
