@@ -1,0 +1,1 @@
+{"encrypted": false, "folders": [{"id": "f1", "name": "Banking"}], "items": [{"type": 1, "name": "Bank", "folderId": "f1", "notes": null, "login": {"username": "u", "password": "p", "totp": null, "uris": [{"uri": "https://bank.com"}]}, "fields": [{"name": "PIN", "value": "1234", "type": 1}]}]}

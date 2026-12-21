@@ -1,0 +1,50 @@
+# Your encrypted vault and its backup - keep them out of version control.
+data/
+*.lpv
+*.lpv.bak
+*.lpv.tmp
+*.lpv.*.tmp
+*.lpv.lock
+
+# Plaintext password exports must never be committed (nor the encrypted ones: they're your passwords).
+*.csv
+Proton Pass*/
+*export*.zip
+*.pgp
+Password Vault export*
+
+.venv/
+__pycache__/
+*.pyc
+
+# Build output
+build/
+*.exe
+*.spec
+
+# Android build output and signing keys
+android/.gradle/
+android/.kotlin/
+android/build/
+android/app/build/
+android/app/release/
+android/local.properties
+android/.idea/
+*.iml
+*.apk
+*.aab
+*.jks
+*.keystore
+
+# Firefox extension package (made by packaging/build_extension.py) and signed copies
+browser-extension/*.zip
+*.xpi
+# The Chrome / Edge folder gets the shared code copied in from browser-extension/firefox by the build.
+browser-extension/chrome/*
+!browser-extension/chrome/manifest.json
+!browser-extension/chrome/service-worker.js
+!browser-extension/chrome/icons/
+browser-extension/chrome/icons/*.svg
+
+# Test fixtures are made-up sample data (fake passwords), so they are allowed despite the rules above.
+!android/app/src/test/resources/fixtures/*

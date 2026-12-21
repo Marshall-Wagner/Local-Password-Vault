@@ -1,0 +1,619 @@
+{
+ "rates": {
+  "home": {
+   "md5": 29646400000.0,
+   "sha256": 3938400487.5076175,
+   "pbkdf2": 2666.801263371115,
+   "bcrypt": 1208.3125,
+   "argon2id": 84.43991343180339
+  },
+  "gaming": {
+   "md5": 218000000000.0,
+   "sha256": 28459700000.0,
+   "pbkdf2": 19270.85987214908,
+   "bcrypt": 9346.875,
+   "argon2id": 556.3100179036459
+  },
+  "rig": {
+   "md5": 1744000000000.0,
+   "sha256": 227677600000.0,
+   "pbkdf2": 154166.87897719265,
+   "bcrypt": 74775.0,
+   "argon2id": 4450.480143229167
+  },
+  "cluster": {
+   "md5": 21800000000000.0,
+   "sha256": 2845970000000.0,
+   "pbkdf2": 1927085.9872149082,
+   "bcrypt": 934687.5,
+   "argon2id": 55631.001790364586
+  },
+  "gtx1080ti": {
+   "md5": 35430000000.0,
+   "sha256": 4390600000.0,
+   "pbkdf2": 2972.998216940367,
+   "bcrypt": 1034.375,
+   "argon2id": 150.2533753712972
+  },
+  "v100": {
+   "md5": 55450000000.0,
+   "sha256": 7690700000.0,
+   "pbkdf2": 4840.57125,
+   "bcrypt": 2491.40625,
+   "argon2id": 279.39677238464355
+  },
+  "rtx2080ti": {
+   "md5": 52150000000.0,
+   "sha256": 7031800000.0,
+   "pbkdf2": 4500.9945,
+   "bcrypt": 1680.71875,
+   "argon2id": 191.23156865437826
+  },
+  "radeon7": {
+   "md5": 32950000000.0,
+   "sha256": 4924800000.0,
+   "pbkdf2": 3334.7199969908256,
+   "bcrypt": 754.34375,
+   "argon2id": 317.8914388020833
+  },
+  "rtx3090": {
+   "md5": 71290000000.0,
+   "sha256": 9542900000.0,
+   "pbkdf2": 6461.764834974771,
+   "bcrypt": 3433.25,
+   "argon2id": 290.5726432800293
+  },
+  "rtx4090": {
+   "md5": 164100000000.0,
+   "sha256": 21800000000.0,
+   "pbkdf2": 14761.3905,
+   "bcrypt": 5750.0,
+   "argon2id": 312.9243850708008
+  },
+  "rtx5060ti": {
+   "md5": 44217300000.0,
+   "sha256": 5700000000.0,
+   "pbkdf2": 3859.629626146789,
+   "bcrypt": 1680.53125,
+   "argon2id": 139.07750447591147
+  }
+ },
+ "sources": {
+  "home": {
+   "md5": "published benchmark",
+   "sha256": "estimated from this hardware's other speeds",
+   "pbkdf2": "estimated from this hardware's other speeds",
+   "bcrypt": "published benchmark",
+   "argon2id": "estimated from memory bandwidth"
+  },
+  "gaming": {
+   "md5": "published benchmark",
+   "sha256": "published benchmark",
+   "pbkdf2": "estimated from this hardware's other speeds",
+   "bcrypt": "published benchmark",
+   "argon2id": "estimated from memory bandwidth"
+  },
+  "rig": {
+   "md5": "published benchmark",
+   "sha256": "published benchmark",
+   "pbkdf2": "estimated from this hardware's other speeds",
+   "bcrypt": "published benchmark",
+   "argon2id": "estimated from memory bandwidth"
+  },
+  "cluster": {
+   "md5": "published benchmark",
+   "sha256": "published benchmark",
+   "pbkdf2": "estimated from this hardware's other speeds",
+   "bcrypt": "published benchmark",
+   "argon2id": "estimated from memory bandwidth"
+  },
+  "gtx1080ti": {
+   "md5": "published benchmark",
+   "sha256": "published benchmark",
+   "pbkdf2": "estimated from this hardware's other speeds",
+   "bcrypt": "published benchmark",
+   "argon2id": "estimated from memory bandwidth"
+  },
+  "v100": {
+   "md5": "published benchmark",
+   "sha256": "published benchmark",
+   "pbkdf2": "published benchmark",
+   "bcrypt": "published benchmark",
+   "argon2id": "estimated from memory bandwidth"
+  },
+  "rtx2080ti": {
+   "md5": "published benchmark",
+   "sha256": "published benchmark",
+   "pbkdf2": "published benchmark",
+   "bcrypt": "published benchmark",
+   "argon2id": "estimated from memory bandwidth"
+  },
+  "radeon7": {
+   "md5": "published benchmark",
+   "sha256": "published benchmark",
+   "pbkdf2": "estimated from this hardware's other speeds",
+   "bcrypt": "published benchmark",
+   "argon2id": "estimated from memory bandwidth"
+  },
+  "rtx3090": {
+   "md5": "published benchmark",
+   "sha256": "published benchmark",
+   "pbkdf2": "estimated from this hardware's other speeds",
+   "bcrypt": "published benchmark",
+   "argon2id": "estimated from memory bandwidth"
+  },
+  "rtx4090": {
+   "md5": "published benchmark",
+   "sha256": "published benchmark",
+   "pbkdf2": "published benchmark",
+   "bcrypt": "published benchmark",
+   "argon2id": "estimated from memory bandwidth"
+  },
+  "rtx5060ti": {
+   "md5": "published benchmark",
+   "sha256": "published benchmark",
+   "pbkdf2": "estimated from this hardware's other speeds",
+   "bcrypt": "published benchmark",
+   "argon2id": "estimated from memory bandwidth"
+  }
+ },
+ "labels": [
+  [
+   "home",
+   "Average home PC",
+   "one mid-range graphics card (RTX 4060, 2023)",
+   "setup"
+  ],
+  [
+   "gaming",
+   "High-end gaming PC",
+   "one top graphics card (RTX 5090, 2025)",
+   "setup"
+  ],
+  [
+   "rig",
+   "Password-cracking rig",
+   "8 x RTX 5090",
+   "setup"
+  ],
+  [
+   "cluster",
+   "Large cluster / rented cloud",
+   "100 x RTX 5090",
+   "setup"
+  ],
+  [
+   "gtx1080ti",
+   "GTX 1080 Ti (2017)",
+   "one card",
+   "card"
+  ],
+  [
+   "v100",
+   "Tesla V100 (2017)",
+   "one card",
+   "card"
+  ],
+  [
+   "rtx2080ti",
+   "RTX 2080 Ti (2018)",
+   "one card",
+   "card"
+  ],
+  [
+   "radeon7",
+   "Radeon VII (2019)",
+   "one card",
+   "card"
+  ],
+  [
+   "rtx3090",
+   "RTX 3090 (2020)",
+   "one card",
+   "card"
+  ],
+  [
+   "rtx4090",
+   "RTX 4090 (2022)",
+   "one card",
+   "card"
+  ],
+  [
+   "rtx5060ti",
+   "RTX 5060 Ti (2025)",
+   "one card",
+   "card"
+  ]
+ ],
+ "durations": [
+  [
+   -0.3979400086720376,
+   "less than a second"
+  ],
+  [
+   0.0,
+   "1 second"
+  ],
+  [
+   1.7737864449811935,
+   "59 seconds"
+  ],
+  [
+   1.7752462597402365,
+   "1 minute"
+  ],
+  [
+   3.5561818466529114,
+   "1 hour"
+  ],
+  [
+   3.8573324964312685,
+   "2 hours"
+  ],
+  [
+   4.9344984512435675,
+   "1 day"
+  ],
+  [
+   5.413634997198556,
+   "3 days"
+  ],
+  [
+   7.498687605843542,
+   "360 days"
+  ],
+  [
+   7.538573733806856,
+   "1.1 years"
+  ],
+  [
+   11.19806505357852,
+   "5,000 years"
+  ],
+  [
+   14.030573966284756,
+   "3.4 million years"
+  ],
+  [
+   20.897035057914536,
+   "25 trillion years"
+  ],
+  [
+   24.613038401549336,
+   "1.3 × 10¹⁷ years"
+  ],
+  [
+   114.10115504057046,
+   "4.0 × 10¹⁰⁶ years"
+  ]
+ ],
+ "scientific": [
+  [
+   46.9,
+   "7.9 × 10⁴⁶"
+  ],
+  [
+   5.998259338423699,
+   "1.0 × 10⁶"
+  ],
+  [
+   21.75,
+   "5.6 × 10²¹"
+  ],
+  [
+   3.0,
+   "1.0 × 10³"
+  ],
+  [
+   106.6,
+   "4.0 × 10¹⁰⁶"
+  ]
+ ],
+ "rates_text": [
+  [
+   29500000000.0,
+   "29.5 billion"
+  ],
+  [
+   5750,
+   "5.75 thousand"
+  ],
+  [
+   84.4,
+   "84.4"
+  ],
+  [
+   1740000000000.0,
+   "1.74 trillion"
+  ],
+  [
+   999,
+   "999"
+  ],
+  [
+   2500000000000000.0,
+   "2.5e+03 trillion"
+  ],
+  [
+   0.5,
+   "0.5"
+  ]
+ ],
+ "estimates": [
+  {
+   "password": "password1",
+   "hardware": "home",
+   "scheme": "md5",
+   "average": "29 minutes",
+   "worst": "57 minutes",
+   "smart": "less than a second",
+   "online": "10 seconds"
+  },
+  {
+   "password": "password1",
+   "hardware": "home",
+   "scheme": "bcrypt",
+   "average": "1,300 years",
+   "worst": "2,700 years",
+   "smart": "less than a second",
+   "online": "10 seconds"
+  },
+  {
+   "password": "password1",
+   "hardware": "home",
+   "scheme": "argon2id",
+   "average": "19,000 years",
+   "worst": "38,000 years",
+   "smart": "1.2 seconds",
+   "online": "10 seconds"
+  },
+  {
+   "password": "password1",
+   "hardware": "rig",
+   "scheme": "md5",
+   "average": "29 seconds",
+   "worst": "58 seconds",
+   "smart": "less than a second",
+   "online": "10 seconds"
+  },
+  {
+   "password": "password1",
+   "hardware": "rig",
+   "scheme": "bcrypt",
+   "average": "22 years",
+   "worst": "43 years",
+   "smart": "less than a second",
+   "online": "10 seconds"
+  },
+  {
+   "password": "password1",
+   "hardware": "rig",
+   "scheme": "argon2id",
+   "average": "360 years",
+   "worst": "720 years",
+   "smart": "less than a second",
+   "online": "10 seconds"
+  },
+  {
+   "password": "password1",
+   "hardware": "rtx3090",
+   "scheme": "md5",
+   "average": "12 minutes",
+   "worst": "24 minutes",
+   "smart": "less than a second",
+   "online": "10 seconds"
+  },
+  {
+   "password": "password1",
+   "hardware": "rtx3090",
+   "scheme": "bcrypt",
+   "average": "470 years",
+   "worst": "940 years",
+   "smart": "less than a second",
+   "online": "10 seconds"
+  },
+  {
+   "password": "password1",
+   "hardware": "rtx3090",
+   "scheme": "argon2id",
+   "average": "5,500 years",
+   "worst": "11,000 years",
+   "smart": "less than a second",
+   "online": "10 seconds"
+  },
+  {
+   "password": "Summer2019!",
+   "hardware": "home",
+   "scheme": "md5",
+   "average": "3,000 years",
+   "worst": "6,100 years",
+   "smart": "less than a second",
+   "online": "4.3 days"
+  },
+  {
+   "password": "Summer2019!",
+   "hardware": "home",
+   "scheme": "bcrypt",
+   "average": "75 billion years",
+   "worst": "150 billion years",
+   "smart": "51 minutes",
+   "online": "4.3 days"
+  },
+  {
+   "password": "Summer2019!",
+   "hardware": "home",
+   "scheme": "argon2id",
+   "average": "1.1 trillion years",
+   "worst": "2.1 trillion years",
+   "smart": "12 hours",
+   "online": "4.3 days"
+  },
+  {
+   "password": "Summer2019!",
+   "hardware": "rig",
+   "scheme": "md5",
+   "average": "52 years",
+   "worst": "100 years",
+   "smart": "less than a second",
+   "online": "4.3 days"
+  },
+  {
+   "password": "Summer2019!",
+   "hardware": "rig",
+   "scheme": "bcrypt",
+   "average": "1.2 billion years",
+   "worst": "2.4 billion years",
+   "smart": "49 seconds",
+   "online": "4.3 days"
+  },
+  {
+   "password": "Summer2019!",
+   "hardware": "rig",
+   "scheme": "argon2id",
+   "average": "20 billion years",
+   "worst": "41 billion years",
+   "smart": "14 minutes",
+   "online": "4.3 days"
+  },
+  {
+   "password": "Summer2019!",
+   "hardware": "rtx3090",
+   "scheme": "md5",
+   "average": "1,300 years",
+   "worst": "2,500 years",
+   "smart": "less than a second",
+   "online": "4.3 days"
+  },
+  {
+   "password": "Summer2019!",
+   "hardware": "rtx3090",
+   "scheme": "bcrypt",
+   "average": "26 billion years",
+   "worst": "52 billion years",
+   "smart": "18 minutes",
+   "online": "4.3 days"
+  },
+  {
+   "password": "Summer2019!",
+   "hardware": "rtx3090",
+   "scheme": "argon2id",
+   "average": "310 billion years",
+   "worst": "620 billion years",
+   "smart": "3.5 hours",
+   "online": "4.3 days"
+  },
+  {
+   "password": "K7#pSs-w0rD!q2Zx",
+   "hardware": "home",
+   "scheme": "md5",
+   "average": "24 trillion years",
+   "worst": "47 trillion years",
+   "smart": "920 million years",
+   "online": "2.7 × 10¹⁸ years"
+  },
+  {
+   "password": "K7#pSs-w0rD!q2Zx",
+   "hardware": "home",
+   "scheme": "bcrypt",
+   "average": "5.8 × 10²⁰ years",
+   "worst": "1.2 × 10²¹ years",
+   "smart": "2.3 × 10¹⁶ years",
+   "online": "2.7 × 10¹⁸ years"
+  },
+  {
+   "password": "K7#pSs-w0rD!q2Zx",
+   "hardware": "home",
+   "scheme": "argon2id",
+   "average": "8.3 × 10²¹ years",
+   "worst": "1.7 × 10²² years",
+   "smart": "3.2 × 10¹⁷ years",
+   "online": "2.7 × 10¹⁸ years"
+  },
+  {
+   "password": "K7#pSs-w0rD!q2Zx",
+   "hardware": "rig",
+   "scheme": "md5",
+   "average": "400 billion years",
+   "worst": "800 billion years",
+   "smart": "16 million years",
+   "online": "2.7 × 10¹⁸ years"
+  },
+  {
+   "password": "K7#pSs-w0rD!q2Zx",
+   "hardware": "rig",
+   "scheme": "bcrypt",
+   "average": "9.3 × 10¹⁸ years",
+   "worst": "1.9 × 10¹⁹ years",
+   "smart": "360 trillion years",
+   "online": "2.7 × 10¹⁸ years"
+  },
+  {
+   "password": "K7#pSs-w0rD!q2Zx",
+   "hardware": "rig",
+   "scheme": "argon2id",
+   "average": "1.6 × 10²⁰ years",
+   "worst": "3.1 × 10²⁰ years",
+   "smart": "6.1 × 10¹⁵ years",
+   "online": "2.7 × 10¹⁸ years"
+  },
+  {
+   "password": "K7#pSs-w0rD!q2Zx",
+   "hardware": "rtx3090",
+   "scheme": "md5",
+   "average": "9.8 trillion years",
+   "worst": "20 trillion years",
+   "smart": "380 million years",
+   "online": "2.7 × 10¹⁸ years"
+  },
+  {
+   "password": "K7#pSs-w0rD!q2Zx",
+   "hardware": "rtx3090",
+   "scheme": "bcrypt",
+   "average": "2.0 × 10²⁰ years",
+   "worst": "4.1 × 10²⁰ years",
+   "smart": "7.9 × 10¹⁵ years",
+   "online": "2.7 × 10¹⁸ years"
+  },
+  {
+   "password": "K7#pSs-w0rD!q2Zx",
+   "hardware": "rtx3090",
+   "scheme": "argon2id",
+   "average": "2.4 × 10²¹ years",
+   "worst": "4.8 × 10²¹ years",
+   "smart": "9.4 × 10¹⁶ years",
+   "online": "2.7 × 10¹⁸ years"
+  }
+ ],
+ "bandwidth": [
+  [
+   "NVIDIA GeForce RTX 3080",
+   [
+    "rtx 3080",
+    760
+   ]
+  ],
+  [
+   "NVIDIA GeForce RTX 3080 Ti",
+   [
+    "rtx 3080 ti",
+    912
+   ]
+  ],
+  [
+   "My PC (NVIDIA GeForce RTX 4080 SUPER)",
+   [
+    "rtx 4080 super",
+    736
+   ]
+  ],
+  [
+   "Some GPU",
+   null
+  ],
+  [
+   "",
+   null
+  ]
+ ],
+ "argon2_bytes": 3221225472
+}

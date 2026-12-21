@@ -1,0 +1,2622 @@
+{
+ "cases": [
+  {
+   "password": "",
+   "inputs": [],
+   "length": 0,
+   "pool": 0,
+   "classes": [],
+   "naive": 0.0,
+   "effective": 0.0,
+   "score": 0,
+   "rating": "Very Weak",
+   "offline": "less than a second",
+   "online": "less than a second",
+   "patterns": [],
+   "warnings": [
+    "No password set."
+   ],
+   "suggestions": [
+    "Use at least 15 characters.",
+    "Mix upper- and lowercase letters, digits and symbols.",
+    "Replace it with a random 15-64 character password from the generator."
+   ]
+  },
+  {
+   "password": "a",
+   "inputs": [],
+   "length": 1,
+   "pool": 26,
+   "classes": [
+    "lowercase"
+   ],
+   "naive": 4.700439718141092,
+   "effective": 4.700439718141092,
+   "score": 0,
+   "rating": "Very Weak",
+   "offline": "less than a second",
+   "online": "1 second",
+   "patterns": [],
+   "warnings": [
+    "Short: only 1 characters.",
+    "Uses only lowercase."
+   ],
+   "suggestions": [
+    "Use at least 15 characters.",
+    "Mix upper- and lowercase letters, digits and symbols.",
+    "Replace it with a random 15-64 character password from the generator."
+   ]
+  },
+  {
+   "password": "password",
+   "inputs": [],
+   "length": 8,
+   "pool": 26,
+   "classes": [
+    "lowercase"
+   ],
+   "naive": 37.603517745128734,
+   "effective": 2.584962500721156,
+   "score": 0,
+   "rating": "Very Weak",
+   "offline": "less than a second",
+   "online": "less than a second",
+   "patterns": [
+    [
+     0,
+     8,
+     "common password",
+     "password",
+     1.584962500721156,
+     ""
+    ]
+   ],
+   "warnings": [
+    "Short: only 8 characters.",
+    "Uses only lowercase.",
+    "Contains a commonly used password."
+   ],
+   "suggestions": [
+    "Use at least 15 characters.",
+    "Mix upper- and lowercase letters, digits and symbols.",
+    "Replace it with a random 15-64 character password from the generator."
+   ]
+  },
+  {
+   "password": "P@ssw0rd2024!",
+   "inputs": [],
+   "length": 13,
+   "pool": 95,
+   "classes": [
+    "lowercase",
+    "uppercase",
+    "digits",
+    "symbols"
+   ],
+   "naive": 85.40812290830232,
+   "effective": 20.06170870466062,
+   "score": 0,
+   "rating": "Very Weak",
+   "offline": "less than a second",
+   "online": "15 hours",
+   "patterns": [
+    [
+     0,
+     8,
+     "common password",
+     "P@ssw0rd",
+     4.584962500721156,
+     "leetspeak"
+    ],
+    [
+     8,
+     12,
+     "year",
+     "2024",
+     6.906890595608519,
+     ""
+    ]
+   ],
+   "warnings": [
+    "Contains a commonly used password.",
+    "Contains a year, which is easy to guess."
+   ],
+   "suggestions": [
+    "Swapping letters for look-alike symbols (@ for a, 0 for o) adds very little strength.",
+    "Use at least 15 characters.",
+    "Replace it with a random 15-64 character password from the generator."
+   ]
+  },
+  {
+   "password": "qwerty123",
+   "inputs": [],
+   "length": 9,
+   "pool": 36,
+   "classes": [
+    "lowercase",
+    "digits"
+   ],
+   "naive": 46.529325012980806,
+   "effective": 7.672425341971495,
+   "score": 0,
+   "rating": "Very Weak",
+   "offline": "less than a second",
+   "online": "10 seconds",
+   "patterns": [
+    [
+     0,
+     9,
+     "common password",
+     "qwerty123",
+     6.672425341971495,
+     ""
+    ]
+   ],
+   "warnings": [
+    "Short: only 9 characters.",
+    "Contains a commonly used password."
+   ],
+   "suggestions": [
+    "Use at least 15 characters.",
+    "Mix upper- and lowercase letters, digits and symbols.",
+    "Replace it with a random 15-64 character password from the generator."
+   ]
+  },
+  {
+   "password": "abcabcabc",
+   "inputs": [],
+   "length": 9,
+   "pool": 26,
+   "classes": [
+    "lowercase"
+   ],
+   "naive": 42.303957463269825,
+   "effective": 7.169925001442312,
+   "score": 0,
+   "rating": "Very Weak",
+   "offline": "less than a second",
+   "online": "7 seconds",
+   "patterns": [
+    [
+     0,
+     9,
+     "repeat",
+     "abcabcabc",
+     6.169925001442312,
+     "\"abc\" x3"
+    ]
+   ],
+   "warnings": [
+    "Short: only 9 characters.",
+    "Uses only lowercase.",
+    "Contains repeated characters or patterns."
+   ],
+   "suggestions": [
+    "Use at least 15 characters.",
+    "Mix upper- and lowercase letters, digits and symbols.",
+    "Replace it with a random 15-64 character password from the generator."
+   ]
+  },
+  {
+   "password": "aaaaaaaaaaaaaaa",
+   "inputs": [],
+   "length": 15,
+   "pool": 26,
+   "classes": [
+    "lowercase"
+   ],
+   "naive": 70.50659577211637,
+   "effective": 9.60733031374961,
+   "score": 0,
+   "rating": "Very Weak",
+   "offline": "less than a second",
+   "online": "39 seconds",
+   "patterns": [
+    [
+     0,
+     15,
+     "repeat",
+     "aaaaaaaaaaaaaaa",
+     8.60733031374961,
+     "\"a\" x15"
+    ]
+   ],
+   "warnings": [
+    "Uses only lowercase.",
+    "Contains repeated characters or patterns."
+   ],
+   "suggestions": [
+    "Mix upper- and lowercase letters, digits and symbols.",
+    "Replace it with a random 15-64 character password from the generator."
+   ]
+  },
+  {
+   "password": "Summer2019",
+   "inputs": [],
+   "length": 10,
+   "pool": 62,
+   "classes": [
+    "lowercase",
+    "uppercase",
+    "digits"
+   ],
+   "naive": 59.54196310386875,
+   "effective": 16.246740598493144,
+   "score": 0,
+   "rating": "Very Weak",
+   "offline": "less than a second",
+   "online": "1 hour",
+   "patterns": [
+    [
+     0,
+     6,
+     "common password",
+     "Summer",
+     7.339850002884624,
+     ""
+    ],
+    [
+     6,
+     10,
+     "year",
+     "2019",
+     6.906890595608519,
+     ""
+    ]
+   ],
+   "warnings": [
+    "Short: only 10 characters.",
+    "Contains a commonly used password.",
+    "Contains a year, which is easy to guess."
+   ],
+   "suggestions": [
+    "Use at least 15 characters.",
+    "Replace it with a random 15-64 character password from the generator."
+   ]
+  },
+  {
+   "password": "correcthorsebatterystaple",
+   "inputs": [],
+   "length": 25,
+   "pool": 26,
+   "classes": [
+    "lowercase"
+   ],
+   "naive": 117.51099295352729,
+   "effective": 39.384937057856085,
+   "score": 2,
+   "rating": "Fair",
+   "offline": "36 seconds",
+   "online": "thousands of years",
+   "patterns": [
+    [
+     0,
+     7,
+     "dictionary word",
+     "correct",
+     9.060695931687555,
+     ""
+    ],
+    [
+     7,
+     12,
+     "dictionary word",
+     "horse",
+     8.194756854422248,
+     ""
+    ],
+    [
+     12,
+     19,
+     "dictionary word",
+     "battery",
+     9.06339508128851,
+     ""
+    ],
+    [
+     19,
+     25,
+     "dictionary word",
+     "staple",
+     9.066089190457772,
+     ""
+    ]
+   ],
+   "warnings": [
+    "Uses only lowercase.",
+    "Built from common words."
+   ],
+   "suggestions": [
+    "Mix upper- and lowercase letters, digits and symbols.",
+    "Replace it with a random 15-64 character password from the generator."
+   ]
+  },
+  {
+   "password": "Tr0ub4dor&3",
+   "inputs": [],
+   "length": 11,
+   "pool": 95,
+   "classes": [
+    "lowercase",
+    "uppercase",
+    "digits",
+    "symbols"
+   ],
+   "naive": 72.26841169164042,
+   "effective": 63.575653154334134,
+   "score": 3,
+   "rating": "Strong",
+   "offline": "22 years",
+   "online": "billions of years",
+   "patterns": [
+    [
+     4,
+     7,
+     "dictionary word",
+     "b4d",
+     10.016808287686555,
+     "leetspeak"
+    ]
+   ],
+   "warnings": [
+    "Short: only 11 characters.",
+    "Built from common words."
+   ],
+   "suggestions": [
+    "Swapping letters for look-alike symbols (@ for a, 0 for o) adds very little strength."
+   ]
+  },
+  {
+   "password": "john.smith1985",
+   "inputs": [
+    "john",
+    "smith"
+   ],
+   "length": 14,
+   "pool": 69,
+   "classes": [
+    "lowercase",
+    "digits",
+    "symbols"
+   ],
+   "naive": 85.51934239489437,
+   "effective": 18.600377553107844,
+   "score": 0,
+   "rating": "Very Weak",
+   "offline": "less than a second",
+   "online": "6 hours",
+   "patterns": [
+    [
+     0,
+     4,
+     "personal info",
+     "john",
+     1.0,
+     ""
+    ],
+    [
+     5,
+     10,
+     "personal info",
+     "smith",
+     1.584962500721156,
+     ""
+    ],
+    [
+     10,
+     14,
+     "year",
+     "1985",
+     6.906890595608519,
+     ""
+    ]
+   ],
+   "warnings": [
+    "Contains the site name, title or username.",
+    "Contains a year, which is easy to guess."
+   ],
+   "suggestions": [
+    "Use at least 15 characters.",
+    "Replace it with a random 15-64 character password from the generator."
+   ]
+  },
+  {
+   "password": "xK9#mQ2$vL7!pR4w",
+   "inputs": [],
+   "length": 16,
+   "pool": 95,
+   "classes": [
+    "lowercase",
+    "uppercase",
+    "digits",
+    "symbols"
+   ],
+   "naive": 105.11768973329517,
+   "effective": 105.11768973329517,
+   "score": 4,
+   "rating": "Very Strong",
+   "offline": "longer than the age of the universe",
+   "online": "longer than the age of the universe",
+   "patterns": [],
+   "warnings": [],
+   "suggestions": []
+  },
+  {
+   "password": "iloveyou",
+   "inputs": [],
+   "length": 8,
+   "pool": 26,
+   "classes": [
+    "lowercase"
+   ],
+   "naive": 37.603517745128734,
+   "effective": 6.614709844115208,
+   "score": 0,
+   "rating": "Very Weak",
+   "offline": "less than a second",
+   "online": "5 seconds",
+   "patterns": [
+    [
+     0,
+     8,
+     "common password",
+     "iloveyou",
+     5.614709844115208,
+     ""
+    ]
+   ],
+   "warnings": [
+    "Short: only 8 characters.",
+    "Uses only lowercase.",
+    "Contains a commonly used password."
+   ],
+   "suggestions": [
+    "Use at least 15 characters.",
+    "Mix upper- and lowercase letters, digits and symbols.",
+    "Replace it with a random 15-64 character password from the generator."
+   ]
+  },
+  {
+   "password": "zxcvbnm1234",
+   "inputs": [],
+   "length": 11,
+   "pool": 36,
+   "classes": [
+    "lowercase",
+    "digits"
+   ],
+   "naive": 56.86917501586544,
+   "effective": 10.285402218862249,
+   "score": 0,
+   "rating": "Very Weak",
+   "offline": "less than a second",
+   "online": "1 minute",
+   "patterns": [
+    [
+     0,
+     7,
+     "common password",
+     "zxcvbnm",
+     5.285402218862249,
+     ""
+    ],
+    [
+     7,
+     11,
+     "common password",
+     "1234",
+     3.0,
+     ""
+    ]
+   ],
+   "warnings": [
+    "Short: only 11 characters.",
+    "Contains a commonly used password."
+   ],
+   "suggestions": [
+    "Use at least 15 characters.",
+    "Mix upper- and lowercase letters, digits and symbols.",
+    "Replace it with a random 15-64 character password from the generator."
+   ]
+  },
+  {
+   "password": "Correct-Horse-Battery-42",
+   "inputs": [],
+   "length": 24,
+   "pool": 95,
+   "classes": [
+    "lowercase",
+    "uppercase",
+    "digits",
+    "symbols"
+   ],
+   "naive": 157.67653459994276,
+   "effective": 65.16812590905306,
+   "score": 3,
+   "rating": "Strong",
+   "offline": "66 years",
+   "online": "billions of years",
+   "patterns": [
+    [
+     0,
+     7,
+     "dictionary word",
+     "Correct",
+     10.060695931687555,
+     ""
+    ],
+    [
+     8,
+     13,
+     "dictionary word",
+     "Horse",
+     9.194756854422248,
+     ""
+    ],
+    [
+     14,
+     21,
+     "dictionary word",
+     "Battery",
+     10.06339508128851,
+     ""
+    ]
+   ],
+   "warnings": [
+    "Built from common words."
+   ],
+   "suggestions": []
+  },
+  {
+   "password": "1qaz2wsx",
+   "inputs": [],
+   "length": 8,
+   "pool": 36,
+   "classes": [
+    "lowercase",
+    "digits"
+   ],
+   "naive": 41.3594000115385,
+   "effective": 5.857980995127572,
+   "score": 0,
+   "rating": "Very Weak",
+   "offline": "less than a second",
+   "online": "3 seconds",
+   "patterns": [
+    [
+     0,
+     8,
+     "common password",
+     "1qaz2wsx",
+     4.857980995127572,
+     ""
+    ]
+   ],
+   "warnings": [
+    "Short: only 8 characters.",
+    "Contains a commonly used password."
+   ],
+   "suggestions": [
+    "Use at least 15 characters.",
+    "Mix upper- and lowercase letters, digits and symbols.",
+    "Replace it with a random 15-64 character password from the generator."
+   ]
+  },
+  {
+   "password": "abcdefghijk",
+   "inputs": [],
+   "length": 11,
+   "pool": 26,
+   "classes": [
+    "lowercase"
+   ],
+   "naive": 51.70483689955201,
+   "effective": 6.459431618637297,
+   "score": 0,
+   "rating": "Very Weak",
+   "offline": "less than a second",
+   "online": "4 seconds",
+   "patterns": [
+    [
+     0,
+     11,
+     "sequence",
+     "abcdefghijk",
+     5.459431618637297,
+     ""
+    ]
+   ],
+   "warnings": [
+    "Short: only 11 characters.",
+    "Uses only lowercase.",
+    "Contains a predictable sequence or keyboard pattern."
+   ],
+   "suggestions": [
+    "Use at least 15 characters.",
+    "Mix upper- and lowercase letters, digits and symbols.",
+    "Replace it with a random 15-64 character password from the generator."
+   ]
+  },
+  {
+   "password": "ZYXWV987",
+   "inputs": [],
+   "length": 8,
+   "pool": 36,
+   "classes": [
+    "uppercase",
+    "digits"
+   ],
+   "naive": 41.3594000115385,
+   "effective": 11.906890595608518,
+   "score": 0,
+   "rating": "Very Weak",
+   "offline": "less than a second",
+   "online": "3 minutes",
+   "patterns": [
+    [
+     0,
+     5,
+     "sequence",
+     "ZYXWV",
+     5.321928094887362,
+     ""
+    ],
+    [
+     5,
+     8,
+     "sequence",
+     "987",
+     4.584962500721156,
+     ""
+    ]
+   ],
+   "warnings": [
+    "Short: only 8 characters.",
+    "Contains a predictable sequence or keyboard pattern."
+   ],
+   "suggestions": [
+    "Use at least 15 characters.",
+    "Mix upper- and lowercase letters, digits and symbols.",
+    "Replace it with a random 15-64 character password from the generator."
+   ]
+  },
+  {
+   "password": "2468aceg",
+   "inputs": [],
+   "length": 8,
+   "pool": 36,
+   "classes": [
+    "lowercase",
+    "digits"
+   ],
+   "naive": 41.3594000115385,
+   "effective": 13.321928094887362,
+   "score": 0,
+   "rating": "Very Weak",
+   "offline": "less than a second",
+   "online": "9 minutes",
+   "patterns": [
+    [
+     0,
+     4,
+     "sequence",
+     "2468",
+     6.321928094887362,
+     ""
+    ],
+    [
+     4,
+     8,
+     "sequence",
+     "aceg",
+     5.0,
+     ""
+    ]
+   ],
+   "warnings": [
+    "Short: only 8 characters.",
+    "Contains a predictable sequence or keyboard pattern."
+   ],
+   "suggestions": [
+    "Use at least 15 characters.",
+    "Mix upper- and lowercase letters, digits and symbols.",
+    "Replace it with a random 15-64 character password from the generator."
+   ]
+  },
+  {
+   "password": "!@#$%^&*",
+   "inputs": [],
+   "length": 8,
+   "pool": 33,
+   "classes": [
+    "symbols"
+   ],
+   "naive": 40.35515295486763,
+   "effective": 10.554588851677638,
+   "score": 0,
+   "rating": "Very Weak",
+   "offline": "less than a second",
+   "online": "1 minute",
+   "patterns": [
+    [
+     0,
+     8,
+     "keyboard",
+     "!@#$%^&*",
+     9.554588851677638,
+     ""
+    ]
+   ],
+   "warnings": [
+    "Short: only 8 characters.",
+    "Uses only symbols.",
+    "Contains a predictable sequence or keyboard pattern."
+   ],
+   "suggestions": [
+    "Use at least 15 characters.",
+    "Mix upper- and lowercase letters, digits and symbols.",
+    "Replace it with a random 15-64 character password from the generator."
+   ]
+  },
+  {
+   "password": "QWERTYuiop",
+   "inputs": [],
+   "length": 10,
+   "pool": 52,
+   "classes": [
+    "lowercase",
+    "uppercase"
+   ],
+   "naive": 57.004397181410916,
+   "effective": 14.04814625421956,
+   "score": 0,
+   "rating": "Very Weak",
+   "offline": "less than a second",
+   "online": "14 minutes",
+   "patterns": [
+    [
+     0,
+     10,
+     "common password",
+     "QWERTYuiop",
+     13.04814625421956,
+     ""
+    ]
+   ],
+   "warnings": [
+    "Short: only 10 characters.",
+    "Contains a commonly used password."
+   ],
+   "suggestions": [
+    "Use at least 15 characters.",
+    "Mix upper- and lowercase letters, digits and symbols.",
+    "Replace it with a random 15-64 character password from the generator."
+   ]
+  },
+  {
+   "password": "Github2024!",
+   "inputs": [
+    "github",
+    "github.com"
+   ],
+   "length": 11,
+   "pool": 95,
+   "classes": [
+    "lowercase",
+    "uppercase",
+    "digits",
+    "symbols"
+   ],
+   "naive": 72.26841169164042,
+   "effective": 17.476746203939467,
+   "score": 0,
+   "rating": "Very Weak",
+   "offline": "less than a second",
+   "online": "3 hours",
+   "patterns": [
+    [
+     0,
+     6,
+     "personal info",
+     "Github",
+     2.0,
+     ""
+    ],
+    [
+     6,
+     10,
+     "year",
+     "2024",
+     6.906890595608519,
+     ""
+    ]
+   ],
+   "warnings": [
+    "Short: only 11 characters.",
+    "Contains the site name, title or username.",
+    "Contains a year, which is easy to guess."
+   ],
+   "suggestions": [
+    "Use at least 15 characters.",
+    "Replace it with a random 15-64 character password from the generator."
+   ]
+  },
+  {
+   "password": "buhtig99",
+   "inputs": [
+    "github"
+   ],
+   "length": 8,
+   "pool": 36,
+   "classes": [
+    "lowercase",
+    "digits"
+   ],
+   "naive": 41.3594000115385,
+   "effective": 13.339850002884624,
+   "score": 0,
+   "rating": "Very Weak",
+   "offline": "less than a second",
+   "online": "9 minutes",
+   "patterns": [
+    [
+     0,
+     6,
+     "personal info",
+     "buhtig",
+     2.0,
+     "reversed"
+    ]
+   ],
+   "warnings": [
+    "Short: only 8 characters.",
+    "Contains the site name, title or username."
+   ],
+   "suggestions": [
+    "Use at least 15 characters.",
+    "Mix upper- and lowercase letters, digits and symbols.",
+    "Replace it with a random 15-64 character password from the generator."
+   ]
+  },
+  {
+   "password": "G1thub-rocks",
+   "inputs": [
+    "github"
+   ],
+   "length": 12,
+   "pool": 95,
+   "classes": [
+    "lowercase",
+    "uppercase",
+    "digits",
+    "symbols"
+   ],
+   "naive": 78.83826729997138,
+   "effective": 26.5491021527996,
+   "score": 0,
+   "rating": "Very Weak",
+   "offline": "less than a second",
+   "online": "2 months",
+   "patterns": [
+    [
+     0,
+     6,
+     "personal info",
+     "G1thub",
+     3.0,
+     "leetspeak"
+    ],
+    [
+     7,
+     11,
+     "dictionary word",
+     "rock",
+     8.409390936137703,
+     ""
+    ]
+   ],
+   "warnings": [
+    "Contains the site name, title or username.",
+    "Built from common words."
+   ],
+   "suggestions": [
+    "Swapping letters for look-alike symbols (@ for a, 0 for o) adds very little strength.",
+    "Use at least 15 characters.",
+    "Replace it with a random 15-64 character password from the generator."
+   ]
+  },
+  {
+   "password": "Smith1988!",
+   "inputs": [
+    "smith",
+    "smith88"
+   ],
+   "length": 10,
+   "pool": 95,
+   "classes": [
+    "lowercase",
+    "uppercase",
+    "digits",
+    "symbols"
+   ],
+   "naive": 65.69855608330948,
+   "effective": 17.476746203939467,
+   "score": 0,
+   "rating": "Very Weak",
+   "offline": "less than a second",
+   "online": "3 hours",
+   "patterns": [
+    [
+     0,
+     5,
+     "personal info",
+     "Smith",
+     2.0,
+     ""
+    ],
+    [
+     5,
+     9,
+     "year",
+     "1988",
+     6.906890595608519,
+     ""
+    ]
+   ],
+   "warnings": [
+    "Short: only 10 characters.",
+    "Contains the site name, title or username.",
+    "Contains a year, which is easy to guess."
+   ],
+   "suggestions": [
+    "Use at least 15 characters.",
+    "Replace it with a random 15-64 character password from the generator."
+   ]
+  },
+  {
+   "password": "dr4g0n",
+   "inputs": [],
+   "length": 6,
+   "pool": 36,
+   "classes": [
+    "lowercase",
+    "digits"
+   ],
+   "naive": 31.019550008653873,
+   "effective": 6.459431618637297,
+   "score": 0,
+   "rating": "Very Weak",
+   "offline": "less than a second",
+   "online": "4 seconds",
+   "patterns": [
+    [
+     0,
+     6,
+     "common password",
+     "dr4g0n",
+     5.459431618637297,
+     "leetspeak"
+    ]
+   ],
+   "warnings": [
+    "Short: only 6 characters.",
+    "Contains a commonly used password."
+   ],
+   "suggestions": [
+    "Swapping letters for look-alike symbols (@ for a, 0 for o) adds very little strength.",
+    "Use at least 15 characters.",
+    "Mix upper- and lowercase letters, digits and symbols.",
+    "Replace it with a random 15-64 character password from the generator."
+   ]
+  },
+  {
+   "password": "abab1212abab",
+   "inputs": [],
+   "length": 12,
+   "pool": 36,
+   "classes": [
+    "lowercase",
+    "digits"
+   ],
+   "naive": 62.039100017307746,
+   "effective": 31.445615062339094,
+   "score": 1,
+   "rating": "Weak",
+   "offline": "less than a second",
+   "online": "5 years",
+   "patterns": [
+    [
+     0,
+     4,
+     "repeat",
+     "abab",
+     10.400879436282183,
+     "\"ab\" x2"
+    ],
+    [
+     4,
+     8,
+     "repeat",
+     "1212",
+     7.643856189774724,
+     "\"12\" x2"
+    ],
+    [
+     8,
+     12,
+     "repeat",
+     "abab",
+     10.400879436282183,
+     "\"ab\" x2"
+    ]
+   ],
+   "warnings": [
+    "Contains repeated characters or patterns."
+   ],
+   "suggestions": [
+    "Use at least 15 characters.",
+    "Mix upper- and lowercase letters, digits and symbols.",
+    "Replace it with a random 15-64 character password from the generator."
+   ]
+  },
+  {
+   "password": "MonkeyMonkey",
+   "inputs": [],
+   "length": 12,
+   "pool": 52,
+   "classes": [
+    "lowercase",
+    "uppercase"
+   ],
+   "naive": 68.4052766176931,
+   "effective": 8.0,
+   "score": 0,
+   "rating": "Very Weak",
+   "offline": "less than a second",
+   "online": "13 seconds",
+   "patterns": [
+    [
+     0,
+     12,
+     "repeat",
+     "MonkeyMonkey",
+     7.0,
+     "\"Monkey\" x2"
+    ]
+   ],
+   "warnings": [
+    "Contains repeated characters or patterns."
+   ],
+   "suggestions": [
+    "Use at least 15 characters.",
+    "Mix upper- and lowercase letters, digits and symbols.",
+    "Replace it with a random 15-64 character password from the generator."
+   ]
+  },
+  {
+   "password": "pässwörd123",
+   "inputs": [],
+   "length": 11,
+   "pool": 136,
+   "classes": [
+    "lowercase",
+    "digits",
+    "unicode"
+   ],
+   "naive": 77.96209125375373,
+   "effective": 61.28466523072388,
+   "score": 3,
+   "rating": "Strong",
+   "offline": "4 years",
+   "online": "billions of years",
+   "patterns": [
+    [
+     8,
+     11,
+     "sequence",
+     "123",
+     3.584962500721156,
+     ""
+    ]
+   ],
+   "warnings": [
+    "Short: only 11 characters.",
+    "Contains a predictable sequence or keyboard pattern."
+   ],
+   "suggestions": []
+  },
+  {
+   "password": "密码password",
+   "inputs": [],
+   "length": 10,
+   "pool": 126,
+   "classes": [
+    "lowercase",
+    "unicode"
+   ],
+   "naive": 69.77279923499917,
+   "effective": 16.53952234772099,
+   "score": 0,
+   "rating": "Very Weak",
+   "offline": "less than a second",
+   "online": "1 hour",
+   "patterns": [
+    [
+     2,
+     10,
+     "common password",
+     "password",
+     1.584962500721156,
+     ""
+    ]
+   ],
+   "warnings": [
+    "Short: only 10 characters.",
+    "Contains a commonly used password."
+   ],
+   "suggestions": [
+    "Use at least 15 characters.",
+    "Mix upper- and lowercase letters, digits and symbols.",
+    "Replace it with a random 15-64 character password from the generator."
+   ]
+  },
+  {
+   "password": "Ünïcödé-パスワード-x9",
+   "inputs": [],
+   "length": 16,
+   "pool": 169,
+   "classes": [
+    "lowercase",
+    "digits",
+    "symbols",
+    "unicode"
+   ],
+   "naive": 118.41407098051495,
+   "effective": 118.41407098051492,
+   "score": 4,
+   "rating": "Very Strong",
+   "offline": "longer than the age of the universe",
+   "online": "longer than the age of the universe",
+   "patterns": [],
+   "warnings": [],
+   "suggestions": []
+  },
+  {
+   "password": "😀😀😀secret",
+   "inputs": [],
+   "length": 9,
+   "pool": 126,
+   "classes": [
+    "lowercase",
+    "unicode"
+   ],
+   "naive": 62.79551931149925,
+   "effective": 17.036173612553483,
+   "score": 0,
+   "rating": "Very Weak",
+   "offline": "less than a second",
+   "online": "2 hours",
+   "patterns": [
+    [
+     0,
+     3,
+     "repeat",
+     "😀😀😀",
+     8.228818690495881,
+     "\"😀\" x3"
+    ],
+    [
+     3,
+     9,
+     "common password",
+     "secret",
+     6.807354922057604,
+     ""
+    ]
+   ],
+   "warnings": [
+    "Short: only 9 characters.",
+    "Contains a commonly used password.",
+    "Contains repeated characters or patterns."
+   ],
+   "suggestions": [
+    "Use at least 15 characters.",
+    "Mix upper- and lowercase letters, digits and symbols.",
+    "Replace it with a random 15-64 character password from the generator."
+   ]
+  },
+  {
+   "password": "      ",
+   "inputs": [],
+   "length": 6,
+   "pool": 33,
+   "classes": [
+    "symbols"
+   ],
+   "naive": 30.26636471615072,
+   "effective": 8.629356620079609,
+   "score": 0,
+   "rating": "Very Weak",
+   "offline": "less than a second",
+   "online": "20 seconds",
+   "patterns": [
+    [
+     0,
+     6,
+     "repeat",
+     "      ",
+     7.6293566200796095,
+     "\" \" x6"
+    ]
+   ],
+   "warnings": [
+    "Short: only 6 characters.",
+    "Uses only symbols.",
+    "Contains repeated characters or patterns."
+   ],
+   "suggestions": [
+    "Use at least 15 characters.",
+    "Mix upper- and lowercase letters, digits and symbols.",
+    "Replace it with a random 15-64 character password from the generator."
+   ]
+  },
+  {
+   "password": "Velvet-Orbit-Mango-77",
+   "inputs": [],
+   "length": 21,
+   "pool": 95,
+   "classes": [
+    "lowercase",
+    "uppercase",
+    "digits",
+    "symbols"
+   ],
+   "naive": 137.9669677749499,
+   "effective": 115.39846050342581,
+   "score": 4,
+   "rating": "Very Strong",
+   "offline": "longer than the age of the universe",
+   "online": "longer than the age of the universe",
+   "patterns": [
+    [
+     13,
+     18,
+     "dictionary word",
+     "Mango",
+     9.280770770130603,
+     ""
+    ]
+   ],
+   "warnings": [
+    "Built from common words."
+   ],
+   "suggestions": []
+  },
+  {
+   "password": "letmein!!!",
+   "inputs": [],
+   "length": 10,
+   "pool": 59,
+   "classes": [
+    "lowercase",
+    "symbols"
+   ],
+   "naive": 58.82643049361842,
+   "effective": 12.716819461329948,
+   "score": 0,
+   "rating": "Very Weak",
+   "offline": "less than a second",
+   "online": "6 minutes",
+   "patterns": [
+    [
+     0,
+     7,
+     "common password",
+     "letmein",
+     4.087462841250339,
+     ""
+    ],
+    [
+     7,
+     10,
+     "repeat",
+     "!!!",
+     6.6293566200796095,
+     "\"!\" x3"
+    ]
+   ],
+   "warnings": [
+    "Short: only 10 characters.",
+    "Contains a commonly used password.",
+    "Contains repeated characters or patterns."
+   ],
+   "suggestions": [
+    "Use at least 15 characters.",
+    "Mix upper- and lowercase letters, digits and symbols.",
+    "Replace it with a random 15-64 character password from the generator."
+   ]
+  },
+  {
+   "password": "1234567890",
+   "inputs": [],
+   "length": 10,
+   "pool": 10,
+   "classes": [
+    "digits"
+   ],
+   "naive": 33.219280948873624,
+   "effective": 5.643856189774724,
+   "score": 0,
+   "rating": "Very Weak",
+   "offline": "less than a second",
+   "online": "2 seconds",
+   "patterns": [
+    [
+     0,
+     10,
+     "common password",
+     "1234567890",
+     4.643856189774724,
+     ""
+    ]
+   ],
+   "warnings": [
+    "Short: only 10 characters.",
+    "Uses only digits.",
+    "Contains a commonly used password."
+   ],
+   "suggestions": [
+    "Use at least 15 characters.",
+    "Mix upper- and lowercase letters, digits and symbols.",
+    "Replace it with a random 15-64 character password from the generator."
+   ]
+  },
+  {
+   "password": "9876543210",
+   "inputs": [],
+   "length": 10,
+   "pool": 10,
+   "classes": [
+    "digits"
+   ],
+   "naive": 33.219280948873624,
+   "effective": 7.321928094887362,
+   "score": 0,
+   "rating": "Very Weak",
+   "offline": "less than a second",
+   "online": "8 seconds",
+   "patterns": [
+    [
+     0,
+     10,
+     "sequence",
+     "9876543210",
+     6.321928094887362,
+     ""
+    ]
+   ],
+   "warnings": [
+    "Short: only 10 characters.",
+    "Uses only digits.",
+    "Contains a predictable sequence or keyboard pattern."
+   ],
+   "suggestions": [
+    "Use at least 15 characters.",
+    "Mix upper- and lowercase letters, digits and symbols.",
+    "Replace it with a random 15-64 character password from the generator."
+   ]
+  },
+  {
+   "password": "asdfghjkl;",
+   "inputs": [],
+   "length": 10,
+   "pool": 59,
+   "classes": [
+    "lowercase",
+    "symbols"
+   ],
+   "naive": 58.82643049361842,
+   "effective": 9.876516946565,
+   "score": 0,
+   "rating": "Very Weak",
+   "offline": "less than a second",
+   "online": "47 seconds",
+   "patterns": [
+    [
+     0,
+     10,
+     "keyboard",
+     "asdfghjkl;",
+     8.876516946565,
+     ""
+    ]
+   ],
+   "warnings": [
+    "Short: only 10 characters.",
+    "Contains a predictable sequence or keyboard pattern."
+   ],
+   "suggestions": [
+    "Use at least 15 characters.",
+    "Mix upper- and lowercase letters, digits and symbols.",
+    "Replace it with a random 15-64 character password from the generator."
+   ]
+  },
+  {
+   "password": "1q2w3e4r5t",
+   "inputs": [],
+   "length": 10,
+   "pool": 36,
+   "classes": [
+    "lowercase",
+    "digits"
+   ],
+   "naive": 51.69925001442312,
+   "effective": 8.159871336778389,
+   "score": 0,
+   "rating": "Very Weak",
+   "offline": "less than a second",
+   "online": "14 seconds",
+   "patterns": [
+    [
+     0,
+     10,
+     "common password",
+     "1q2w3e4r5t",
+     7.159871336778389,
+     ""
+    ]
+   ],
+   "warnings": [
+    "Short: only 10 characters.",
+    "Contains a commonly used password."
+   ],
+   "suggestions": [
+    "Use at least 15 characters.",
+    "Mix upper- and lowercase letters, digits and symbols.",
+    "Replace it with a random 15-64 character password from the generator."
+   ]
+  },
+  {
+   "password": "Passw0rd!Passw0rd!",
+   "inputs": [],
+   "length": 18,
+   "pool": 95,
+   "classes": [
+    "lowercase",
+    "uppercase",
+    "digits",
+    "symbols"
+   ],
+   "naive": 118.25740094995706,
+   "effective": 13.154818109052105,
+   "score": 0,
+   "rating": "Very Weak",
+   "offline": "less than a second",
+   "online": "8 minutes",
+   "patterns": [
+    [
+     0,
+     18,
+     "repeat",
+     "Passw0rd!Passw0rd!",
+     12.154818109052105,
+     "\"Passw0rd!\" x2"
+    ]
+   ],
+   "warnings": [
+    "Contains repeated characters or patterns."
+   ],
+   "suggestions": [
+    "Replace it with a random 15-64 character password from the generator."
+   ]
+  },
+  {
+   "password": "ilovemydog2003",
+   "inputs": [],
+   "length": 14,
+   "pool": 36,
+   "classes": [
+    "lowercase",
+    "digits"
+   ],
+   "naive": 72.37895002019238,
+   "effective": 39.95909294746182,
+   "score": 2,
+   "rating": "Fair",
+   "offline": "53 seconds",
+   "online": "thousands of years",
+   "patterns": [
+    [
+     1,
+     5,
+     "common password",
+     "love",
+     6.357552004618084,
+     ""
+    ],
+    [
+     7,
+     10,
+     "dictionary word",
+     "dog",
+     8.184875342908283,
+     ""
+    ],
+    [
+     10,
+     14,
+     "year",
+     "2003",
+     6.906890595608519,
+     ""
+    ]
+   ],
+   "warnings": [
+    "Contains a commonly used password.",
+    "Built from common words.",
+    "Contains a year, which is easy to guess."
+   ],
+   "suggestions": [
+    "Use at least 15 characters.",
+    "Mix upper- and lowercase letters, digits and symbols.",
+    "Replace it with a random 15-64 character password from the generator."
+   ]
+  },
+  {
+   "password": "SuperMan1",
+   "inputs": [],
+   "length": 9,
+   "pool": 62,
+   "classes": [
+    "lowercase",
+    "uppercase",
+    "digits"
+   ],
+   "naive": 53.587766793481876,
+   "effective": 13.828136484194108,
+   "score": 0,
+   "rating": "Very Weak",
+   "offline": "less than a second",
+   "online": "12 minutes",
+   "patterns": [
+    [
+     0,
+     9,
+     "common password",
+     "SuperMan1",
+     12.828136484194108,
+     ""
+    ]
+   ],
+   "warnings": [
+    "Short: only 9 characters.",
+    "Contains a commonly used password."
+   ],
+   "suggestions": [
+    "Use at least 15 characters.",
+    "Replace it with a random 15-64 character password from the generator."
+   ]
+  },
+  {
+   "password": "batman1939x",
+   "inputs": [],
+   "length": 11,
+   "pool": 36,
+   "classes": [
+    "lowercase",
+    "digits"
+   ],
+   "naive": 56.86917501586544,
+   "effective": 19.568668693380506,
+   "score": 0,
+   "rating": "Very Weak",
+   "offline": "less than a second",
+   "online": "11 hours",
+   "patterns": [
+    [
+     0,
+     6,
+     "common password",
+     "batman",
+     5.491853096329675,
+     ""
+    ],
+    [
+     6,
+     10,
+     "year",
+     "1939",
+     6.906890595608519,
+     ""
+    ]
+   ],
+   "warnings": [
+    "Short: only 11 characters.",
+    "Contains a commonly used password.",
+    "Contains a year, which is easy to guess."
+   ],
+   "suggestions": [
+    "Use at least 15 characters.",
+    "Mix upper- and lowercase letters, digits and symbols.",
+    "Replace it with a random 15-64 character password from the generator."
+   ]
+  },
+  {
+   "password": "<vR+aiL|{h37wDm:)RLTO.x:*ylT:ECt/Sw@xrORo}?,pc^c!,J$%HjAn0a|lk]]",
+   "inputs": [],
+   "length": 64,
+   "pool": 95,
+   "classes": [
+    "lowercase",
+    "uppercase",
+    "digits",
+    "symbols"
+   ],
+   "naive": 420.47075893318066,
+   "effective": 420.47075893318066,
+   "score": 4,
+   "rating": "Very Strong",
+   "offline": "longer than the age of the universe",
+   "online": "longer than the age of the universe",
+   "patterns": [],
+   "warnings": [],
+   "suggestions": []
+  },
+  {
+   "password": "Mn@nobpUH3aSGo_",
+   "inputs": [],
+   "length": 15,
+   "pool": 95,
+   "classes": [
+    "lowercase",
+    "uppercase",
+    "digits",
+    "symbols"
+   ],
+   "naive": 98.54783412496421,
+   "effective": 98.54783412496421,
+   "score": 4,
+   "rating": "Very Strong",
+   "offline": "billions of years",
+   "online": "longer than the age of the universe",
+   "patterns": [],
+   "warnings": [],
+   "suggestions": []
+  },
+  {
+   "password": ")UJ_0dS]#npTo2_",
+   "inputs": [],
+   "length": 15,
+   "pool": 95,
+   "classes": [
+    "lowercase",
+    "uppercase",
+    "digits",
+    "symbols"
+   ],
+   "naive": 98.54783412496421,
+   "effective": 98.54783412496421,
+   "score": 4,
+   "rating": "Very Strong",
+   "offline": "billions of years",
+   "online": "longer than the age of the universe",
+   "patterns": [],
+   "warnings": [],
+   "suggestions": []
+  },
+  {
+   "password": "}T5p|c%N2~HMzbg",
+   "inputs": [],
+   "length": 15,
+   "pool": 95,
+   "classes": [
+    "lowercase",
+    "uppercase",
+    "digits",
+    "symbols"
+   ],
+   "naive": 98.54783412496421,
+   "effective": 98.54783412496421,
+   "score": 4,
+   "rating": "Very Strong",
+   "offline": "billions of years",
+   "online": "longer than the age of the universe",
+   "patterns": [],
+   "warnings": [],
+   "suggestions": []
+  },
+  {
+   "password": "Ri}Xd.8h#D?WnAV",
+   "inputs": [],
+   "length": 15,
+   "pool": 95,
+   "classes": [
+    "lowercase",
+    "uppercase",
+    "digits",
+    "symbols"
+   ],
+   "naive": 98.54783412496421,
+   "effective": 98.54783412496421,
+   "score": 4,
+   "rating": "Very Strong",
+   "offline": "billions of years",
+   "online": "longer than the age of the universe",
+   "patterns": [],
+   "warnings": [],
+   "suggestions": []
+  },
+  {
+   "password": "S/sO1cq3f/xUYZG",
+   "inputs": [],
+   "length": 15,
+   "pool": 95,
+   "classes": [
+    "lowercase",
+    "uppercase",
+    "digits",
+    "symbols"
+   ],
+   "naive": 98.54783412496421,
+   "effective": 98.54783412496421,
+   "score": 4,
+   "rating": "Very Strong",
+   "offline": "billions of years",
+   "online": "longer than the age of the universe",
+   "patterns": [],
+   "warnings": [],
+   "suggestions": []
+  },
+  {
+   "password": "poIr5*Olx5ew|Vn",
+   "inputs": [],
+   "length": 15,
+   "pool": 95,
+   "classes": [
+    "lowercase",
+    "uppercase",
+    "digits",
+    "symbols"
+   ],
+   "naive": 98.54783412496421,
+   "effective": 98.54783412496421,
+   "score": 4,
+   "rating": "Very Strong",
+   "offline": "billions of years",
+   "online": "longer than the age of the universe",
+   "patterns": [],
+   "warnings": [],
+   "suggestions": []
+  },
+  {
+   "password": "<C$*EUrMZ3QpZ~B|%L0vuclp>1lS{Xj@",
+   "inputs": [],
+   "length": 32,
+   "pool": 95,
+   "classes": [
+    "lowercase",
+    "uppercase",
+    "digits",
+    "symbols"
+   ],
+   "naive": 210.23537946659033,
+   "effective": 210.23537946659033,
+   "score": 4,
+   "rating": "Very Strong",
+   "offline": "longer than the age of the universe",
+   "online": "longer than the age of the universe",
+   "patterns": [],
+   "warnings": [],
+   "suggestions": []
+  },
+  {
+   "password": "=G]x5=BuS@Kphd#b?m9,",
+   "inputs": [],
+   "length": 20,
+   "pool": 95,
+   "classes": [
+    "lowercase",
+    "uppercase",
+    "digits",
+    "symbols"
+   ],
+   "naive": 131.39711216661897,
+   "effective": 123.42563760124666,
+   "score": 4,
+   "rating": "Very Strong",
+   "offline": "longer than the age of the universe",
+   "online": "longer than the age of the universe",
+   "patterns": [
+    [
+     7,
+     10,
+     "dictionary word",
+     "uS@",
+     10.73809225962049,
+     "leetspeak"
+    ]
+   ],
+   "warnings": [
+    "Built from common words."
+   ],
+   "suggestions": [
+    "Swapping letters for look-alike symbols (@ for a, 0 for o) adds very little strength."
+   ]
+  },
+  {
+   "password": "N1Ibn+(Wqu{gfu0",
+   "inputs": [],
+   "length": 15,
+   "pool": 95,
+   "classes": [
+    "lowercase",
+    "uppercase",
+    "digits",
+    "symbols"
+   ],
+   "naive": 98.54783412496421,
+   "effective": 98.54783412496421,
+   "score": 4,
+   "rating": "Very Strong",
+   "offline": "billions of years",
+   "online": "longer than the age of the universe",
+   "patterns": [],
+   "warnings": [],
+   "suggestions": []
+  },
+  {
+   "password": "yYAvwg2cc,Xo$1P",
+   "inputs": [],
+   "length": 15,
+   "pool": 95,
+   "classes": [
+    "lowercase",
+    "uppercase",
+    "digits",
+    "symbols"
+   ],
+   "naive": 98.54783412496421,
+   "effective": 98.54783412496421,
+   "score": 4,
+   "rating": "Very Strong",
+   "offline": "billions of years",
+   "online": "longer than the age of the universe",
+   "patterns": [],
+   "warnings": [],
+   "suggestions": []
+  },
+  {
+   "password": "KwP9$,y|Fj?Udh<",
+   "inputs": [],
+   "length": 15,
+   "pool": 95,
+   "classes": [
+    "lowercase",
+    "uppercase",
+    "digits",
+    "symbols"
+   ],
+   "naive": 98.54783412496421,
+   "effective": 98.54783412496421,
+   "score": 4,
+   "rating": "Very Strong",
+   "offline": "billions of years",
+   "online": "longer than the age of the universe",
+   "patterns": [],
+   "warnings": [],
+   "suggestions": []
+  },
+  {
+   "password": "rg|]|PU8$l%dz)NtDxXcT3/H4.AkGz8H",
+   "inputs": [],
+   "length": 32,
+   "pool": 95,
+   "classes": [
+    "lowercase",
+    "uppercase",
+    "digits",
+    "symbols"
+   ],
+   "naive": 210.23537946659033,
+   "effective": 210.23537946659033,
+   "score": 4,
+   "rating": "Very Strong",
+   "offline": "longer than the age of the universe",
+   "online": "longer than the age of the universe",
+   "patterns": [],
+   "warnings": [],
+   "suggestions": []
+  },
+  {
+   "password": "4?)]y$ZPsY-=*@tyhmE][Gs[%fh8ZdnmLBagt?GGm6c0eyR99VkNl7S1]Mm7(y%A",
+   "inputs": [],
+   "length": 64,
+   "pool": 95,
+   "classes": [
+    "lowercase",
+    "uppercase",
+    "digits",
+    "symbols"
+   ],
+   "naive": 420.47075893318066,
+   "effective": 420.47075893318066,
+   "score": 4,
+   "rating": "Very Strong",
+   "offline": "longer than the age of the universe",
+   "online": "longer than the age of the universe",
+   "patterns": [],
+   "warnings": [],
+   "suggestions": []
+  },
+  {
+   "password": "RTc8~NAZL7z9c,[u6sYdV@{IN(nKSs;XkLo^=@SjM@|6V]o!HuC]CW}xtVpq|tNZ",
+   "inputs": [],
+   "length": 64,
+   "pool": 95,
+   "classes": [
+    "lowercase",
+    "uppercase",
+    "digits",
+    "symbols"
+   ],
+   "naive": 420.47075893318066,
+   "effective": 420.47075893318066,
+   "score": 4,
+   "rating": "Very Strong",
+   "offline": "longer than the age of the universe",
+   "online": "longer than the age of the universe",
+   "patterns": [],
+   "warnings": [],
+   "suggestions": []
+  },
+  {
+   "password": "RB76k)2z/WRm!196%IoB",
+   "inputs": [],
+   "length": 20,
+   "pool": 95,
+   "classes": [
+    "lowercase",
+    "uppercase",
+    "digits",
+    "symbols"
+   ],
+   "naive": 131.39711216661897,
+   "effective": 131.39711216661897,
+   "score": 4,
+   "rating": "Very Strong",
+   "offline": "longer than the age of the universe",
+   "online": "longer than the age of the universe",
+   "patterns": [],
+   "warnings": [],
+   "suggestions": []
+  },
+  {
+   "password": "ME~YS44J2M>-%gz",
+   "inputs": [],
+   "length": 15,
+   "pool": 95,
+   "classes": [
+    "lowercase",
+    "uppercase",
+    "digits",
+    "symbols"
+   ],
+   "naive": 98.54783412496421,
+   "effective": 98.54783412496421,
+   "score": 4,
+   "rating": "Very Strong",
+   "offline": "billions of years",
+   "online": "longer than the age of the universe",
+   "patterns": [],
+   "warnings": [],
+   "suggestions": []
+  },
+  {
+   "password": "nvG}SxN^zi4)!xO0t]a2",
+   "inputs": [],
+   "length": 20,
+   "pool": 95,
+   "classes": [
+    "lowercase",
+    "uppercase",
+    "digits",
+    "symbols"
+   ],
+   "naive": 131.39711216661897,
+   "effective": 131.39711216661897,
+   "score": 4,
+   "rating": "Very Strong",
+   "offline": "longer than the age of the universe",
+   "online": "longer than the age of the universe",
+   "patterns": [],
+   "warnings": [],
+   "suggestions": []
+  },
+  {
+   "password": "VM4s@LOMq*4,#C*",
+   "inputs": [],
+   "length": 15,
+   "pool": 95,
+   "classes": [
+    "lowercase",
+    "uppercase",
+    "digits",
+    "symbols"
+   ],
+   "naive": 98.54783412496421,
+   "effective": 98.54783412496421,
+   "score": 4,
+   "rating": "Very Strong",
+   "offline": "billions of years",
+   "online": "longer than the age of the universe",
+   "patterns": [],
+   "warnings": [],
+   "suggestions": []
+  },
+  {
+   "password": "mf~MQpE@Bc9%qb%",
+   "inputs": [],
+   "length": 15,
+   "pool": 95,
+   "classes": [
+    "lowercase",
+    "uppercase",
+    "digits",
+    "symbols"
+   ],
+   "naive": 98.54783412496421,
+   "effective": 98.54783412496421,
+   "score": 4,
+   "rating": "Very Strong",
+   "offline": "billions of years",
+   "online": "longer than the age of the universe",
+   "patterns": [],
+   "warnings": [],
+   "suggestions": []
+  },
+  {
+   "password": "[6vXm1#4eU)E1jZv/#,]D+q_VI.P*P3(g0qTsOlirHD<0+pMF:{,Sd[81)m+{!a|",
+   "inputs": [],
+   "length": 64,
+   "pool": 95,
+   "classes": [
+    "lowercase",
+    "uppercase",
+    "digits",
+    "symbols"
+   ],
+   "naive": 420.47075893318066,
+   "effective": 420.47075893318066,
+   "score": 4,
+   "rating": "Very Strong",
+   "offline": "longer than the age of the universe",
+   "online": "longer than the age of the universe",
+   "patterns": [],
+   "warnings": [],
+   "suggestions": []
+  },
+  {
+   "password": "2v)JJ2jWQJU2<)wwqW:B",
+   "inputs": [],
+   "length": 20,
+   "pool": 95,
+   "classes": [
+    "lowercase",
+    "uppercase",
+    "digits",
+    "symbols"
+   ],
+   "naive": 131.39711216661897,
+   "effective": 131.39711216661897,
+   "score": 4,
+   "rating": "Very Strong",
+   "offline": "longer than the age of the universe",
+   "online": "longer than the age of the universe",
+   "patterns": [],
+   "warnings": [],
+   "suggestions": []
+  },
+  {
+   "password": ":;kp5^i^C6_AHtW",
+   "inputs": [],
+   "length": 15,
+   "pool": 95,
+   "classes": [
+    "lowercase",
+    "uppercase",
+    "digits",
+    "symbols"
+   ],
+   "naive": 98.54783412496421,
+   "effective": 98.54783412496421,
+   "score": 4,
+   "rating": "Very Strong",
+   "offline": "billions of years",
+   "online": "longer than the age of the universe",
+   "patterns": [],
+   "warnings": [],
+   "suggestions": []
+  },
+  {
+   "password": "PC{o4cU{.6fvBHS>]7hB[84h{:jCcdA-iY#HVz+2XOFY9jx](0(pUg2y2&~WTy,3",
+   "inputs": [],
+   "length": 64,
+   "pool": 95,
+   "classes": [
+    "lowercase",
+    "uppercase",
+    "digits",
+    "symbols"
+   ],
+   "naive": 420.47075893318066,
+   "effective": 420.47075893318066,
+   "score": 4,
+   "rating": "Very Strong",
+   "offline": "longer than the age of the universe",
+   "online": "longer than the age of the universe",
+   "patterns": [],
+   "warnings": [],
+   "suggestions": []
+  },
+  {
+   "password": "zM:%>E6z<3AkbGP",
+   "inputs": [],
+   "length": 15,
+   "pool": 95,
+   "classes": [
+    "lowercase",
+    "uppercase",
+    "digits",
+    "symbols"
+   ],
+   "naive": 98.54783412496421,
+   "effective": 98.54783412496421,
+   "score": 4,
+   "rating": "Very Strong",
+   "offline": "billions of years",
+   "online": "longer than the age of the universe",
+   "patterns": [],
+   "warnings": [],
+   "suggestions": []
+  },
+  {
+   "password": "6cr9et",
+   "inputs": [],
+   "length": 6,
+   "pool": 36,
+   "classes": [
+    "lowercase",
+    "digits"
+   ],
+   "naive": 31.019550008653873,
+   "effective": 31.019550008653873,
+   "score": 1,
+   "rating": "Weak",
+   "offline": "less than a second",
+   "online": "3 years",
+   "patterns": [],
+   "warnings": [
+    "Short: only 6 characters."
+   ],
+   "suggestions": [
+    "Use at least 15 characters.",
+    "Mix upper- and lowercase letters, digits and symbols.",
+    "Replace it with a random 15-64 character password from the generator."
+   ]
+  },
+  {
+   "password": "wrpm37b6eavj4ykde5k",
+   "inputs": [],
+   "length": 19,
+   "pool": 36,
+   "classes": [
+    "lowercase",
+    "digits"
+   ],
+   "naive": 98.22857502740393,
+   "effective": 89.43761827053291,
+   "score": 4,
+   "rating": "Very Strong",
+   "offline": "billions of years",
+   "online": "longer than the age of the universe",
+   "patterns": [
+    [
+     2,
+     6,
+     "common password",
+     "pm37",
+     10.888743248898258,
+     "leetspeak, reversed"
+    ]
+   ],
+   "warnings": [
+    "Contains a commonly used password."
+   ],
+   "suggestions": [
+    "Swapping letters for look-alike symbols (@ for a, 0 for o) adds very little strength."
+   ]
+  },
+  {
+   "password": "9njbwh",
+   "inputs": [],
+   "length": 6,
+   "pool": 36,
+   "classes": [
+    "lowercase",
+    "digits"
+   ],
+   "naive": 31.019550008653873,
+   "effective": 31.019550008653873,
+   "score": 1,
+   "rating": "Weak",
+   "offline": "less than a second",
+   "online": "3 years",
+   "patterns": [],
+   "warnings": [
+    "Short: only 6 characters."
+   ],
+   "suggestions": [
+    "Use at least 15 characters.",
+    "Mix upper- and lowercase letters, digits and symbols.",
+    "Replace it with a random 15-64 character password from the generator."
+   ]
+  },
+  {
+   "password": "jt3c0rclrjtj3cyw5v34",
+   "inputs": [],
+   "length": 20,
+   "pool": 36,
+   "classes": [
+    "lowercase",
+    "digits"
+   ],
+   "naive": 103.39850002884624,
+   "effective": 103.3985000288462,
+   "score": 4,
+   "rating": "Very Strong",
+   "offline": "longer than the age of the universe",
+   "online": "longer than the age of the universe",
+   "patterns": [],
+   "warnings": [],
+   "suggestions": []
+  },
+  {
+   "password": "4k272",
+   "inputs": [],
+   "length": 5,
+   "pool": 36,
+   "classes": [
+    "lowercase",
+    "digits"
+   ],
+   "naive": 25.84962500721156,
+   "effective": 25.84962500721156,
+   "score": 0,
+   "rating": "Very Weak",
+   "offline": "less than a second",
+   "online": "1 month",
+   "patterns": [],
+   "warnings": [
+    "Short: only 5 characters."
+   ],
+   "suggestions": [
+    "Use at least 15 characters.",
+    "Mix upper- and lowercase letters, digits and symbols.",
+    "Replace it with a random 15-64 character password from the generator."
+   ]
+  },
+  {
+   "password": "rhl01h7g5yqmw",
+   "inputs": [],
+   "length": 13,
+   "pool": 36,
+   "classes": [
+    "lowercase",
+    "digits"
+   ],
+   "naive": 67.20902501875005,
+   "effective": 67.20902501875004,
+   "score": 3,
+   "rating": "Strong",
+   "offline": "centuries",
+   "online": "billions of years",
+   "patterns": [],
+   "warnings": [],
+   "suggestions": []
+  },
+  {
+   "password": "krju2ef",
+   "inputs": [],
+   "length": 7,
+   "pool": 36,
+   "classes": [
+    "lowercase",
+    "digits"
+   ],
+   "naive": 36.18947501009619,
+   "effective": 36.18947501009619,
+   "score": 2,
+   "rating": "Fair",
+   "offline": "4 seconds",
+   "online": "centuries",
+   "patterns": [],
+   "warnings": [
+    "Short: only 7 characters."
+   ],
+   "suggestions": [
+    "Use at least 15 characters.",
+    "Mix upper- and lowercase letters, digits and symbols.",
+    "Replace it with a random 15-64 character password from the generator."
+   ]
+  },
+  {
+   "password": "ndsco6fut3eqe1mg",
+   "inputs": [],
+   "length": 16,
+   "pool": 36,
+   "classes": [
+    "lowercase",
+    "digits"
+   ],
+   "naive": 82.718800023077,
+   "effective": 82.71880002307697,
+   "score": 4,
+   "rating": "Very Strong",
+   "offline": "millions of years",
+   "online": "longer than the age of the universe",
+   "patterns": [],
+   "warnings": [],
+   "suggestions": []
+  },
+  {
+   "password": "m36pxn60lntdw8j5",
+   "inputs": [],
+   "length": 16,
+   "pool": 36,
+   "classes": [
+    "lowercase",
+    "digits"
+   ],
+   "naive": 82.718800023077,
+   "effective": 82.71880002307697,
+   "score": 4,
+   "rating": "Very Strong",
+   "offline": "millions of years",
+   "online": "longer than the age of the universe",
+   "patterns": [],
+   "warnings": [],
+   "suggestions": []
+  },
+  {
+   "password": "viidkj8eukadfjnc1zu",
+   "inputs": [],
+   "length": 19,
+   "pool": 36,
+   "classes": [
+    "lowercase",
+    "digits"
+   ],
+   "naive": 98.22857502740393,
+   "effective": 98.22857502740389,
+   "score": 4,
+   "rating": "Very Strong",
+   "offline": "billions of years",
+   "online": "longer than the age of the universe",
+   "patterns": [],
+   "warnings": [],
+   "suggestions": []
+  },
+  {
+   "password": "yr8t1uj8fq",
+   "inputs": [],
+   "length": 10,
+   "pool": 36,
+   "classes": [
+    "lowercase",
+    "digits"
+   ],
+   "naive": 51.69925001442312,
+   "effective": 51.699250014423114,
+   "score": 2,
+   "rating": "Fair",
+   "offline": "2 days",
+   "online": "millions of years",
+   "patterns": [],
+   "warnings": [
+    "Short: only 10 characters."
+   ],
+   "suggestions": [
+    "Use at least 15 characters.",
+    "Mix upper- and lowercase letters, digits and symbols.",
+    "Replace it with a random 15-64 character password from the generator."
+   ]
+  },
+  {
+   "password": "0zr7hyrntzdw",
+   "inputs": [],
+   "length": 12,
+   "pool": 36,
+   "classes": [
+    "lowercase",
+    "digits"
+   ],
+   "naive": 62.039100017307746,
+   "effective": 62.03910001730773,
+   "score": 3,
+   "rating": "Strong",
+   "offline": "8 years",
+   "online": "billions of years",
+   "patterns": [],
+   "warnings": [],
+   "suggestions": []
+  },
+  {
+   "password": "o5kytae4zt14lz4ksx",
+   "inputs": [],
+   "length": 18,
+   "pool": 36,
+   "classes": [
+    "lowercase",
+    "digits"
+   ],
+   "naive": 93.05865002596161,
+   "effective": 87.91081879536989,
+   "score": 4,
+   "rating": "Very Strong",
+   "offline": "millions of years",
+   "online": "longer than the age of the universe",
+   "patterns": [
+    [
+     1,
+     4,
+     "dictionary word",
+     "5ky",
+     9.361943773735241,
+     "leetspeak"
+    ]
+   ],
+   "warnings": [
+    "Built from common words."
+   ],
+   "suggestions": [
+    "Swapping letters for look-alike symbols (@ for a, 0 for o) adds very little strength."
+   ]
+  },
+  {
+   "password": "nk734b3gbx4eivw",
+   "inputs": [],
+   "length": 15,
+   "pool": 36,
+   "classes": [
+    "lowercase",
+    "digits"
+   ],
+   "naive": 77.54887502163469,
+   "effective": 77.54887502163466,
+   "score": 3,
+   "rating": "Strong",
+   "offline": "thousands of years",
+   "online": "longer than the age of the universe",
+   "patterns": [],
+   "warnings": [],
+   "suggestions": []
+  },
+  {
+   "password": "tvsm6re8nv6vu",
+   "inputs": [],
+   "length": 13,
+   "pool": 36,
+   "classes": [
+    "lowercase",
+    "digits"
+   ],
+   "naive": 67.20902501875005,
+   "effective": 67.20902501875004,
+   "score": 3,
+   "rating": "Strong",
+   "offline": "centuries",
+   "online": "billions of years",
+   "patterns": [],
+   "warnings": [],
+   "suggestions": []
+  }
+ ],
+ "user_inputs": [
+  {
+   "args": [
+    "GitHub",
+    "octocat",
+    "me@example.com",
+    [
+     "https://www.github.com/login"
+    ]
+   ],
+   "result": [
+    "github",
+    "octocat"
+   ]
+  },
+  {
+   "args": [
+    "https://www.github.com/login smith88",
+    "",
+    "",
+    []
+   ],
+   "result": [
+    "github",
+    "https://www.github.com/login smith88",
+    "smith",
+    "smith88"
+   ]
+  },
+  {
+   "args": [
+    "My Bank",
+    "jsmith_77",
+    "",
+    [
+     "bank.example.co.uk:8443/path",
+     "androidapp://com.bank.app"
+    ]
+   ],
+   "result": [
+    "bank",
+    "example",
+    "jsmith",
+    "jsmith_77",
+    "my bank"
+   ]
+  }
+ ],
+ "human_duration": [
+  [
+   0.5,
+   "less than a second"
+  ],
+  [
+   59,
+   "59 seconds"
+  ],
+  [
+   61,
+   "1 minute"
+  ],
+  [
+   18000,
+   "5 hours"
+  ],
+  [
+   3456000,
+   "1 month"
+  ],
+  [
+   80000000.0,
+   "3 years"
+  ],
+  [
+   3200000000.0,
+   "centuries"
+  ],
+  [
+   320000000000.0,
+   "thousands of years"
+  ],
+  [
+   320000000000000.0,
+   "millions of years"
+  ],
+  [
+   3.2e+17,
+   "billions of years"
+  ],
+  [
+   3.2e+20,
+   "longer than the age of the universe"
+  ],
+  [
+   1e+300,
+   "longer than the age of the universe"
+  ]
+ ]
+}

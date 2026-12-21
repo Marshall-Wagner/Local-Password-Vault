@@ -1,0 +1,4 @@
+type,name,url,autofillUrls,email,username,password,note,totp,createTime,modifyTime,vault
+login,Shop,"https://a.com, https://b.com","[{""url"":""https://c.com"",""mode"":1}]",me@x.com,," spaced pw ","multi
+line",,1700000000,1700000100,Personal
+creditCard,Card,,,,,,"{""note"": ""my card"", ""cardholderName"": ""Jane"", ""number"": ""4111"", ""pin"": ""1""}",,1700000000,1700000000,Personal

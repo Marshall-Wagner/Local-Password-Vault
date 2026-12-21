@@ -1,0 +1,26 @@
+{
+ "hashcat6": {
+  "device": "NVIDIA GeForce RTX 3080",
+  "rates": {
+   "md5": 50000000000.0,
+   "sha256": 7000000000.0,
+   "pbkdf2": 4995.0,
+   "bcrypt": 2000.0
+  },
+  "notes": [
+   "Argon2id (this vault) is estimated from your card's memory bandwidth (760 GB/s)."
+  ]
+ },
+ "hashcat5": {
+  "device": "GeForce GTX 1080",
+  "rates": {
+   "md5": 48000000000.0,
+   "bcrypt": 812.5
+  },
+  "notes": [
+   "Mode 3200: added up 2 devices.",
+   "Not in the benchmark, so estimated from your other speeds: SHA-256, PBKDF2-SHA256 (600,000 rounds).",
+   "Argon2id (this vault) is estimated from your card's memory bandwidth (320 GB/s)."
+  ]
+ }
+}

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96">
+  <!-- Local Password Vault: a padlock on the app's navy, sky-blue accent. -->
+  <rect x="4" y="4" width="88" height="88" rx="20" fill="#0f172a"/>
+  <path d="M33 42V32a15 15 0 0 1 30 0v10" fill="none" stroke="#38bdf8" stroke-width="8" stroke-linecap="round"/>
+  <rect x="24" y="42" width="48" height="36" rx="7" fill="#38bdf8"/>
+  <circle cx="48" cy="56" r="5" fill="#0f172a"/>
+  <rect x="45.5" y="58" width="5" height="10" rx="2.5" fill="#0f172a"/>
+</svg>

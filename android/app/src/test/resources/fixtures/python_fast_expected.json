@@ -1,0 +1,62 @@
+{
+ "master": "correct horse battery staple 42!",
+ "entries": [
+  {
+   "title": "GitHub",
+   "username": "octocat",
+   "email": "octocat@example.com",
+   "password": "newer-password",
+   "urls": [
+    "https://github.com",
+    "https://gist.github.com"
+   ],
+   "notes": "line1\nline2 \"quoted\"",
+   "totp": "otpauth://totp/x?secret=ABC",
+   "folder": "Work",
+   "item_type": "login",
+   "custom_fields": [
+    {
+     "name": "PIN",
+     "value": "1234",
+     "hidden": true
+    }
+   ],
+   "password_history": [
+    {
+     "password": "S3cret-Pässwörd ✓",
+     "retired": 1796422482.539785
+    }
+   ],
+   "source": "",
+   "created": 1796422482.5397484,
+   "modified": 1796422482.539749,
+   "id": "58c85ab5630c4a83b729bd0585fe1392"
+  },
+  {
+   "title": "Note only",
+   "username": "",
+   "email": "",
+   "password": "",
+   "urls": [],
+   "notes": "secret note 😀",
+   "totp": "",
+   "folder": "",
+   "item_type": "note",
+   "custom_fields": [],
+   "password_history": [],
+   "source": "",
+   "created": 1796422482.5397751,
+   "modified": 1796422482.5397754,
+   "id": "20201d5003cf49b181be9498ffb1bd3b"
+  }
+ ],
+ "settings": {
+  "auto_lock_minutes": 5,
+  "clipboard_clear_seconds": 20,
+  "lock_on_minimize": false,
+  "generator": {
+   "length": 30,
+   "symbols": false
+  }
+ }
+}

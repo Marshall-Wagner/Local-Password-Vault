@@ -1,0 +1,13 @@
+* Device #1: GeForce GTX 1080, 2048/8192 MB allocatable, 20MCU
+* Device #2: GeForce GTX 1080, 2048/8192 MB allocatable, 20MCU
+
+Hashmode: 0 - MD5
+
+Speed.#1.........: 24000.0 MH/s (82.53ms) @ Accel:128 Loops:1024 Thr:256 Vec:1
+Speed.#2.........: 24000.0 MH/s (82.53ms) @ Accel:128 Loops:1024 Thr:256 Vec:1
+Speed.#*.........: 48000.0 MH/s
+
+Hashmode: 3200 - bcrypt $2*$, Blowfish (Unix) (Iterations: 32)
+
+Speed.#1.........:    13000 H/s (89.11ms) @ Accel:16 Loops:8 Thr:8 Vec:1
+Speed.#2.........:    13000 H/s (89.11ms) @ Accel:16 Loops:8 Thr:8 Vec:1

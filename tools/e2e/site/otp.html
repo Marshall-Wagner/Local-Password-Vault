@@ -1,0 +1,11 @@
+<!doctype html>
+<html><head><meta name="viewport" content="width=device-width, initial-scale=1"><title>Test 2FA</title>
+<style>body{font:18px sans-serif;padding:24px} input{display:block;width:100%;font-size:24px;margin:8px 0 18px;padding:10px;letter-spacing:4px} button{font-size:20px;padding:10px 24px}</style>
+</head><body>
+<h2>Two-factor authentication</h2>
+<p>Enter the code from your authenticator app.</p>
+<form action="done.html" method="get">
+  <label>Authentication code <input id="app_totp" name="app_otp" autocomplete="one-time-code" inputmode="numeric" maxlength="6"></label>
+  <button type="submit">Verify</button>
+</form>
+</body></html>

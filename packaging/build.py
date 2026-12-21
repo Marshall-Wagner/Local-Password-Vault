@@ -1,0 +1,99 @@
+"""Build "Local Password Vault.exe" (a single, self-contained Windows executable).
+
+Run it through build_exe.bat, which sets up the environment and runs the
+tests first. The finished .exe is written to the project folder, next to the
+data\\ folder, so it opens the same vault as the source version.
+"""
+
+from __future__ import annotations
+
+import os
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+
+from pwvault import APP_NAME, __version__  # noqa: E402
+
+BUILD = ROOT / "build"
+ICON = ROOT / "pwvault" / "gui" / "assets" / "vault.ico"
+SUFFIXES = ROOT / "pwvault" / "public_suffixes.txt"
+ENTRY = ROOT / "Password Vault.pyw"
+EXE = ROOT / f"{APP_NAME}.exe"
+
+
+def write_version_file() -> Path:
+    """Windows 'Properties > Details' metadata for the exe."""
+    parts = [int(p) for p in __version__.split(".")] + [0] * 4
+    numbers = tuple(parts[:4])
+    text = f"""VSVersionInfo(
+  ffi=FixedFileInfo(filevers={numbers}, prodvers={numbers}, mask=0x3f, flags=0x0, OS=0x40004,
+                    fileType=0x1, subtype=0x0, date=(0, 0)),
+  kids=[
+    StringFileInfo([StringTable('040904B0', [
+      StringStruct('FileDescription', '{APP_NAME}'),
+      StringStruct('FileVersion', '{__version__}'),
+      StringStruct('InternalName', '{APP_NAME}'),
+      StringStruct('OriginalFilename', '{APP_NAME}.exe'),
+      StringStruct('ProductName', '{APP_NAME}'),
+      StringStruct('ProductVersion', '{__version__}')])]),
+    VarFileInfo([VarStruct('Translation', [1033, 1200])])
+  ]
+)
+"""
+    path = BUILD / "version_info.txt"
+    path.write_text(text, encoding="utf-8")
+    return path
+
+
+def main() -> int:
+    """``--dist DIR`` builds into another folder (e.g. to test while the real exe is running)."""
+    import PyInstaller.__main__
+
+    global EXE
+    dist = ROOT
+    if "--dist" in sys.argv:
+        dist = Path(sys.argv[sys.argv.index("--dist") + 1]).resolve()
+        dist.mkdir(parents=True, exist_ok=True)
+        EXE = dist / f"{APP_NAME}.exe"
+    BUILD.mkdir(exist_ok=True)
+    version_file = write_version_file()
+    PyInstaller.__main__.run([
+        str(ENTRY),
+        "--name", APP_NAME,
+        "--onefile",            # one self-contained .exe
+        "--windowed",           # GUI app: no console window
+        "--noconfirm",
+        "--clean",
+        "--icon", str(ICON),
+        "--version-file", str(version_file),
+        "--add-data", f"{ICON}{os.pathsep}pwvault/gui/assets",  # window icon at runtime
+        "--add-data", f"{SUFFIXES}{os.pathsep}pwvault",  # Public Suffix List for matching logins to websites
+        "--distpath", str(dist),
+        "--workpath", str(BUILD / "work"),
+        "--specpath", str(BUILD),
+    ])
+    shutil.rmtree(BUILD / "work", ignore_errors=True)
+    size = EXE.stat().st_size / (1024 * 1024)
+    print(f"\nBuilt: {EXE}  ({size:.1f} MB)")
+
+    # Prove the packaged exe can really create, encrypt and unlock a vault.
+    print("Self-test of the built exe ...", end=" ", flush=True)
+    code = subprocess.run([str(EXE), "--self-test"], timeout=120).returncode
+    if code != 0:
+        print(f"FAILED (exit code {code})")
+        return 1
+    print("passed")
+
+    # The Firefox extension's upload-ready .zip (for signing at addons.mozilla.org).
+    from build_extension import main as build_extension
+
+    build_extension()
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

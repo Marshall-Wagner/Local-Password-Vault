@@ -1,0 +1,13 @@
+{
+  "magic": "LPV1",
+  "cipher": "AES-256-GCM",
+  "kdf": {
+    "name": "argon2id",
+    "memory_cost": 262144,
+    "iterations": 4,
+    "lanes": 4,
+    "salt": "a0pLZRnRMnpe+36LsN7N2g=="
+  },
+  "nonce": "r5r8XJ/K+VIrdhiv",
+  "ciphertext": "F1cZI5J3A5VYPhya/mbplo18FiK/JkYpd0epVnKMlWtZPo0tj6bbtQ3bNo/Zz4HBw1XtolaeWDwTxjn51O/dqXP3ZStTrW60HPMVUqC1jSBsMXJR109uLZYwvTTLv5TBZwRsl/JPo/OOipX1Uxh0D/eDOewjffF0l2k/lRX5ikN5HbsncYd18Q8LTaFv1XHHkhVpJOyQTdHwnbMm3TUoS41o71ek8IlIxonJ943CzD/bfm/mBcVcarWvhuPz9j+g9kpNLTduphlGRlYmduRpl7uTFYTzyOi2FH44I0A2lq+NZY0cAui0keezO1qpfc139DyDYzn6aGOW/9Up+BljprAnMapkBwTKgjmvuUC6WwEWBExrSwtPg+mqn1IlKWM1r2Viidm5ljmg+K/SMEGqtEw2ndlZNcKqqiict8WKNtDu7GTelrerlryQKAzB3L61K6cdAxQSS+vDt03F6h104t6BXc8jjWZ0mVGTJU/M7GZ58bT4RvinSbVLE7bpXyq7QOz42xOE2t74dNInB/wTtaEoKUrxBsN/26Wg8XAzb6vcgSkam8ciFHdCk9I71CfZEvri43Z+BuOSg8pHP3JhPcWhfg0JXTKkW3bGwWSG4fVfpk0+WHrhK6EL1wHBCXsY4PMdB5kqGZXHtS9PI2vW4ws7f/wlYNVwlZjUKmHrHLx2mgSxvxktSfmRYvAC/pV8vCpV6HU971e1+GEPo+Hx7/WgHjj/TzUdMRC9X2Yt5F+pD46qbpuDPVdz4PrUYEkGgsbj8yvkgrIzEPr0/o9gwbDCXvUsM5DbZkYK7bMF280p7vs6zXcw6RmW42Q7Hm8GP9VVCqn/H8v22c6uFChRAdDlVo79QqEI2IFav9uLTHK/hElmeI0gy/o85y6ZsUL13oXhHAvDF2fl1A+jwz4/qMfOOZe1yx3rg/W2l8y9IL4iEwtMj7B5Y1Kd3kVNv5KgupIquMeSzD/lC4EaBUyC3aFEhcUG63xDu63POImEy+96gKQ0ivnwxQ8Mp/MXh3eXiYatAD35/+IOrnPwvIhKyBhSw4q8kRa5HcCRGhM+4q9DIcMVYwTPH8FrCIxq29C7BIR4bvVFJEjCOkBhMlaDUHxGZhzmeXuSTewpbIT+sneVZCbCL4azoBSHcncteLressFRpgzjvntscNQCNg4r+EOaHlZ9RszdbSmfAjpaNNevDbsEn/6I5eRhixGw/RyGHfbdUsQWyN8uZ7IznFZFnhLPCXskMCji6fetVnt9xN1J4IpFETQjn8jU7c7HjEci1Y5fsSSMLSG3it2EQbVl0CCvCHEa2wSQcGrtrXMn8JDJQai3n/luqNHUeaBPYq3C40qS8MjzkYoMeky+JqOdstMXYJvgWxLH1XC5LP7SaflfRrWyBKGGmaWb9p4ElWvFe5yH5jP3Fy8/cg=="
+}

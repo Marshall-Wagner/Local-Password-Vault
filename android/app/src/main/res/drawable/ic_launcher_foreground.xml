@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Padlock, same design as the Windows app icon (108dp adaptive-icon canvas, safe zone 66dp). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Shackle -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="6"
+        android:pathData="M40,52 L40,42 C40,34 46.5,28 54,28 C61.5,28 68,34 68,42 L68,52" />
+    <!-- Body -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M36,48 L72,48 C74.2,48 76,49.8 76,52 L76,76 C76,78.2 74.2,80 72,80 L36,80 C33.8,80 32,78.2 32,76 L32,52 C32,49.8 33.8,48 36,48 Z" />
+    <!-- Keyhole -->
+    <path
+        android:fillColor="#1F4FB0"
+        android:pathData="M54,56 C56.8,56 59,58.2 59,61 C59,62.9 58,64.5 56.5,65.4 L58,72 L50,72 L51.5,65.4 C50,64.5 49,62.9 49,61 C49,58.2 51.2,56 54,56 Z" />
+</vector>

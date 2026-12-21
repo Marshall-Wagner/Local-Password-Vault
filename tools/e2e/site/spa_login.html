@@ -1,0 +1,19 @@
+<!doctype html>
+<html><head><meta name="viewport" content="width=device-width, initial-scale=1"><title>Test login (stays on the page)</title>
+<style>body{font:18px sans-serif;padding:24px} input{display:block;width:100%;font-size:20px;margin:8px 0 18px;padding:10px} button{font-size:20px;padding:10px 24px}</style>
+</head><body>
+<h2>Test login page (no new page after signing in)</h2>
+<form id="form">
+  <label>Username <input id="username" name="username" autocomplete="username"></label>
+  <label>Password <input id="password" name="password" type="password" autocomplete="current-password"></label>
+  <button type="submit">Sign in</button>
+</form>
+<p id="result"></p>
+<script>
+  // Like many modern sites: signing in updates this page instead of loading a new one.
+  document.getElementById("form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    document.getElementById("result").textContent = "Signed in (test page)";
+  });
+</script>
+</body></html>

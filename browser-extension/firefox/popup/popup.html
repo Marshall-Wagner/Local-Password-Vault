@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="dark">
+  <title>Local Password Vault</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <img src="../icons/icon.svg" alt="" width="22" height="22">
+    <span class="app-name">Local Password Vault</span>
+    <span class="spacer"></span>
+    <button id="generator-button" class="icon" title="Password generator" hidden>&#9881;&#xFE0E; Generate</button>
+    <button id="lock-button" class="icon" title="Lock the vault" hidden>Lock</button>
+  </header>
+  <main id="view"></main>
+  <div id="toast" role="status" hidden></div>
+  <script src="../psl.js"></script>
+  <script src="../common.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

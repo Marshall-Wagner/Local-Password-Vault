@@ -1,0 +1,13 @@
+<!doctype html>
+<html><head><title>Page with frames</title>
+<style>body{font:16px sans-serif;padding:16px} input{display:block;margin:6px 0 12px;padding:6px} iframe{width:420px;height:230px;border:1px solid #888}</style>
+</head><body>
+<h2>Main page sign-in</h2>
+<form action="done.html" method="get">
+  <input id="username" name="username" autocomplete="username">
+  <input id="password" name="password" type="password" autocomplete="current-password">
+  <input id="code" name="code" autocomplete="one-time-code" inputmode="numeric" maxlength="6">
+</form>
+<iframe id="other" src="http://127.0.0.1:8765/frame_login.html"></iframe>
+<iframe id="same" src="http://localhost:8765/frame_login.html"></iframe>
+</body></html>

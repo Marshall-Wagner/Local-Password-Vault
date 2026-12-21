@@ -1,0 +1,36 @@
+hashcat (v6.2.6) starting in benchmark mode
+
+CUDA API (CUDA 12.4)
+====================
+* Device #1: NVIDIA GeForce RTX 3080, 9086/10239 MB, 68MCU
+
+OpenCL API (OpenCL 3.0 CUDA 12.4.89) - Platform #1 [NVIDIA Corporation]
+========================================================================
+* Device #2: NVIDIA GeForce RTX 3080, skipped
+
+-------------------
+* Hash-Mode 0 (MD5)
+-------------------
+
+Speed.#1.........: 50000.0 MH/s (41.06ms) @ Accel:128 Loops:1024 Thr:256 Vec:8
+
+-------------------------
+* Hash-Mode 1400 (SHA2-256)
+-------------------------
+
+Speed.#1.........:  7000.0 MH/s (58.82ms) @ Accel:32 Loops:1024 Thr:512 Vec:1
+
+---------------------------------------------------------
+* Hash-Mode 10900 (PBKDF2-HMAC-SHA256) [Iterations: 999]
+---------------------------------------------------------
+
+Speed.#1.........:  3000.0 kH/s (64.12ms) @ Accel:8 Loops:999 Thr:1024 Vec:1
+
+----------------------------------------------------------------
+* Hash-Mode 3200 (bcrypt $2*$, Blowfish (Unix)) [Iterations: 32]
+----------------------------------------------------------------
+
+Speed.#1.........:    64000 H/s (49.10ms) @ Accel:8 Loops:32 Thr:16 Vec:1
+
+Started: Thu Dec  4 12:00:00 2026
+Stopped: Thu Dec  4 12:03:00 2026

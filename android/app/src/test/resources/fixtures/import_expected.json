@@ -1,0 +1,1108 @@
+{
+ "proton_export.zip": {
+  "entries": [
+   {
+    "title": "GitHub",
+    "username": "octocat",
+    "email": "octocat@example.com",
+    "password": "hunter2",
+    "urls": [
+     "https://github.com/",
+     "https://gist.github.com/"
+    ],
+    "notes": "work account",
+    "totp": "otpauth://totp/GitHub?secret=JBSWY3DPEHPK3PXP",
+    "folder": "Personal",
+    "item_type": "login",
+    "custom_fields": [
+     {
+      "name": "Recovery code",
+      "value": "RC-1234",
+      "hidden": true
+     },
+     {
+      "name": "Backup 2FA",
+      "value": "otpauth://totp/x?secret=ABC",
+      "hidden": true
+     }
+    ],
+    "password_history": [],
+    "source": "Proton Pass",
+    "created": 1700000000.0
+   },
+   {
+    "title": "example.org",
+    "username": "",
+    "email": "me@example.com",
+    "password": "pw2",
+    "urls": [
+     "https://www.example.org/login"
+    ],
+    "notes": "",
+    "totp": "",
+    "folder": "Personal",
+    "item_type": "login",
+    "custom_fields": [],
+    "password_history": [],
+    "source": "Proton Pass",
+    "created": 1700000000.0
+   },
+   {
+    "title": "Visa",
+    "username": "",
+    "email": "",
+    "password": "",
+    "urls": [],
+    "notes": "",
+    "totp": "",
+    "folder": "Personal",
+    "item_type": "card",
+    "custom_fields": [
+     {
+      "name": "Cardholder name",
+      "value": "Jane Doe",
+      "hidden": false
+     },
+     {
+      "name": "Number",
+      "value": "4111111111111111",
+      "hidden": true
+     },
+     {
+      "name": "Verification number",
+      "value": "123",
+      "hidden": true
+     },
+     {
+      "name": "Expiration date",
+      "value": "2028-03",
+      "hidden": false
+     },
+     {
+      "name": "Pin",
+      "value": "9876",
+      "hidden": true
+     }
+    ],
+    "password_history": [],
+    "source": "Proton Pass",
+    "created": 1700000000.0
+   },
+   {
+    "title": "Shopping alias",
+    "username": "",
+    "email": "shop.xyz@passmail.net",
+    "password": "",
+    "urls": [],
+    "notes": "",
+    "totp": "",
+    "folder": "Personal",
+    "item_type": "alias",
+    "custom_fields": [],
+    "password_history": [],
+    "source": "Proton Pass",
+    "created": 1700000000.0
+   },
+   {
+    "title": "Old intranet",
+    "username": "",
+    "email": "",
+    "password": "",
+    "urls": [],
+    "notes": "secure note body",
+    "totp": "",
+    "folder": "Work (Trash)",
+    "item_type": "note",
+    "custom_fields": [],
+    "password_history": [],
+    "source": "Proton Pass",
+    "created": 1700000000.0
+   },
+   {
+    "title": "Office WiFi",
+    "username": "",
+    "email": "",
+    "password": "wifi-pass",
+    "urls": [],
+    "notes": "",
+    "totp": "",
+    "folder": "Work",
+    "item_type": "other",
+    "custom_fields": [
+     {
+      "name": "Ssid",
+      "value": "CorpNet",
+      "hidden": false
+     },
+     {
+      "name": "Security",
+      "value": "1",
+      "hidden": false
+     },
+     {
+      "name": "Extra: Router",
+      "value": "192.168.1.1",
+      "hidden": false
+     }
+    ],
+    "password_history": [],
+    "source": "Proton Pass",
+    "created": 1700000000.0
+   }
+  ],
+  "warnings": [
+   "proton_export.zip > Proton Pass/data.json: 1 login(s) also have passkeys. Passkeys can't be exported from Proton Pass and were not imported; their passwords were."
+  ],
+  "sources": [
+   "proton_export.zip > Proton Pass/data.json - Proton Pass JSON, 6 item(s)"
+  ],
+  "plaintext_on_disk": true
+ },
+ "data.json": {
+  "entries": [
+   {
+    "title": "GitHub",
+    "username": "octocat",
+    "email": "octocat@example.com",
+    "password": "hunter2",
+    "urls": [
+     "https://github.com/",
+     "https://gist.github.com/"
+    ],
+    "notes": "work account",
+    "totp": "otpauth://totp/GitHub?secret=JBSWY3DPEHPK3PXP",
+    "folder": "Personal",
+    "item_type": "login",
+    "custom_fields": [
+     {
+      "name": "Recovery code",
+      "value": "RC-1234",
+      "hidden": true
+     },
+     {
+      "name": "Backup 2FA",
+      "value": "otpauth://totp/x?secret=ABC",
+      "hidden": true
+     }
+    ],
+    "password_history": [],
+    "source": "Proton Pass",
+    "created": 1700000000.0
+   },
+   {
+    "title": "example.org",
+    "username": "",
+    "email": "me@example.com",
+    "password": "pw2",
+    "urls": [
+     "https://www.example.org/login"
+    ],
+    "notes": "",
+    "totp": "",
+    "folder": "Personal",
+    "item_type": "login",
+    "custom_fields": [],
+    "password_history": [],
+    "source": "Proton Pass",
+    "created": 1700000000.0
+   },
+   {
+    "title": "Visa",
+    "username": "",
+    "email": "",
+    "password": "",
+    "urls": [],
+    "notes": "",
+    "totp": "",
+    "folder": "Personal",
+    "item_type": "card",
+    "custom_fields": [
+     {
+      "name": "Cardholder name",
+      "value": "Jane Doe",
+      "hidden": false
+     },
+     {
+      "name": "Number",
+      "value": "4111111111111111",
+      "hidden": true
+     },
+     {
+      "name": "Verification number",
+      "value": "123",
+      "hidden": true
+     },
+     {
+      "name": "Expiration date",
+      "value": "2028-03",
+      "hidden": false
+     },
+     {
+      "name": "Pin",
+      "value": "9876",
+      "hidden": true
+     }
+    ],
+    "password_history": [],
+    "source": "Proton Pass",
+    "created": 1700000000.0
+   },
+   {
+    "title": "Shopping alias",
+    "username": "",
+    "email": "shop.xyz@passmail.net",
+    "password": "",
+    "urls": [],
+    "notes": "",
+    "totp": "",
+    "folder": "Personal",
+    "item_type": "alias",
+    "custom_fields": [],
+    "password_history": [],
+    "source": "Proton Pass",
+    "created": 1700000000.0
+   },
+   {
+    "title": "Old intranet",
+    "username": "",
+    "email": "",
+    "password": "",
+    "urls": [],
+    "notes": "secure note body",
+    "totp": "",
+    "folder": "Work (Trash)",
+    "item_type": "note",
+    "custom_fields": [],
+    "password_history": [],
+    "source": "Proton Pass",
+    "created": 1700000000.0
+   },
+   {
+    "title": "Office WiFi",
+    "username": "",
+    "email": "",
+    "password": "wifi-pass",
+    "urls": [],
+    "notes": "",
+    "totp": "",
+    "folder": "Work",
+    "item_type": "other",
+    "custom_fields": [
+     {
+      "name": "Ssid",
+      "value": "CorpNet",
+      "hidden": false
+     },
+     {
+      "name": "Security",
+      "value": "1",
+      "hidden": false
+     },
+     {
+      "name": "Extra: Router",
+      "value": "192.168.1.1",
+      "hidden": false
+     }
+    ],
+    "password_history": [],
+    "source": "Proton Pass",
+    "created": 1700000000.0
+   }
+  ],
+  "warnings": [
+   "data.json: 1 login(s) also have passkeys. Passkeys can't be exported from Proton Pass and were not imported; their passwords were."
+  ],
+  "sources": [
+   "data.json - Proton Pass JSON, 6 item(s)"
+  ],
+  "plaintext_on_disk": true
+ },
+ "data.json.gz": {
+  "entries": [
+   {
+    "title": "GitHub",
+    "username": "octocat",
+    "email": "octocat@example.com",
+    "password": "hunter2",
+    "urls": [
+     "https://github.com/",
+     "https://gist.github.com/"
+    ],
+    "notes": "work account",
+    "totp": "otpauth://totp/GitHub?secret=JBSWY3DPEHPK3PXP",
+    "folder": "Personal",
+    "item_type": "login",
+    "custom_fields": [
+     {
+      "name": "Recovery code",
+      "value": "RC-1234",
+      "hidden": true
+     },
+     {
+      "name": "Backup 2FA",
+      "value": "otpauth://totp/x?secret=ABC",
+      "hidden": true
+     }
+    ],
+    "password_history": [],
+    "source": "Proton Pass",
+    "created": 1700000000.0
+   },
+   {
+    "title": "example.org",
+    "username": "",
+    "email": "me@example.com",
+    "password": "pw2",
+    "urls": [
+     "https://www.example.org/login"
+    ],
+    "notes": "",
+    "totp": "",
+    "folder": "Personal",
+    "item_type": "login",
+    "custom_fields": [],
+    "password_history": [],
+    "source": "Proton Pass",
+    "created": 1700000000.0
+   },
+   {
+    "title": "Visa",
+    "username": "",
+    "email": "",
+    "password": "",
+    "urls": [],
+    "notes": "",
+    "totp": "",
+    "folder": "Personal",
+    "item_type": "card",
+    "custom_fields": [
+     {
+      "name": "Cardholder name",
+      "value": "Jane Doe",
+      "hidden": false
+     },
+     {
+      "name": "Number",
+      "value": "4111111111111111",
+      "hidden": true
+     },
+     {
+      "name": "Verification number",
+      "value": "123",
+      "hidden": true
+     },
+     {
+      "name": "Expiration date",
+      "value": "2028-03",
+      "hidden": false
+     },
+     {
+      "name": "Pin",
+      "value": "9876",
+      "hidden": true
+     }
+    ],
+    "password_history": [],
+    "source": "Proton Pass",
+    "created": 1700000000.0
+   },
+   {
+    "title": "Shopping alias",
+    "username": "",
+    "email": "shop.xyz@passmail.net",
+    "password": "",
+    "urls": [],
+    "notes": "",
+    "totp": "",
+    "folder": "Personal",
+    "item_type": "alias",
+    "custom_fields": [],
+    "password_history": [],
+    "source": "Proton Pass",
+    "created": 1700000000.0
+   },
+   {
+    "title": "Old intranet",
+    "username": "",
+    "email": "",
+    "password": "",
+    "urls": [],
+    "notes": "secure note body",
+    "totp": "",
+    "folder": "Work (Trash)",
+    "item_type": "note",
+    "custom_fields": [],
+    "password_history": [],
+    "source": "Proton Pass",
+    "created": 1700000000.0
+   },
+   {
+    "title": "Office WiFi",
+    "username": "",
+    "email": "",
+    "password": "wifi-pass",
+    "urls": [],
+    "notes": "",
+    "totp": "",
+    "folder": "Work",
+    "item_type": "other",
+    "custom_fields": [
+     {
+      "name": "Ssid",
+      "value": "CorpNet",
+      "hidden": false
+     },
+     {
+      "name": "Security",
+      "value": "1",
+      "hidden": false
+     },
+     {
+      "name": "Extra: Router",
+      "value": "192.168.1.1",
+      "hidden": false
+     }
+    ],
+    "password_history": [],
+    "source": "Proton Pass",
+    "created": 1700000000.0
+   }
+  ],
+  "warnings": [
+   "data.json.gz: 1 login(s) also have passkeys. Passkeys can't be exported from Proton Pass and were not imported; their passwords were."
+  ],
+  "sources": [
+   "data.json.gz - Proton Pass JSON, 6 item(s)"
+  ],
+  "plaintext_on_disk": true
+ },
+ "nested.zip": {
+  "entries": [
+   {
+    "title": "GitHub",
+    "username": "octocat",
+    "email": "octocat@example.com",
+    "password": "hunter2",
+    "urls": [
+     "https://github.com/",
+     "https://gist.github.com/"
+    ],
+    "notes": "work account",
+    "totp": "otpauth://totp/GitHub?secret=JBSWY3DPEHPK3PXP",
+    "folder": "Personal",
+    "item_type": "login",
+    "custom_fields": [
+     {
+      "name": "Recovery code",
+      "value": "RC-1234",
+      "hidden": true
+     },
+     {
+      "name": "Backup 2FA",
+      "value": "otpauth://totp/x?secret=ABC",
+      "hidden": true
+     }
+    ],
+    "password_history": [],
+    "source": "Proton Pass",
+    "created": 1700000000.0
+   },
+   {
+    "title": "example.org",
+    "username": "",
+    "email": "me@example.com",
+    "password": "pw2",
+    "urls": [
+     "https://www.example.org/login"
+    ],
+    "notes": "",
+    "totp": "",
+    "folder": "Personal",
+    "item_type": "login",
+    "custom_fields": [],
+    "password_history": [],
+    "source": "Proton Pass",
+    "created": 1700000000.0
+   },
+   {
+    "title": "Visa",
+    "username": "",
+    "email": "",
+    "password": "",
+    "urls": [],
+    "notes": "",
+    "totp": "",
+    "folder": "Personal",
+    "item_type": "card",
+    "custom_fields": [
+     {
+      "name": "Cardholder name",
+      "value": "Jane Doe",
+      "hidden": false
+     },
+     {
+      "name": "Number",
+      "value": "4111111111111111",
+      "hidden": true
+     },
+     {
+      "name": "Verification number",
+      "value": "123",
+      "hidden": true
+     },
+     {
+      "name": "Expiration date",
+      "value": "2028-03",
+      "hidden": false
+     },
+     {
+      "name": "Pin",
+      "value": "9876",
+      "hidden": true
+     }
+    ],
+    "password_history": [],
+    "source": "Proton Pass",
+    "created": 1700000000.0
+   },
+   {
+    "title": "Shopping alias",
+    "username": "",
+    "email": "shop.xyz@passmail.net",
+    "password": "",
+    "urls": [],
+    "notes": "",
+    "totp": "",
+    "folder": "Personal",
+    "item_type": "alias",
+    "custom_fields": [],
+    "password_history": [],
+    "source": "Proton Pass",
+    "created": 1700000000.0
+   },
+   {
+    "title": "Old intranet",
+    "username": "",
+    "email": "",
+    "password": "",
+    "urls": [],
+    "notes": "secure note body",
+    "totp": "",
+    "folder": "Work (Trash)",
+    "item_type": "note",
+    "custom_fields": [],
+    "password_history": [],
+    "source": "Proton Pass",
+    "created": 1700000000.0
+   },
+   {
+    "title": "Office WiFi",
+    "username": "",
+    "email": "",
+    "password": "wifi-pass",
+    "urls": [],
+    "notes": "",
+    "totp": "",
+    "folder": "Work",
+    "item_type": "other",
+    "custom_fields": [
+     {
+      "name": "Ssid",
+      "value": "CorpNet",
+      "hidden": false
+     },
+     {
+      "name": "Security",
+      "value": "1",
+      "hidden": false
+     },
+     {
+      "name": "Extra: Router",
+      "value": "192.168.1.1",
+      "hidden": false
+     }
+    ],
+    "password_history": [],
+    "source": "Proton Pass",
+    "created": 1700000000.0
+   }
+  ],
+  "warnings": [
+   "nested.zip > inner/Proton Pass_export.zip > Proton Pass/data.json: 1 login(s) also have passkeys. Passkeys can't be exported from Proton Pass and were not imported; their passwords were."
+  ],
+  "sources": [
+   "nested.zip > inner/Proton Pass_export.zip > Proton Pass/data.json - Proton Pass JSON, 6 item(s)"
+  ],
+  "plaintext_on_disk": true
+ },
+ "backup.tar.gz": {
+  "entries": [
+   {
+    "title": "A",
+    "username": "u",
+    "email": "",
+    "password": "p",
+    "urls": [
+     "https://a.com"
+    ],
+    "notes": "",
+    "totp": "",
+    "folder": "",
+    "item_type": "login",
+    "custom_fields": [],
+    "password_history": [],
+    "source": "Chrome/Edge CSV",
+    "created": null
+   }
+  ],
+  "warnings": [],
+  "sources": [
+   "backup.tar.gz > exports/chrome.csv - Chrome/Edge CSV, 1 item(s)"
+  ],
+  "plaintext_on_disk": true
+ },
+ "protected.zip": {
+  "entries": [
+   {
+    "title": "Z",
+    "username": "u",
+    "email": "",
+    "password": "zip-pw",
+    "urls": [
+     "https://z.com"
+    ],
+    "notes": "",
+    "totp": "",
+    "folder": "",
+    "item_type": "login",
+    "custom_fields": [],
+    "password_history": [],
+    "source": "Chrome/Edge CSV",
+    "created": null
+   }
+  ],
+  "warnings": [],
+  "sources": [
+   "protected.zip > logins.csv - Chrome/Edge CSV, 1 item(s)"
+  ],
+  "plaintext_on_disk": false
+ },
+ "bitwarden.json": {
+  "entries": [
+   {
+    "title": "Bank",
+    "username": "u",
+    "email": "",
+    "password": "p",
+    "urls": [
+     "https://bank.com"
+    ],
+    "notes": "",
+    "totp": "",
+    "folder": "Banking",
+    "item_type": "login",
+    "custom_fields": [
+     {
+      "name": "PIN",
+      "value": "1234",
+      "hidden": true
+     }
+    ],
+    "password_history": [],
+    "source": "Bitwarden",
+    "created": 1796422483.1046917
+   }
+  ],
+  "warnings": [],
+  "sources": [
+   "bitwarden.json - Bitwarden JSON, 1 item(s)"
+  ],
+  "plaintext_on_disk": true
+ },
+ "proton.csv": {
+  "entries": [
+   {
+    "title": "Shop",
+    "username": "",
+    "email": "me@x.com",
+    "password": " spaced pw ",
+    "urls": [
+     "https://a.com",
+     "https://b.com",
+     "https://c.com"
+    ],
+    "notes": "multi\nline",
+    "totp": "",
+    "folder": "Personal",
+    "item_type": "login",
+    "custom_fields": [],
+    "password_history": [],
+    "source": "Proton Pass CSV",
+    "created": 1700000000.0
+   },
+   {
+    "title": "Card",
+    "username": "",
+    "email": "",
+    "password": "",
+    "urls": [],
+    "notes": "my card",
+    "totp": "",
+    "folder": "Personal",
+    "item_type": "card",
+    "custom_fields": [
+     {
+      "name": "Cardholder name",
+      "value": "Jane",
+      "hidden": false
+     },
+     {
+      "name": "Number",
+      "value": "4111",
+      "hidden": true
+     },
+     {
+      "name": "Pin",
+      "value": "1",
+      "hidden": true
+     }
+    ],
+    "password_history": [],
+    "source": "Proton Pass CSV",
+    "created": 1700000000.0
+   }
+  ],
+  "warnings": [
+   "proton.csv: Proton Pass CSV exports don't include custom fields or passkeys, and don't mark trashed items. The ZIP export (JSON) is more complete."
+  ],
+  "sources": [
+   "proton.csv - Proton Pass CSV, 2 item(s)"
+  ],
+  "plaintext_on_disk": true
+ },
+ "semicolon.csv": {
+  "entries": [
+   {
+    "title": "Bank",
+    "username": "me",
+    "email": "",
+    "password": "p",
+    "urls": [
+     "bank.com"
+    ],
+    "notes": "",
+    "totp": "",
+    "folder": "",
+    "item_type": "login",
+    "custom_fields": [],
+    "password_history": [],
+    "source": "CSV",
+    "created": 1796422483.1063514
+   }
+  ],
+  "warnings": [],
+  "sources": [
+   "semicolon.csv - CSV, 1 item(s)"
+  ],
+  "plaintext_on_disk": true
+ },
+ "bad.csv": {
+  "entries": [],
+  "warnings": [
+   "bad.csv: CSV columns not recognised (a, b, c). Expected a header such as name,url,username,password."
+  ],
+  "sources": [],
+  "plaintext_on_disk": true
+ },
+ "proton_pgp.zip": {
+  "entries": [
+   {
+    "title": "GitHub",
+    "username": "octocat",
+    "email": "octocat@example.com",
+    "password": "hunter2",
+    "urls": [
+     "https://github.com/",
+     "https://gist.github.com/"
+    ],
+    "notes": "work account",
+    "totp": "otpauth://totp/GitHub?secret=JBSWY3DPEHPK3PXP",
+    "folder": "Personal",
+    "item_type": "login",
+    "custom_fields": [
+     {
+      "name": "Recovery code",
+      "value": "RC-1234",
+      "hidden": true
+     },
+     {
+      "name": "Backup 2FA",
+      "value": "otpauth://totp/x?secret=ABC",
+      "hidden": true
+     }
+    ],
+    "password_history": [],
+    "source": "Proton Pass",
+    "created": 1700000000.0
+   },
+   {
+    "title": "example.org",
+    "username": "",
+    "email": "me@example.com",
+    "password": "pw2",
+    "urls": [
+     "https://www.example.org/login"
+    ],
+    "notes": "",
+    "totp": "",
+    "folder": "Personal",
+    "item_type": "login",
+    "custom_fields": [],
+    "password_history": [],
+    "source": "Proton Pass",
+    "created": 1700000000.0
+   },
+   {
+    "title": "Visa",
+    "username": "",
+    "email": "",
+    "password": "",
+    "urls": [],
+    "notes": "",
+    "totp": "",
+    "folder": "Personal",
+    "item_type": "card",
+    "custom_fields": [
+     {
+      "name": "Cardholder name",
+      "value": "Jane Doe",
+      "hidden": false
+     },
+     {
+      "name": "Number",
+      "value": "4111111111111111",
+      "hidden": true
+     },
+     {
+      "name": "Verification number",
+      "value": "123",
+      "hidden": true
+     },
+     {
+      "name": "Expiration date",
+      "value": "2028-03",
+      "hidden": false
+     },
+     {
+      "name": "Pin",
+      "value": "9876",
+      "hidden": true
+     }
+    ],
+    "password_history": [],
+    "source": "Proton Pass",
+    "created": 1700000000.0
+   },
+   {
+    "title": "Shopping alias",
+    "username": "",
+    "email": "shop.xyz@passmail.net",
+    "password": "",
+    "urls": [],
+    "notes": "",
+    "totp": "",
+    "folder": "Personal",
+    "item_type": "alias",
+    "custom_fields": [],
+    "password_history": [],
+    "source": "Proton Pass",
+    "created": 1700000000.0
+   },
+   {
+    "title": "Old intranet",
+    "username": "",
+    "email": "",
+    "password": "",
+    "urls": [],
+    "notes": "secure note body",
+    "totp": "",
+    "folder": "Work (Trash)",
+    "item_type": "note",
+    "custom_fields": [],
+    "password_history": [],
+    "source": "Proton Pass",
+    "created": 1700000000.0
+   },
+   {
+    "title": "Office WiFi",
+    "username": "",
+    "email": "",
+    "password": "wifi-pass",
+    "urls": [],
+    "notes": "",
+    "totp": "",
+    "folder": "Work",
+    "item_type": "other",
+    "custom_fields": [
+     {
+      "name": "Ssid",
+      "value": "CorpNet",
+      "hidden": false
+     },
+     {
+      "name": "Security",
+      "value": "1",
+      "hidden": false
+     },
+     {
+      "name": "Extra: Router",
+      "value": "192.168.1.1",
+      "hidden": false
+     }
+    ],
+    "password_history": [],
+    "source": "Proton Pass",
+    "created": 1700000000.0
+   }
+  ],
+  "warnings": [
+   "proton_pgp.zip > Proton Pass/data.pgp (decrypted): 1 login(s) also have passkeys. Passkeys can't be exported from Proton Pass and were not imported; their passwords were."
+  ],
+  "sources": [
+   "proton_pgp.zip > Proton Pass/data.pgp (decrypted) - Proton Pass JSON, 6 item(s)"
+  ],
+  "plaintext_on_disk": false
+ },
+ "bitwarden_protected_pbkdf2.json": {
+  "entries": [
+   {
+    "title": "Bank",
+    "username": "u",
+    "email": "",
+    "password": "p@ss Wörd",
+    "urls": [
+     "https://bank.com"
+    ],
+    "notes": "pin is 0000",
+    "totp": "",
+    "folder": "Banking",
+    "item_type": "login",
+    "custom_fields": [
+     {
+      "name": "PIN",
+      "value": "1234",
+      "hidden": true
+     }
+    ],
+    "password_history": [],
+    "source": "Bitwarden",
+    "created": 1796422483.3456013
+   },
+   {
+    "title": "Secure note",
+    "username": "",
+    "email": "",
+    "password": "",
+    "urls": [],
+    "notes": "hello",
+    "totp": "",
+    "folder": "",
+    "item_type": "note",
+    "custom_fields": [],
+    "password_history": [],
+    "source": "Bitwarden",
+    "created": 1796422483.3456297
+   }
+  ],
+  "warnings": [],
+  "sources": [
+   "bitwarden_protected_pbkdf2.json - Bitwarden JSON (password protected), 2 item(s)"
+  ],
+  "plaintext_on_disk": false
+ },
+ "bitwarden_protected_argon2.json": {
+  "entries": [
+   {
+    "title": "Bank",
+    "username": "u",
+    "email": "",
+    "password": "p@ss Wörd",
+    "urls": [
+     "https://bank.com"
+    ],
+    "notes": "pin is 0000",
+    "totp": "",
+    "folder": "Banking",
+    "item_type": "login",
+    "custom_fields": [
+     {
+      "name": "PIN",
+      "value": "1234",
+      "hidden": true
+     }
+    ],
+    "password_history": [],
+    "source": "Bitwarden",
+    "created": 1796422483.3619716
+   },
+   {
+    "title": "Secure note",
+    "username": "",
+    "email": "",
+    "password": "",
+    "urls": [],
+    "notes": "hello",
+    "totp": "",
+    "folder": "",
+    "item_type": "note",
+    "custom_fields": [],
+    "password_history": [],
+    "source": "Bitwarden",
+    "created": 1796422483.3619938
+   }
+  ],
+  "warnings": [],
+  "sources": [
+   "bitwarden_protected_argon2.json - Bitwarden JSON (password protected), 2 item(s)"
+  ],
+  "plaintext_on_disk": false
+ },
+ "bitwarden_account.json": {
+  "entries": [],
+  "warnings": [
+   "bitwarden_account.json: this Bitwarden export is \"account restricted\" - encrypted with your Bitwarden account key, which only Bitwarden itself can unlock. In Bitwarden, export again and choose \"Password protected\" (or unencrypted .json / .csv)."
+  ],
+  "sources": [],
+  "plaintext_on_disk": true
+ },
+ "own_export.json": {
+  "entries": [
+   {
+    "title": "From Windows",
+    "username": "",
+    "email": "",
+    "password": "x",
+    "urls": [],
+    "notes": "",
+    "totp": "",
+    "folder": "",
+    "item_type": "login",
+    "custom_fields": [
+     {
+      "name": "a",
+      "value": "b",
+      "hidden": true
+     }
+    ],
+    "password_history": [],
+    "source": "Local Password Vault export",
+    "created": null
+   }
+  ],
+  "warnings": [],
+  "sources": [
+   "own_export.json - Local Password Vault JSON, 1 item(s)"
+  ],
+  "plaintext_on_disk": true
+ }
+}

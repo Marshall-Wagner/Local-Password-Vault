@@ -1,0 +1,2359 @@
+{
+ "cases": [
+  {
+   "text": "JXFBQJJQXMOW2EZM33LCG6ZO3EPD64Q7",
+   "issuer": "",
+   "account": "",
+   "digits": 6,
+   "period": 30,
+   "codes": [
+    [
+     2308411794.4699945,
+     "228208",
+     6
+    ],
+    [
+     1586721898.6031206,
+     "259526",
+     2
+    ],
+    [
+     3905020422.3716803,
+     "505019",
+     18
+    ],
+    [
+     186330722.4710251,
+     "733804",
+     28
+    ],
+    [
+     59,
+     "286219",
+     1
+    ],
+    [
+     1111111109,
+     "692615",
+     1
+    ]
+   ]
+  },
+  {
+   "text": "stle spe5 lq2g bprr eapg t7w2 ua",
+   "issuer": "",
+   "account": "",
+   "digits": 6,
+   "period": 30,
+   "codes": [
+    [
+     1862407463.358696,
+     "399069",
+     7
+    ],
+    [
+     3693765534.555446,
+     "156200",
+     6
+    ],
+    [
+     1446329423.7782652,
+     "509928",
+     7
+    ],
+    [
+     993706339.4301972,
+     "078692",
+     11
+    ],
+    [
+     59,
+     "487989",
+     1
+    ],
+    [
+     1111111109,
+     "937393",
+     1
+    ]
+   ]
+  },
+  {
+   "text": "otpauth://totp/Site:user2%40example.com?secret=PQUZT7NP4WJSKPGWKSXU36WXCQ&issuer=Site&algorithm=SHA512&digits=6&period=60",
+   "issuer": "Site",
+   "account": "user2@example.com",
+   "digits": 6,
+   "period": 60,
+   "codes": [
+    [
+     2292103761.1095357,
+     "552944",
+     39
+    ],
+    [
+     3501911247.323553,
+     "204013",
+     33
+    ],
+    [
+     1254990051.3923872,
+     "295110",
+     9
+    ],
+    [
+     2781181465.094637,
+     "560612",
+     35
+    ],
+    [
+     59,
+     "465201",
+     1
+    ],
+    [
+     1111111109,
+     "892162",
+     31
+    ]
+   ]
+  },
+  {
+   "text": "steam://73USGL4K6IQR7HXESHC3CC7MWVLDX7A6N6JUE7WLZD7CSVPFZWHENXEO2S34E5SNFJNE25TXA34F3BUQAJFNNPNDIAN6TSGLZTETL5Q",
+   "issuer": "Steam",
+   "account": "",
+   "digits": 5,
+   "period": 30,
+   "codes": [
+    [
+     2537158262.742836,
+     "MXMXG",
+     28
+    ],
+    [
+     248991286.47475034,
+     "TGHHB",
+     14
+    ],
+    [
+     269390463.3720994,
+     "VNQFK",
+     27
+    ],
+    [
+     835052741.7846578,
+     "K7TMY",
+     19
+    ],
+    [
+     59,
+     "TYCGM",
+     1
+    ],
+    [
+     1111111109,
+     "WRYBW",
+     1
+    ]
+   ]
+  },
+  {
+   "text": "otpauth://totp/x?secret=HCXBUNAAJUZ3UDJENLAEZANRXI&encoder=steam",
+   "issuer": "Steam",
+   "account": "x",
+   "digits": 5,
+   "period": 30,
+   "codes": [
+    [
+     1896605852.9270358,
+     "C55F9",
+     28
+    ],
+    [
+     461414064.4352709,
+     "CRYJQ",
+     6
+    ],
+    [
+     1952272236.1416433,
+     "TV4G7",
+     24
+    ],
+    [
+     3911292000.5914407,
+     "Q483G",
+     30
+    ],
+    [
+     59,
+     "WH9FF",
+     1
+    ],
+    [
+     1111111109,
+     "JM6TD",
+     1
+    ]
+   ]
+  },
+  {
+   "text": "otpauth://totp/Only%20Label?secret=66pswsjuv6d7kuqlng4uwdmyf2c3wvnwokuhey32zv2gn7fwbyha",
+   "issuer": "",
+   "account": "Only Label",
+   "digits": 6,
+   "period": 30,
+   "codes": [
+    [
+     3160456546.5276995,
+     "435682",
+     14
+    ],
+    [
+     1888960249.9954212,
+     "638302",
+     11
+    ],
+    [
+     774579784.0512373,
+     "582058",
+     26
+    ],
+    [
+     2420556126.729103,
+     "012458",
+     24
+    ],
+    [
+     59,
+     "362192",
+     1
+    ],
+    [
+     1111111109,
+     "804767",
+     1
+    ]
+   ]
+  },
+  {
+   "text": "4SZLUKLQGR2PAZFMND3QB5NQFM64MZXU",
+   "issuer": "",
+   "account": "",
+   "digits": 6,
+   "period": 30,
+   "codes": [
+    [
+     3556044017.6284823,
+     "102895",
+     13
+    ],
+    [
+     1735700302.9923267,
+     "540079",
+     8
+    ],
+    [
+     2543368885.8901615,
+     "041241",
+     5
+    ],
+    [
+     346999430.6809769,
+     "305565",
+     10
+    ],
+    [
+     59,
+     "100758",
+     1
+    ],
+    [
+     1111111109,
+     "253936",
+     1
+    ]
+   ]
+  },
+  {
+   "text": "5xgs wukx iehe 33sk 6kzu 6qyk a42e pxtd nqhi a3ev poti jvsd d62q",
+   "issuer": "",
+   "account": "",
+   "digits": 6,
+   "period": 30,
+   "codes": [
+    [
+     3590816004.817515,
+     "149630",
+     6
+    ],
+    [
+     2649899321.2982645,
+     "565458",
+     19
+    ],
+    [
+     3260188129.672312,
+     "585689",
+     11
+    ],
+    [
+     2067043346.781381,
+     "691858",
+     4
+    ],
+    [
+     59,
+     "189129",
+     1
+    ],
+    [
+     1111111109,
+     "031938",
+     1
+    ]
+   ]
+  },
+  {
+   "text": "otpauth://totp/Site:user8%40example.com?secret=IJGQTYK5AJGFQSHSHUP2N5ZWDV7WDDIVGLTQ4IHCUZTI3Z7UP2CGPZKG2U7MRYVBEV55WJLMTM7E7O2JQFDO64BQZP4VG4SS3THK3VY&issuer=Site&algorithm=SHA1&digits=7&period=30",
+   "issuer": "Site",
+   "account": "user8@example.com",
+   "digits": 7,
+   "period": 30,
+   "codes": [
+    [
+     368776104.5143256,
+     "5919271",
+     6
+    ],
+    [
+     1463810057.0286193,
+     "6833990",
+     13
+    ],
+    [
+     1351918743.671484,
+     "1552358",
+     27
+    ],
+    [
+     1834683073.772731,
+     "4920111",
+     17
+    ],
+    [
+     59,
+     "8590107",
+     1
+    ],
+    [
+     1111111109,
+     "3685916",
+     1
+    ]
+   ]
+  },
+  {
+   "text": "steam://YSUZOIBZOU2SXB4L",
+   "issuer": "Steam",
+   "account": "",
+   "digits": 5,
+   "period": 30,
+   "codes": [
+    [
+     158352759.6562706,
+     "YTB63",
+     21
+    ],
+    [
+     3115989720.271569,
+     "42YMW",
+     30
+    ],
+    [
+     1081784390.0852363,
+     "WYYYC",
+     10
+    ],
+    [
+     518222237.22270924,
+     "RH5Y7",
+     13
+    ],
+    [
+     59,
+     "C6WR7",
+     1
+    ],
+    [
+     1111111109,
+     "46VP8",
+     1
+    ]
+   ]
+  },
+  {
+   "text": "otpauth://totp/x?secret=QTHUZ7NHFWHB2XOZEWEQQLMFFJYSFBZ65AC23VMJIILHUOCSQYMQ&encoder=steam",
+   "issuer": "Steam",
+   "account": "x",
+   "digits": 5,
+   "period": 30,
+   "codes": [
+    [
+     724583870.2251981,
+     "CG3V8",
+     10
+    ],
+    [
+     3728987554.073107,
+     "N7CH9",
+     26
+    ],
+    [
+     2514684388.1906686,
+     "3DVQB",
+     2
+    ],
+    [
+     2124343358.2633214,
+     "36XJ6",
+     22
+    ],
+    [
+     59,
+     "C5759",
+     1
+    ],
+    [
+     1111111109,
+     "M4R7H",
+     1
+    ]
+   ]
+  },
+  {
+   "text": "otpauth://totp/Only%20Label?secret=stsfxcvrbgabebyjmhzx3zbw3u",
+   "issuer": "",
+   "account": "Only Label",
+   "digits": 6,
+   "period": 30,
+   "codes": [
+    [
+     2626037761.4200583,
+     "524194",
+     29
+    ],
+    [
+     2183625007.7072954,
+     "974530",
+     23
+    ],
+    [
+     3554903876.5754123,
+     "110998",
+     4
+    ],
+    [
+     3881249591.9074397,
+     "270214",
+     19
+    ],
+    [
+     59,
+     "022996",
+     1
+    ],
+    [
+     1111111109,
+     "550754",
+     1
+    ]
+   ]
+  },
+  {
+   "text": "NZ226ZKHZ6YRWQQHESBNYUY4FPBZA7EW",
+   "issuer": "",
+   "account": "",
+   "digits": 6,
+   "period": 30,
+   "codes": [
+    [
+     180949969.87142986,
+     "738109",
+     11
+    ],
+    [
+     741408114.3597642,
+     "368670",
+     6
+    ],
+    [
+     1076146824.5334806,
+     "084324",
+     6
+    ],
+    [
+     14490850.664468536,
+     "548758",
+     20
+    ],
+    [
+     59,
+     "089427",
+     1
+    ],
+    [
+     1111111109,
+     "428455",
+     1
+    ]
+   ]
+  },
+  {
+   "text": "vcsx 2em6 n63f 2afl ymvp hdtg p4bc 5bzn",
+   "issuer": "",
+   "account": "",
+   "digits": 6,
+   "period": 30,
+   "codes": [
+    [
+     575460565.0756109,
+     "800435",
+     5
+    ],
+    [
+     2347202928.115933,
+     "252068",
+     12
+    ],
+    [
+     1575914562.4188821,
+     "565034",
+     18
+    ],
+    [
+     1198584237.8212378,
+     "834233",
+     3
+    ],
+    [
+     59,
+     "212245",
+     1
+    ],
+    [
+     1111111109,
+     "376638",
+     1
+    ]
+   ]
+  },
+  {
+   "text": "otpauth://totp/Site:user14%40example.com?secret=FNH4PJX5JSIUUFW3I4EHKKYPCU&issuer=Site&algorithm=SHA1&digits=8&period=30",
+   "issuer": "Site",
+   "account": "user14@example.com",
+   "digits": 8,
+   "period": 30,
+   "codes": [
+    [
+     3838064286.2593074,
+     "43774729",
+     24
+    ],
+    [
+     1506473059.529698,
+     "66424854",
+     11
+    ],
+    [
+     1805544720.8442464,
+     "15584204",
+     30
+    ],
+    [
+     203121263.61629668,
+     "11876205",
+     7
+    ],
+    [
+     59,
+     "73140740",
+     1
+    ],
+    [
+     1111111109,
+     "07414673",
+     1
+    ]
+   ]
+  },
+  {
+   "text": "steam://PX5IOAPJEMXSD4UB",
+   "issuer": "Steam",
+   "account": "",
+   "digits": 5,
+   "period": 30,
+   "codes": [
+    [
+     3236875119.043886,
+     "7XBC7",
+     21
+    ],
+    [
+     3384534515.9041348,
+     "DWMXK",
+     25
+    ],
+    [
+     939142487.3273082,
+     "XJ9V9",
+     13
+    ],
+    [
+     3025765603.9362407,
+     "Q6YJ7",
+     17
+    ],
+    [
+     59,
+     "QVHBJ",
+     1
+    ],
+    [
+     1111111109,
+     "WG9VR",
+     1
+    ]
+   ]
+  },
+  {
+   "text": "otpauth://totp/x?secret=5P6MGJ7VSMLWKJ2LVGBJWRAG6Y&encoder=steam",
+   "issuer": "Steam",
+   "account": "x",
+   "digits": 5,
+   "period": 30,
+   "codes": [
+    [
+     242644056.2545671,
+     "V5N4P",
+     24
+    ],
+    [
+     1075091063.1569922,
+     "3DP7K",
+     7
+    ],
+    [
+     2688006314.6209435,
+     "Q4J4R",
+     16
+    ],
+    [
+     2768740690.281792,
+     "BC8PD",
+     20
+    ],
+    [
+     59,
+     "HQ559",
+     1
+    ],
+    [
+     1111111109,
+     "N9NPH",
+     1
+    ]
+   ]
+  },
+  {
+   "text": "otpauth://totp/Only%20Label?secret=ssjo33xohrtj6k7sbckouj7grhdgw2zgfzeinocdr443u5x67deq",
+   "issuer": "",
+   "account": "Only Label",
+   "digits": 6,
+   "period": 30,
+   "codes": [
+    [
+     99337612.36266081,
+     "930026",
+     8
+    ],
+    [
+     14361886.678921022,
+     "206004",
+     14
+    ],
+    [
+     1966784437.9421506,
+     "280385",
+     23
+    ],
+    [
+     1803041201.9914186,
+     "501173",
+     19
+    ],
+    [
+     59,
+     "924311",
+     1
+    ],
+    [
+     1111111109,
+     "743892",
+     1
+    ]
+   ]
+  },
+  {
+   "text": "JDK3BQFBHWUQBJVNZM6WIBUUQG7CDSOH",
+   "issuer": "",
+   "account": "",
+   "digits": 6,
+   "period": 30,
+   "codes": [
+    [
+     3995170023.1424546,
+     "796247",
+     27
+    ],
+    [
+     2356706621.5396132,
+     "226759",
+     19
+    ],
+    [
+     1442837295.6936207,
+     "735330",
+     15
+    ],
+    [
+     1712211005.558264,
+     "873847",
+     25
+    ],
+    [
+     59,
+     "885035",
+     1
+    ],
+    [
+     1111111109,
+     "915208",
+     1
+    ]
+   ]
+  },
+  {
+   "text": "dcht igus jr7y rx5b mg75 wdwm naur tuxg",
+   "issuer": "",
+   "account": "",
+   "digits": 6,
+   "period": 30,
+   "codes": [
+    [
+     2459656290.7894855,
+     "925366",
+     30
+    ],
+    [
+     554290135.0406022,
+     "666404",
+     5
+    ],
+    [
+     3477915384.954462,
+     "794117",
+     6
+    ],
+    [
+     1942300321.131256,
+     "674752",
+     29
+    ],
+    [
+     59,
+     "213029",
+     1
+    ],
+    [
+     1111111109,
+     "082318",
+     1
+    ]
+   ]
+  },
+  {
+   "text": "otpauth://totp/Site:user20%40example.com?secret=IFL7DVFPSCMIFBOPPKNPPSJ5KVJCM2X6ODT2VZW2I5RHYLSZV4XKG6V4QRTQVU6E2NV4BCVND77Y5OCANYXYU76EZTSN3HYLIEINT4Q&issuer=Site&algorithm=SHA512&digits=7&period=15",
+   "issuer": "Site",
+   "account": "user20@example.com",
+   "digits": 7,
+   "period": 15,
+   "codes": [
+    [
+     292551529.1548098,
+     "4519751",
+     11
+    ],
+    [
+     3720954028.5714645,
+     "0980174",
+     2
+    ],
+    [
+     3712642843.293822,
+     "3845672",
+     2
+    ],
+    [
+     2111445661.051949,
+     "3431216",
+     14
+    ],
+    [
+     59,
+     "4838400",
+     1
+    ],
+    [
+     1111111109,
+     "1135379",
+     1
+    ]
+   ]
+  },
+  {
+   "text": "steam://4V7TO4SPJU36UKYUABAHOE43IGAN6OJSESMWFRUFOIAALGXLR2QQ",
+   "issuer": "Steam",
+   "account": "",
+   "digits": 5,
+   "period": 30,
+   "codes": [
+    [
+     2578302557.4508667,
+     "X9VVM",
+     13
+    ],
+    [
+     3535096116.136241,
+     "86W2T",
+     24
+    ],
+    [
+     1901216880.2701743,
+     "BYBG6",
+     30
+    ],
+    [
+     939072386.8311116,
+     "PRPMK",
+     4
+    ],
+    [
+     59,
+     "KGD5X",
+     1
+    ],
+    [
+     1111111109,
+     "4HWQQ",
+     1
+    ]
+   ]
+  },
+  {
+   "text": "otpauth://totp/x?secret=B3JJ2HALMP75OKMDOTM325H4CE&encoder=steam",
+   "issuer": "Steam",
+   "account": "x",
+   "digits": 5,
+   "period": 30,
+   "codes": [
+    [
+     2783291141.332732,
+     "CVHW2",
+     19
+    ],
+    [
+     2873328966.5149703,
+     "G3M6P",
+     24
+    ],
+    [
+     1449279567.079743,
+     "DTNKF",
+     3
+    ],
+    [
+     1585432833.3759198,
+     "M3K9W",
+     27
+    ],
+    [
+     59,
+     "DYMP4",
+     1
+    ],
+    [
+     1111111109,
+     "FPTP4",
+     1
+    ]
+   ]
+  },
+  {
+   "text": "otpauth://totp/Only%20Label?secret=surgt7lgt5rxn3tr",
+   "issuer": "",
+   "account": "Only Label",
+   "digits": 6,
+   "period": 30,
+   "codes": [
+    [
+     1060087822.6897339,
+     "859042",
+     8
+    ],
+    [
+     3557335504.7384753,
+     "017951",
+     26
+    ],
+    [
+     436032263.99203753,
+     "668155",
+     7
+    ],
+    [
+     2494388058.6554027,
+     "307981",
+     12
+    ],
+    [
+     59,
+     "823127",
+     1
+    ],
+    [
+     1111111109,
+     "655071",
+     1
+    ]
+   ]
+  },
+  {
+   "text": "L5ZPRVI4JLERW3IMJDKBUHS6ZHTKAOJIKSUGCXXPCCP4DP5J4JLDOAJIR4U3HVZ7NLBLNHW5FQM7EZF64RRKLOXSB7JH5TYUYAI62IA",
+   "issuer": "",
+   "account": "",
+   "digits": 6,
+   "period": 30,
+   "codes": [
+    [
+     3213352320.196531,
+     "192722",
+     30
+    ],
+    [
+     248015590.22116494,
+     "567677",
+     20
+    ],
+    [
+     779765807.01133,
+     "888313",
+     13
+    ],
+    [
+     251406964.61653045,
+     "646863",
+     26
+    ],
+    [
+     59,
+     "044646",
+     1
+    ],
+    [
+     1111111109,
+     "904419",
+     1
+    ]
+   ]
+  },
+  {
+   "text": "vw4y xkyw q2ri 3gab eegh onxt 53cy bxh4 ip7f 2be3 jv4k pi7l xeug lscr p3ic cepw uzjn unje q4vw umox 77sf q52e 2xvx qpuw s2hy tpq",
+   "issuer": "",
+   "account": "",
+   "digits": 6,
+   "period": 30,
+   "codes": [
+    [
+     1016226015.6293935,
+     "412244",
+     15
+    ],
+    [
+     1041340208.0294514,
+     "440671",
+     22
+    ],
+    [
+     1757591046.3162994,
+     "650857",
+     24
+    ],
+    [
+     742945678.3932533,
+     "282535",
+     2
+    ],
+    [
+     59,
+     "459426",
+     1
+    ],
+    [
+     1111111109,
+     "948611",
+     1
+    ]
+   ]
+  },
+  {
+   "text": "otpauth://totp/Site:user26%40example.com?secret=J2IGBJZBZKAH25RT5UJDIAXTOY&issuer=Site&algorithm=SHA256&digits=7&period=15",
+   "issuer": "Site",
+   "account": "user26@example.com",
+   "digits": 7,
+   "period": 15,
+   "codes": [
+    [
+     3507528731.038495,
+     "2090809",
+     4
+    ],
+    [
+     931570712.3046106,
+     "2887446",
+     13
+    ],
+    [
+     201564645.45646814,
+     "0597617",
+     15
+    ],
+    [
+     2401973246.7223754,
+     "1256773",
+     4
+    ],
+    [
+     59,
+     "0408033",
+     1
+    ],
+    [
+     1111111109,
+     "9741001",
+     1
+    ]
+   ]
+  },
+  {
+   "text": "steam://MMTL4W7FQUBTNM3PCO6K4SAWNCBBG2AFU7I34XU7E5UBB7PXEDIDHSSPFZJ4XCWRSGO5KGU7W3KNKCN2MTEM62AD3ZINQOROZ65OWUY",
+   "issuer": "Steam",
+   "account": "",
+   "digits": 5,
+   "period": 30,
+   "codes": [
+    [
+     519900382.0071928,
+     "PHCGY",
+     8
+    ],
+    [
+     206781612.38276526,
+     "TPYFY",
+     18
+    ],
+    [
+     569987226.7444932,
+     "CTHY3",
+     24
+    ],
+    [
+     3225872960.978583,
+     "HXNFY",
+     10
+    ],
+    [
+     59,
+     "GTGTY",
+     1
+    ],
+    [
+     1111111109,
+     "4TWNF",
+     1
+    ]
+   ]
+  },
+  {
+   "text": "otpauth://totp/x?secret=FW6VOSVSSFJFOIRXYT5WLGSAC332CG6GFRJHDT3E6JOW6FOMKDCA&encoder=steam",
+   "issuer": "Steam",
+   "account": "x",
+   "digits": 5,
+   "period": 30,
+   "codes": [
+    [
+     1436830673.30887,
+     "V23KH",
+     7
+    ],
+    [
+     597868569.1076185,
+     "B4X7C",
+     21
+    ],
+    [
+     3882769189.0264354,
+     "VM9RG",
+     11
+    ],
+    [
+     3262598958.5308733,
+     "W6JFB",
+     12
+    ],
+    [
+     59,
+     "RWT6D",
+     1
+    ],
+    [
+     1111111109,
+     "CMBPW",
+     1
+    ]
+   ]
+  },
+  {
+   "text": "otpauth://totp/Only%20Label?secret=cuj2kpgh5gonphl73hd3zzhalm",
+   "issuer": "",
+   "account": "Only Label",
+   "digits": 6,
+   "period": 30,
+   "codes": [
+    [
+     93501120.91028962,
+     "350585",
+     30
+    ],
+    [
+     2475567519.2516327,
+     "305175",
+     21
+    ],
+    [
+     1958006395.8547451,
+     "014515",
+     5
+    ],
+    [
+     941003693.5454267,
+     "218976",
+     7
+    ],
+    [
+     59,
+     "534335",
+     1
+    ],
+    [
+     1111111109,
+     "922331",
+     1
+    ]
+   ]
+  },
+  {
+   "text": "5JN7FTBWEJA3PXF3F3RBIFCCFKQCQG6BIUGSCODDIP5ZGVDREGZYCUNFRTUUTAXVNKDHTI56CJSV3TSSR2T4AVUHHIMLRZZVQHE35BY",
+   "issuer": "",
+   "account": "",
+   "digits": 6,
+   "period": 30,
+   "codes": [
+    [
+     1502959131.9113448,
+     "078846",
+     9
+    ],
+    [
+     1475777911.4651833,
+     "532363",
+     29
+    ],
+    [
+     584781776.674133,
+     "072092",
+     4
+    ],
+    [
+     1323315404.7918077,
+     "792071",
+     16
+    ],
+    [
+     59,
+     "421885",
+     1
+    ],
+    [
+     1111111109,
+     "444915",
+     1
+    ]
+   ]
+  },
+  {
+   "text": "4j2v ugex qgpk aaar",
+   "issuer": "",
+   "account": "",
+   "digits": 6,
+   "period": 30,
+   "codes": [
+    [
+     886550043.5043799,
+     "805787",
+     27
+    ],
+    [
+     1163886476.0414376,
+     "672402",
+     4
+    ],
+    [
+     2502471996.314313,
+     "266265",
+     24
+    ],
+    [
+     1670747861.6439695,
+     "539315",
+     19
+    ],
+    [
+     59,
+     "151826",
+     1
+    ],
+    [
+     1111111109,
+     "282259",
+     1
+    ]
+   ]
+  },
+  {
+   "text": "otpauth://totp/Site:user32%40example.com?secret=DBB7U5AXBMNQDNM3G23HFU42IRULX42R&issuer=Site&algorithm=SHA1&digits=6&period=15",
+   "issuer": "Site",
+   "account": "user32@example.com",
+   "digits": 6,
+   "period": 15,
+   "codes": [
+    [
+     2829890464.225801,
+     "782483",
+     11
+    ],
+    [
+     1803412410.491844,
+     "170535",
+     15
+    ],
+    [
+     254674572.89129758,
+     "571683",
+     3
+    ],
+    [
+     578766520.9557291,
+     "768673",
+     5
+    ],
+    [
+     59,
+     "609273",
+     1
+    ],
+    [
+     1111111109,
+     "157385",
+     1
+    ]
+   ]
+  },
+  {
+   "text": "steam://ZWDQKHFT4P6H6VAACYPQZT27PFIR2NIG",
+   "issuer": "Steam",
+   "account": "",
+   "digits": 5,
+   "period": 30,
+   "codes": [
+    [
+     2450558351.0077877,
+     "KFYCC",
+     19
+    ],
+    [
+     2627199648.050088,
+     "NW96V",
+     12
+    ],
+    [
+     789032672.1151632,
+     "KTM4P",
+     28
+    ],
+    [
+     1652713066.325136,
+     "KTRXH",
+     14
+    ],
+    [
+     59,
+     "NCCJT",
+     1
+    ],
+    [
+     1111111109,
+     "723TD",
+     1
+    ]
+   ]
+  },
+  {
+   "text": "otpauth://totp/x?secret=2RMZ4IEZDD2AHQG75YU6OWLTGWCXMEZ7VODBVCG7Q6LW6KYHK2CXQZ2RU5RMPKD2YLYPCAYN353Z23GIE5LUUEANHE3FFMCIBYHRKRQ&encoder=steam",
+   "issuer": "Steam",
+   "account": "x",
+   "digits": 5,
+   "period": 30,
+   "codes": [
+    [
+     2770500857.9356885,
+     "Q28V4",
+     13
+    ],
+    [
+     2535512508.232782,
+     "DHNNN",
+     12
+    ],
+    [
+     2788030894.6319723,
+     "Q6CR2",
+     26
+    ],
+    [
+     2947141052.6838617,
+     "NNJR5",
+     28
+    ],
+    [
+     59,
+     "4RF2P",
+     1
+    ],
+    [
+     1111111109,
+     "HNBVV",
+     1
+    ]
+   ]
+  },
+  {
+   "text": "otpauth://totp/Only%20Label?secret=xjtcdrbwpzuwqoir",
+   "issuer": "",
+   "account": "Only Label",
+   "digits": 6,
+   "period": 30,
+   "codes": [
+    [
+     137707291.52117544,
+     "367526",
+     29
+    ],
+    [
+     3390868988.9642982,
+     "454736",
+     22
+    ],
+    [
+     3248076073.937287,
+     "249978",
+     17
+    ],
+    [
+     2536691012.605122,
+     "021136",
+     28
+    ],
+    [
+     59,
+     "280504",
+     1
+    ],
+    [
+     1111111109,
+     "481111",
+     1
+    ]
+   ]
+  },
+  {
+   "text": "6QZUGMTIS2R2ZWEFBKZYHEAYXSSPHEYP",
+   "issuer": "",
+   "account": "",
+   "digits": 6,
+   "period": 30,
+   "codes": [
+    [
+     3156223428.6344333,
+     "197268",
+     12
+    ],
+    [
+     124993218.07770647,
+     "024146",
+     12
+    ],
+    [
+     2074489467.5322142,
+     "253224",
+     3
+    ],
+    [
+     393198053.44288516,
+     "562368",
+     7
+    ],
+    [
+     59,
+     "893851",
+     1
+    ],
+    [
+     1111111109,
+     "841199",
+     1
+    ]
+   ]
+  },
+  {
+   "text": "dbxc 5e2x 34ag pey3 akzp wmh3 l363 dbkr sfwx n72u hau7 wnnh wyya",
+   "issuer": "",
+   "account": "",
+   "digits": 6,
+   "period": 30,
+   "codes": [
+    [
+     1605082271.352547,
+     "649951",
+     19
+    ],
+    [
+     1578397837.0380912,
+     "054560",
+     23
+    ],
+    [
+     3561629764.5932345,
+     "512307",
+     26
+    ],
+    [
+     344691616.9562932,
+     "416671",
+     14
+    ],
+    [
+     59,
+     "902596",
+     1
+    ],
+    [
+     1111111109,
+     "520406",
+     1
+    ]
+   ]
+  },
+  {
+   "text": "otpauth://totp/Site:user38%40example.com?secret=XZUZXBW3K7BHP22A&issuer=Site&algorithm=SHA512&digits=8&period=60",
+   "issuer": "Site",
+   "account": "user38@example.com",
+   "digits": 8,
+   "period": 60,
+   "codes": [
+    [
+     3011957663.4570627,
+     "23406834",
+     37
+    ],
+    [
+     2585199535.902861,
+     "37303331",
+     5
+    ],
+    [
+     1393941777.395638,
+     "78283764",
+     3
+    ],
+    [
+     1306640819.362765,
+     "67746734",
+     1
+    ],
+    [
+     59,
+     "38669223",
+     1
+    ],
+    [
+     1111111109,
+     "73868849",
+     31
+    ]
+   ]
+  },
+  {
+   "text": "steam://42SVN3PAQN3EBK7MPFRIRGSPJ4",
+   "issuer": "Steam",
+   "account": "",
+   "digits": 5,
+   "period": 30,
+   "codes": [
+    [
+     3899069346.415431,
+     "F5TQW",
+     24
+    ],
+    [
+     2892639557.318764,
+     "TW825",
+     13
+    ],
+    [
+     2411580399.339758,
+     "3J3F7",
+     21
+    ],
+    [
+     1394528334.1683252,
+     "273F4",
+     6
+    ],
+    [
+     59,
+     "P55P3",
+     1
+    ],
+    [
+     1111111109,
+     "KFX6B",
+     1
+    ]
+   ]
+  },
+  {
+   "text": "otpauth://totp/x?secret=U5QIINCUGRSMITKLTKMN5DDEG4&encoder=steam",
+   "issuer": "Steam",
+   "account": "x",
+   "digits": 5,
+   "period": 30,
+   "codes": [
+    [
+     2551923451.1674194,
+     "5HFD7",
+     29
+    ],
+    [
+     427478858.25647104,
+     "FCYH2",
+     22
+    ],
+    [
+     825775858.3202394,
+     "V3FPF",
+     2
+    ],
+    [
+     1553364856.9558961,
+     "2YYXW",
+     14
+    ],
+    [
+     59,
+     "D5PD5",
+     1
+    ],
+    [
+     1111111109,
+     "XHPW4",
+     1
+    ]
+   ]
+  },
+  {
+   "text": "otpauth://totp/Only%20Label?secret=a3gn64mx5ufura6p",
+   "issuer": "",
+   "account": "Only Label",
+   "digits": 6,
+   "period": 30,
+   "codes": [
+    [
+     22070638.565593548,
+     "575881",
+     2
+    ],
+    [
+     969136980.4145062,
+     "148059",
+     30
+    ],
+    [
+     3411565286.816012,
+     "657807",
+     4
+    ],
+    [
+     2804647671.4008455,
+     "295665",
+     9
+    ],
+    [
+     59,
+     "676692",
+     1
+    ],
+    [
+     1111111109,
+     "491994",
+     1
+    ]
+   ]
+  },
+  {
+   "text": "252XKXB75DO2BBJS2Z6MYUEA3D36SCWRLWTQLR72GYJYA32SM2ZDH2LI6MEL3L6S5FVV5SB6WYOIDDGDZQPQMJWW262ION3STPGXBSA",
+   "issuer": "",
+   "account": "",
+   "digits": 6,
+   "period": 30,
+   "codes": [
+    [
+     1848466194.0340033,
+     "216485",
+     6
+    ],
+    [
+     658133391.4190286,
+     "554712",
+     9
+    ],
+    [
+     3717675679.224953,
+     "069412",
+     11
+    ],
+    [
+     275579834.2696547,
+     "946218",
+     16
+    ],
+    [
+     59,
+     "518569",
+     1
+    ],
+    [
+     1111111109,
+     "044739",
+     1
+    ]
+   ]
+  },
+  {
+   "text": "6bzu vngt 56le b4fv owem bao2 l4",
+   "issuer": "",
+   "account": "",
+   "digits": 6,
+   "period": 30,
+   "codes": [
+    [
+     1926275938.8296318,
+     "039188",
+     2
+    ],
+    [
+     3221746287.3992147,
+     "424073",
+     3
+    ],
+    [
+     3195651748.2165008,
+     "393891",
+     2
+    ],
+    [
+     1431909687.6671083,
+     "714860",
+     3
+    ],
+    [
+     59,
+     "213440",
+     1
+    ],
+    [
+     1111111109,
+     "347418",
+     1
+    ]
+   ]
+  },
+  {
+   "text": "otpauth://totp/Site:user44%40example.com?secret=UT27RWZLXFHJXRI5FOTEPMAHAVVSJFUA&issuer=Site&algorithm=SHA512&digits=6&period=60",
+   "issuer": "Site",
+   "account": "user44@example.com",
+   "digits": 6,
+   "period": 60,
+   "codes": [
+    [
+     570930208.3901715,
+     "917193",
+     32
+    ],
+    [
+     934565758.277877,
+     "960699",
+     2
+    ],
+    [
+     3105222298.2633047,
+     "291738",
+     2
+    ],
+    [
+     1385776304.7482128,
+     "317624",
+     16
+    ],
+    [
+     59,
+     "768650",
+     1
+    ],
+    [
+     1111111109,
+     "900419",
+     31
+    ]
+   ]
+  },
+  {
+   "text": "steam://NLHFKLUYMX6W2KHAHM6IPVTXI4",
+   "issuer": "Steam",
+   "account": "",
+   "digits": 5,
+   "period": 30,
+   "codes": [
+    [
+     1892967209.0136025,
+     "CB29J",
+     1
+    ],
+    [
+     2228812308.8614483,
+     "GKBQT",
+     12
+    ],
+    [
+     1937482519.957249,
+     "N3DVT",
+     11
+    ],
+    [
+     3621853355.897094,
+     "3T87R",
+     25
+    ],
+    [
+     59,
+     "GCWN9",
+     1
+    ],
+    [
+     1111111109,
+     "4NXFV",
+     1
+    ]
+   ]
+  },
+  {
+   "text": "otpauth://totp/x?secret=P37VIA2SUTX75F7OX7NNMJS4XAHAUF5JGD37QSIRNXKEBLJQXOXA&encoder=steam",
+   "issuer": "Steam",
+   "account": "x",
+   "digits": 5,
+   "period": 30,
+   "codes": [
+    [
+     1898134105.7575936,
+     "5FBTX",
+     5
+    ],
+    [
+     2102150456.7302923,
+     "4P548",
+     4
+    ],
+    [
+     3082297560.940151,
+     "XHXYT",
+     30
+    ],
+    [
+     842901148.9197924,
+     "BXGG2",
+     2
+    ],
+    [
+     59,
+     "KHH5D",
+     1
+    ],
+    [
+     1111111109,
+     "H8NP4",
+     1
+    ]
+   ]
+  },
+  {
+   "text": "otpauth://totp/Only%20Label?secret=v7miaguusw27ztvkroygr7b4vfrkfgkbfqkmztyzzsmtoayxmhzq",
+   "issuer": "",
+   "account": "Only Label",
+   "digits": 6,
+   "period": 30,
+   "codes": [
+    [
+     2434742473.54221,
+     "598105",
+     17
+    ],
+    [
+     2632060797.814988,
+     "799028",
+     3
+    ],
+    [
+     3156107947.255456,
+     "952360",
+     23
+    ],
+    [
+     3639288739.670808,
+     "282947",
+     11
+    ],
+    [
+     59,
+     "522121",
+     1
+    ],
+    [
+     1111111109,
+     "887688",
+     1
+    ]
+   ]
+  },
+  {
+   "text": "YBFSU3AU5JMTGXAS24ZQNPCHT2CJUXWXCGRQVXA37YKDZV6P4QRAPRSP6PJTIKXRNRGQPWQCAQ7C23Z6ILYQTDL44ZPRTO2KFOLP72Y",
+   "issuer": "",
+   "account": "",
+   "digits": 6,
+   "period": 30,
+   "codes": [
+    [
+     2678165046.3445992,
+     "170835",
+     24
+    ],
+    [
+     3560027845.3245926,
+     "116402",
+     5
+    ],
+    [
+     3654084562.1918263,
+     "217539",
+     8
+    ],
+    [
+     210643461.8595272,
+     "539955",
+     9
+    ],
+    [
+     59,
+     "809079",
+     1
+    ],
+    [
+     1111111109,
+     "908103",
+     1
+    ]
+   ]
+  },
+  {
+   "text": "aupq okgh t6pv j6i6",
+   "issuer": "",
+   "account": "",
+   "digits": 6,
+   "period": 30,
+   "codes": [
+    [
+     1265117984.043526,
+     "237688",
+     16
+    ],
+    [
+     3795039849.72725,
+     "016646",
+     21
+    ],
+    [
+     2911065919.361226,
+     "355591",
+     11
+    ],
+    [
+     1879208167.6983669,
+     "712149",
+     23
+    ],
+    [
+     59,
+     "582385",
+     1
+    ],
+    [
+     1111111109,
+     "810736",
+     1
+    ]
+   ]
+  },
+  {
+   "text": "otpauth://totp/Site:user50%40example.com?secret=JI53SU6V6TC6PC5KSWHR7KQHJU&issuer=Site&algorithm=SHA512&digits=7&period=60",
+   "issuer": "Site",
+   "account": "user50@example.com",
+   "digits": 7,
+   "period": 60,
+   "codes": [
+    [
+     1714247464.42996,
+     "5849421",
+     56
+    ],
+    [
+     3552496112.7671905,
+     "7233658",
+     28
+    ],
+    [
+     1506707411.6276724,
+     "1477170",
+     49
+    ],
+    [
+     2739287834.6502748,
+     "0999222",
+     46
+    ],
+    [
+     59,
+     "4197008",
+     1
+    ],
+    [
+     1111111109,
+     "3045045",
+     31
+    ]
+   ]
+  },
+  {
+   "text": "steam://O7TZCAFEQ2E5QUAVSNEEXDH7WEV7RQ3GO6PB3SXONGBAJRPLFS2SA56LQSSPIZ3ANRRC6XEUXG344TD6C36L6NV65UUU7IIPWCHQUMA",
+   "issuer": "Steam",
+   "account": "",
+   "digits": 5,
+   "period": 30,
+   "codes": [
+    [
+     134316301.48422036,
+     "Q2D85",
+     29
+    ],
+    [
+     3961618568.6221886,
+     "7PVDV",
+     22
+    ],
+    [
+     3464329974.814485,
+     "R3PYV",
+     6
+    ],
+    [
+     1945262121.7581916,
+     "KDWQR",
+     9
+    ],
+    [
+     59,
+     "6HFC9",
+     1
+    ],
+    [
+     1111111109,
+     "QQ424",
+     1
+    ]
+   ]
+  },
+  {
+   "text": "otpauth://totp/x?secret=NWCY7WRR4RBYEE5NMZOMCKQODII332XZEDFT2LUDUN3S3SK54VI326DRLAJYHNA6BYMIJ5Y4GNFKEATFTDQTL4NFX2B4OP5763BFNYI&encoder=steam",
+   "issuer": "Steam",
+   "account": "x",
+   "digits": 5,
+   "period": 30,
+   "codes": [
+    [
+     953829848.9914547,
+     "YCP69",
+     22
+    ],
+    [
+     572597232.8871034,
+     "R7NCR",
+     18
+    ],
+    [
+     2710570779.2094283,
+     "DFTFD",
+     21
+    ],
+    [
+     50456239.816492945,
+     "NHT6X",
+     11
+    ],
+    [
+     59,
+     "PJTPF",
+     1
+    ],
+    [
+     1111111109,
+     "P6DB3",
+     1
+    ]
+   ]
+  },
+  {
+   "text": "otpauth://totp/Only%20Label?secret=cjihaj57i7sddrile3t23jlx6q",
+   "issuer": "",
+   "account": "Only Label",
+   "digits": 6,
+   "period": 30,
+   "codes": [
+    [
+     462441552.52525634,
+     "819007",
+     18
+    ],
+    [
+     1464128319.7035754,
+     "849012",
+     21
+    ],
+    [
+     1327916300.94203,
+     "181473",
+     10
+    ],
+    [
+     2944251360.199642,
+     "352937",
+     30
+    ],
+    [
+     59,
+     "889140",
+     1
+    ],
+    [
+     1111111109,
+     "792870",
+     1
+    ]
+   ]
+  },
+  {
+   "text": "45FOATEI23JH4TYNRKL2WVMF7M",
+   "issuer": "",
+   "account": "",
+   "digits": 6,
+   "period": 30,
+   "codes": [
+    [
+     436951348.72397333,
+     "560103",
+     2
+    ],
+    [
+     1824738618.825919,
+     "913347",
+     12
+    ],
+    [
+     1929745200.6986191,
+     "655606",
+     30
+    ],
+    [
+     613476126.748972,
+     "956686",
+     24
+    ],
+    [
+     59,
+     "953974",
+     1
+    ],
+    [
+     1111111109,
+     "455713",
+     1
+    ]
+   ]
+  },
+  {
+   "text": "dvwp jer5 qnt3 vxmf pj4t dr4u 2rjr 3fsj bdrk 4r7c acjf 7og6 ctiw 7dk4 izoh kwle fawp 3dcz nfdg fhlh auq5 ahfr voip ylqh 2h2e jca",
+   "issuer": "",
+   "account": "",
+   "digits": 6,
+   "period": 30,
+   "codes": [
+    [
+     993359928.9075184,
+     "041418",
+     12
+    ],
+    [
+     2252510423.410619,
+     "608309",
+     7
+    ],
+    [
+     3942853551.1225734,
+     "833180",
+     9
+    ],
+    [
+     146683250.7696174,
+     "529725",
+     10
+    ],
+    [
+     59,
+     "975705",
+     1
+    ],
+    [
+     1111111109,
+     "840000",
+     1
+    ]
+   ]
+  },
+  {
+   "text": "otpauth://totp/Site:user56%40example.com?secret=AK3OIJB5WZ62JQY7SU373ZANIQFHYLLS&issuer=Site&algorithm=SHA512&digits=6&period=15",
+   "issuer": "Site",
+   "account": "user56@example.com",
+   "digits": 6,
+   "period": 15,
+   "codes": [
+    [
+     410701641.79542345,
+     "929394",
+     9
+    ],
+    [
+     1001832322.9360648,
+     "397892",
+     8
+    ],
+    [
+     3268614708.0467353,
+     "275731",
+     12
+    ],
+    [
+     120294213.87467255,
+     "485977",
+     12
+    ],
+    [
+     59,
+     "748562",
+     1
+    ],
+    [
+     1111111109,
+     "076834",
+     1
+    ]
+   ]
+  },
+  {
+   "text": "steam://MOCQT3L24M2LGMC3",
+   "issuer": "Steam",
+   "account": "",
+   "digits": 5,
+   "period": 30,
+   "codes": [
+    [
+     180682488.47165912,
+     "D7745",
+     12
+    ],
+    [
+     492196663.1664438,
+     "X7GXT",
+     17
+    ],
+    [
+     1974367636.0220337,
+     "JTV9V",
+     14
+    ],
+    [
+     2003022156.9988534,
+     "DNXFN",
+     24
+    ],
+    [
+     59,
+     "BTBKK",
+     1
+    ],
+    [
+     1111111109,
+     "KM52D",
+     1
+    ]
+   ]
+  },
+  {
+   "text": "otpauth://totp/x?secret=HA7D5T2GOR2EX3GLKQE4PVYSZINLTLON&encoder=steam",
+   "issuer": "Steam",
+   "account": "x",
+   "digits": 5,
+   "period": 30,
+   "codes": [
+    [
+     961508358.6743016,
+     "B2TQH",
+     12
+    ],
+    [
+     1340330145.2257795,
+     "VNFYF",
+     15
+    ],
+    [
+     1742327536.4347167,
+     "Q5579",
+     14
+    ],
+    [
+     3924883650.673167,
+     "56G3Y",
+     30
+    ],
+    [
+     59,
+     "XB4XG",
+     1
+    ],
+    [
+     1111111109,
+     "BBKTN",
+     1
+    ]
+   ]
+  },
+  {
+   "text": "otpauth://totp/Only%20Label?secret=zun2ms5up7malorxl4r2nxlgbjzupv6l",
+   "issuer": "",
+   "account": "Only Label",
+   "digits": 6,
+   "period": 30,
+   "codes": [
+    [
+     3106318324.7299647,
+     "270576",
+     26
+    ],
+    [
+     3747738821.915725,
+     "102512",
+     19
+    ],
+    [
+     2532846064.769085,
+     "074023",
+     26
+    ],
+    [
+     3237074374.56221,
+     "990032",
+     26
+    ],
+    [
+     59,
+     "358164",
+     1
+    ],
+    [
+     1111111109,
+     "173058",
+     1
+    ]
+   ]
+  }
+ ],
+ "errors": {
+  "": "No 2FA key is stored.",
+  "hello world 1": "A 2FA key only contains the letters A-Z and the digits 2-7. Check what you pasted.",
+  "otpauth://hotp/x?secret=JBSWY3DP&counter=1": "This is a counter-based (HOTP) key. Only time-based (TOTP) codes are supported.",
+  "otpauth://totp/x?digits=6": "The otpauth:// link has no secret in it.",
+  "otpauth://totp/x?secret=JBSWY3DP&algorithm=MD5": "Unsupported 2FA algorithm: MD5.",
+  "JBSWY3D!": "A 2FA key only contains the letters A-Z and the digits 2-7. Check what you pasted.",
+  "otpauth://totp/x?secret=JBSWY3DP&digits=4": "The otpauth:// link asks for an unusual code length (6-10 digits are supported).",
+  "otpauth://other/x?secret=JBSWY3DP": "This otpauth:// link isn't a time-based (TOTP) code."
+ },
+ "strict": {
+  "hello world": "That 2FA key is too short - setup keys are usually 16 or 32 characters (letters A-Z and digits 2-7).",
+  "JBSWY3DPEHPK3PXP": null,
+  "JBSW Y3DP EHPK 3PX": "That 2FA key is too short - setup keys are usually 16 or 32 characters (letters A-Z and digits 2-7)."
+ }
+}

@@ -1,0 +1,1278 @@
+{
+ "entries": [
+  {
+   "title": "GitHub",
+   "username": "octocat",
+   "email": "octo@example.com",
+   "password": "pa,ss\"word\nline2",
+   "urls": [
+    "https://github.com",
+    "https://gist.github.com"
+   ],
+   "notes": "Recovery: see drawer",
+   "totp": "JBSWY3DPEHPK3PXPJBSWY3DPEHPK3PXP",
+   "folder": "Work",
+   "item_type": "login",
+   "custom_fields": [
+    {
+     "name": "PIN",
+     "value": "1234",
+     "hidden": true
+    }
+   ],
+   "password_history": [
+    {
+     "password": "old-pw",
+     "retired": 1700000000.5
+    }
+   ],
+   "source": "",
+   "created": 1797230584.0672174,
+   "modified": 1797230584.0672178,
+   "id": "12471e02a7f14a218da7b789c9b0ff22"
+  },
+  {
+   "title": "Notes only",
+   "username": "",
+   "email": "",
+   "password": "",
+   "urls": [],
+   "notes": "Line 1\r\nLine 2, with comma",
+   "totp": "",
+   "folder": "",
+   "item_type": "note",
+   "custom_fields": [],
+   "password_history": [],
+   "source": "",
+   "created": 1797230584.067241,
+   "modified": 1797230584.0672412,
+   "id": "624312031abd4ae89d920f18dab0065e"
+  },
+  {
+   "title": "Ünïcödé ✓",
+   "username": "名前",
+   "email": "",
+   "password": "пароль",
+   "urls": [],
+   "notes": "",
+   "totp": "",
+   "folder": "",
+   "item_type": "login",
+   "custom_fields": [],
+   "password_history": [],
+   "source": "",
+   "created": 1797230584.0672472,
+   "modified": 1797230584.0672472,
+   "id": "757d375d91f8491c87dbb6d123b67d91"
+  }
+ ],
+ "csv": "name,url,username,email,password,note,totp,folder,type\r\nGitHub,\"https://github.com, https://gist.github.com\",octocat,octo@example.com,\"pa,ss\"\"word\nline2\",Recovery: see drawer,JBSWY3DPEHPK3PXPJBSWY3DPEHPK3PXP,Work,login\r\nNotes only,,,,,\"Line 1\r\nLine 2, with comma\",,,note\r\nÜnïcödé ✓,,名前,,пароль,,,,login\r\n",
+ "rich_entries": [
+  {
+   "title": "GitHub",
+   "username": "octocat",
+   "email": "octo@example.com",
+   "password": "pa,ss\"word\nline2",
+   "urls": [
+    "https://github.com",
+    "https://gist.github.com"
+   ],
+   "notes": "Recovery: see drawer",
+   "totp": "JBSWY3DPEHPK3PXPJBSWY3DPEHPK3PXP",
+   "folder": "Work",
+   "item_type": "login",
+   "custom_fields": [
+    {
+     "name": "PIN",
+     "value": "1234",
+     "hidden": true
+    }
+   ],
+   "password_history": [
+    {
+     "password": "old-pw",
+     "retired": 1700000000.5
+    }
+   ],
+   "source": "",
+   "created": 1797230584.0672517,
+   "modified": 1797230584.0672517,
+   "id": "8ab9c0ba5b5440b4a653100a8964ed90"
+  },
+  {
+   "title": "Notes only",
+   "username": "",
+   "email": "",
+   "password": "",
+   "urls": [],
+   "notes": "Line 1\r\nLine 2, with comma",
+   "totp": "",
+   "folder": "",
+   "item_type": "note",
+   "custom_fields": [],
+   "password_history": [],
+   "source": "",
+   "created": 1797230584.067254,
+   "modified": 1797230584.067254,
+   "id": "4b429294a21c4426b8543605df62f77b"
+  },
+  {
+   "title": "Ünïcödé ✓",
+   "username": "名前",
+   "email": "",
+   "password": "пароль",
+   "urls": [],
+   "notes": "",
+   "totp": "",
+   "folder": "",
+   "item_type": "login",
+   "custom_fields": [],
+   "password_history": [],
+   "source": "",
+   "created": 1797230584.067256,
+   "modified": 1797230584.067256,
+   "id": "4dd3fa3b743940c88693a9c8a5f9eca0"
+  },
+  {
+   "title": "Visa",
+   "username": "",
+   "email": "",
+   "password": "",
+   "urls": [],
+   "notes": "",
+   "totp": "",
+   "folder": "Personal",
+   "item_type": "card",
+   "custom_fields": [
+    {
+     "name": "Cardholder name",
+     "value": "Jane Doe",
+     "hidden": false
+    },
+    {
+     "name": "Number",
+     "value": "4111111111111111",
+     "hidden": true
+    },
+    {
+     "name": "Pin",
+     "value": "9876",
+     "hidden": true
+    }
+   ],
+   "password_history": [],
+   "source": "",
+   "created": 1700000000.25,
+   "modified": 1700000123.75,
+   "id": "89ead0165a194193a3fb3623c16b21c2"
+  },
+  {
+   "title": "Shopping alias",
+   "username": "",
+   "email": "shop.xyz@passmail.net",
+   "password": "",
+   "urls": [],
+   "notes": "",
+   "totp": "",
+   "folder": "",
+   "item_type": "alias",
+   "custom_fields": [],
+   "password_history": [],
+   "source": "",
+   "created": 1797230584.0672612,
+   "modified": 1797230584.0672612,
+   "id": "5dd2915496654d929b46cc3757599b1e"
+  },
+  {
+   "title": "Old intranet",
+   "username": "",
+   "email": "",
+   "password": "",
+   "urls": [],
+   "notes": "secure note body",
+   "totp": "",
+   "folder": "Work (Trash)",
+   "item_type": "note",
+   "custom_fields": [],
+   "password_history": [],
+   "source": "",
+   "created": 1797230584.0672626,
+   "modified": 1797230584.0672626,
+   "id": "39839781dc9c47f2b8176ed78465a481"
+  },
+  {
+   "title": "Office WiFi",
+   "username": "",
+   "email": "",
+   "password": "wifi-pass",
+   "urls": [],
+   "notes": "",
+   "totp": "",
+   "folder": "",
+   "item_type": "other",
+   "custom_fields": [
+    {
+     "name": "Ssid",
+     "value": "CorpNet",
+     "hidden": false
+    }
+   ],
+   "password_history": [],
+   "source": "",
+   "created": 1797230584.067265,
+   "modified": 1797230584.067265,
+   "id": "f9cbc9bae9184a83b72f44e5f8a0f39a"
+  },
+  {
+   "title": "Mail",
+   "username": "",
+   "email": "me@example.com",
+   "password": "pw2",
+   "urls": [
+    "https://www.example.org/login"
+   ],
+   "notes": "",
+   "totp": "otpauth://totp/Mail:me?secret=JBSWY3DPEHPK3PXP&issuer=Mail",
+   "folder": "",
+   "item_type": "login",
+   "custom_fields": [],
+   "password_history": [],
+   "source": "",
+   "created": 1797230584.0672667,
+   "modified": 1797230584.0672667,
+   "id": "60fea934831a47899d2bd197b60b1c32"
+  },
+  {
+   "title": "Passport",
+   "username": "jdoe",
+   "email": "",
+   "password": "",
+   "urls": [],
+   "notes": "",
+   "totp": "",
+   "folder": "",
+   "item_type": "identity",
+   "custom_fields": [
+    {
+     "name": "Passport number",
+     "value": "X1",
+     "hidden": true
+    }
+   ],
+   "password_history": [],
+   "source": "",
+   "created": 1797230584.067269,
+   "modified": 1797230584.067269,
+   "id": "c4ca0e9ad43647b790134e42cbb83667"
+  }
+ ],
+ "bitwarden": {
+  "encrypted": false,
+  "folders": [
+   {
+    "id": "c3863da6-7e9b-3c66-98a8-42827200bf73",
+    "name": "Work"
+   },
+   {
+    "id": "55c12916-5f02-3aff-b743-d1c85f0982fa",
+    "name": "Personal"
+   },
+   {
+    "id": "f3fab527-ef33-37b4-b386-ac137615c814",
+    "name": "Work (Trash)"
+   }
+  ],
+  "items": [
+   {
+    "id": "5c94a43d-c835-3587-9bdd-d2332743ed59",
+    "organizationId": null,
+    "folderId": "c3863da6-7e9b-3c66-98a8-42827200bf73",
+    "type": 1,
+    "reprompt": 0,
+    "name": "GitHub",
+    "notes": "Recovery: see drawer",
+    "favorite": false,
+    "fields": [
+     {
+      "name": "Email",
+      "value": "octo@example.com",
+      "type": 0,
+      "linkedId": null
+     },
+     {
+      "name": "PIN",
+      "value": "1234",
+      "type": 1,
+      "linkedId": null
+     }
+    ],
+    "passwordHistory": [
+     {
+      "lastUsedDate": "2023-11-14T22:13:20.500Z",
+      "password": "old-pw"
+     }
+    ],
+    "revisionDate": "2026-12-14T06:43:04.067Z",
+    "creationDate": "2026-12-14T06:43:04.067Z",
+    "deletedDate": null,
+    "collectionIds": null,
+    "login": {
+     "uris": [
+      {
+       "match": null,
+       "uri": "https://github.com"
+      },
+      {
+       "match": null,
+       "uri": "https://gist.github.com"
+      }
+     ],
+     "username": "octocat",
+     "password": "pa,ss\"word\nline2",
+     "totp": "JBSWY3DPEHPK3PXPJBSWY3DPEHPK3PXP",
+     "fido2Credentials": []
+    }
+   },
+   {
+    "id": "882e9b71-30af-3480-b471-563ede8849ee",
+    "organizationId": null,
+    "folderId": null,
+    "type": 2,
+    "reprompt": 0,
+    "name": "Notes only",
+    "notes": "Line 1\r\nLine 2, with comma",
+    "favorite": false,
+    "fields": [],
+    "passwordHistory": null,
+    "revisionDate": "2026-12-14T06:43:04.067Z",
+    "creationDate": "2026-12-14T06:43:04.067Z",
+    "deletedDate": null,
+    "collectionIds": null,
+    "secureNote": {
+     "type": 0
+    }
+   },
+   {
+    "id": "608eae64-d023-37f1-96b0-528e9439b12c",
+    "organizationId": null,
+    "folderId": null,
+    "type": 1,
+    "reprompt": 0,
+    "name": "Ünïcödé ✓",
+    "notes": null,
+    "favorite": false,
+    "fields": [],
+    "passwordHistory": null,
+    "revisionDate": "2026-12-14T06:43:04.067Z",
+    "creationDate": "2026-12-14T06:43:04.067Z",
+    "deletedDate": null,
+    "collectionIds": null,
+    "login": {
+     "uris": [],
+     "username": "名前",
+     "password": "пароль",
+     "totp": null,
+     "fido2Credentials": []
+    }
+   },
+   {
+    "id": "1b3b2fe3-9612-326d-8f98-1f9eb43b82ce",
+    "organizationId": null,
+    "folderId": "55c12916-5f02-3aff-b743-d1c85f0982fa",
+    "type": 3,
+    "reprompt": 0,
+    "name": "Visa",
+    "notes": null,
+    "favorite": false,
+    "fields": [
+     {
+      "name": "Cardholder name",
+      "value": "Jane Doe",
+      "type": 0,
+      "linkedId": null
+     },
+     {
+      "name": "Number",
+      "value": "4111111111111111",
+      "type": 1,
+      "linkedId": null
+     },
+     {
+      "name": "Pin",
+      "value": "9876",
+      "type": 1,
+      "linkedId": null
+     }
+    ],
+    "passwordHistory": null,
+    "revisionDate": "2023-11-14T22:15:23.750Z",
+    "creationDate": "2023-11-14T22:13:20.250Z",
+    "deletedDate": null,
+    "collectionIds": null,
+    "card": {
+     "cardholderName": null,
+     "brand": null,
+     "number": null,
+     "expMonth": null,
+     "expYear": null,
+     "code": null
+    }
+   },
+   {
+    "id": "f91913d2-55ed-317c-bdb1-78c91b803150",
+    "organizationId": null,
+    "folderId": null,
+    "type": 1,
+    "reprompt": 0,
+    "name": "Shopping alias",
+    "notes": null,
+    "favorite": false,
+    "fields": [],
+    "passwordHistory": null,
+    "revisionDate": "2026-12-14T06:43:04.067Z",
+    "creationDate": "2026-12-14T06:43:04.067Z",
+    "deletedDate": null,
+    "collectionIds": null,
+    "login": {
+     "uris": [],
+     "username": "shop.xyz@passmail.net",
+     "password": null,
+     "totp": null,
+     "fido2Credentials": []
+    }
+   },
+   {
+    "id": "aa92e0c2-2838-3336-9250-ce8ec9f57752",
+    "organizationId": null,
+    "folderId": "f3fab527-ef33-37b4-b386-ac137615c814",
+    "type": 2,
+    "reprompt": 0,
+    "name": "Old intranet",
+    "notes": "secure note body",
+    "favorite": false,
+    "fields": [],
+    "passwordHistory": null,
+    "revisionDate": "2026-12-14T06:43:04.067Z",
+    "creationDate": "2026-12-14T06:43:04.067Z",
+    "deletedDate": null,
+    "collectionIds": null,
+    "secureNote": {
+     "type": 0
+    }
+   },
+   {
+    "id": "6ce6f393-c5ee-34e1-837a-71e658f57153",
+    "organizationId": null,
+    "folderId": null,
+    "type": 1,
+    "reprompt": 0,
+    "name": "Office WiFi",
+    "notes": null,
+    "favorite": false,
+    "fields": [
+     {
+      "name": "Ssid",
+      "value": "CorpNet",
+      "type": 0,
+      "linkedId": null
+     }
+    ],
+    "passwordHistory": null,
+    "revisionDate": "2026-12-14T06:43:04.067Z",
+    "creationDate": "2026-12-14T06:43:04.067Z",
+    "deletedDate": null,
+    "collectionIds": null,
+    "login": {
+     "uris": [],
+     "username": null,
+     "password": "wifi-pass",
+     "totp": null,
+     "fido2Credentials": []
+    }
+   },
+   {
+    "id": "dfaceece-564b-36ac-a5de-1ebd1c177e35",
+    "organizationId": null,
+    "folderId": null,
+    "type": 1,
+    "reprompt": 0,
+    "name": "Mail",
+    "notes": null,
+    "favorite": false,
+    "fields": [],
+    "passwordHistory": null,
+    "revisionDate": "2026-12-14T06:43:04.067Z",
+    "creationDate": "2026-12-14T06:43:04.067Z",
+    "deletedDate": null,
+    "collectionIds": null,
+    "login": {
+     "uris": [
+      {
+       "match": null,
+       "uri": "https://www.example.org/login"
+      }
+     ],
+     "username": "me@example.com",
+     "password": "pw2",
+     "totp": "otpauth://totp/Mail:me?secret=JBSWY3DPEHPK3PXP&issuer=Mail",
+     "fido2Credentials": []
+    }
+   },
+   {
+    "id": "c34a6a42-ca2a-3538-8a68-fe691d03db84",
+    "organizationId": null,
+    "folderId": null,
+    "type": 4,
+    "reprompt": 0,
+    "name": "Passport",
+    "notes": null,
+    "favorite": false,
+    "fields": [
+     {
+      "name": "Username",
+      "value": "jdoe",
+      "type": 0,
+      "linkedId": null
+     },
+     {
+      "name": "Passport number",
+      "value": "X1",
+      "type": 1,
+      "linkedId": null
+     }
+    ],
+    "passwordHistory": null,
+    "revisionDate": "2026-12-14T06:43:04.067Z",
+    "creationDate": "2026-12-14T06:43:04.067Z",
+    "deletedDate": null,
+    "collectionIds": null,
+    "identity": {
+     "title": null,
+     "firstName": null,
+     "middleName": null,
+     "lastName": null,
+     "address1": null,
+     "address2": null,
+     "address3": null,
+     "city": null,
+     "state": null,
+     "postalCode": null,
+     "country": null,
+     "company": null,
+     "email": null,
+     "phone": null,
+     "ssn": null,
+     "username": null,
+     "passportNumber": null,
+     "licenseNumber": null
+    }
+   }
+  ]
+ },
+ "proton": {
+  "version": "1.30.0",
+  "vaults": {
+   "368d5d00-902f-31a6-b291-a8f15247da7e": {
+    "name": "Work",
+    "description": "",
+    "display": {
+     "color": 0,
+     "icon": 0
+    },
+    "items": [
+     {
+      "itemId": "5c94a43d-c835-3587-9bdd-d2332743ed59",
+      "shareId": "368d5d00-902f-31a6-b291-a8f15247da7e",
+      "state": 1,
+      "aliasEmail": null,
+      "createTime": 1797230584,
+      "modifyTime": 1797230584,
+      "pinned": false,
+      "data": {
+       "metadata": {
+        "name": "GitHub",
+        "note": "Recovery: see drawer",
+        "itemUuid": "bbddf4ae"
+       },
+       "extraFields": [
+        {
+         "fieldName": "PIN",
+         "type": "hidden",
+         "data": {
+          "content": "1234"
+         }
+        }
+       ],
+       "type": "login",
+       "content": {
+        "itemEmail": "octo@example.com",
+        "itemUsername": "octocat",
+        "password": "pa,ss\"word\nline2",
+        "urls": [
+         "https://github.com",
+         "https://gist.github.com"
+        ],
+        "autofillUrls": [
+         {
+          "url": "https://github.com",
+          "mode": 0
+         },
+         {
+          "url": "https://gist.github.com",
+          "mode": 0
+         }
+        ],
+        "totpUri": "otpauth://totp/GitHub?secret=JBSWY3DPEHPK3PXPJBSWY3DPEHPK3PXP",
+        "passkeys": []
+       }
+      }
+     },
+     {
+      "itemId": "aa92e0c2-2838-3336-9250-ce8ec9f57752",
+      "shareId": "368d5d00-902f-31a6-b291-a8f15247da7e",
+      "state": 2,
+      "aliasEmail": null,
+      "createTime": 1797230584,
+      "modifyTime": 1797230584,
+      "pinned": false,
+      "data": {
+       "metadata": {
+        "name": "Old intranet",
+        "note": "secure note body",
+        "itemUuid": "51cf621c"
+       },
+       "extraFields": [],
+       "type": "note",
+       "content": {}
+      }
+     }
+    ]
+   },
+   "0699169c-6de1-3207-a32f-cac34bcdf567": {
+    "name": "Local Password Vault",
+    "description": "Items without a folder, exported from Local Password Vault",
+    "display": {
+     "color": 0,
+     "icon": 0
+    },
+    "items": [
+     {
+      "itemId": "882e9b71-30af-3480-b471-563ede8849ee",
+      "shareId": "0699169c-6de1-3207-a32f-cac34bcdf567",
+      "state": 1,
+      "aliasEmail": null,
+      "createTime": 1797230584,
+      "modifyTime": 1797230584,
+      "pinned": false,
+      "data": {
+       "metadata": {
+        "name": "Notes only",
+        "note": "Line 1\r\nLine 2, with comma",
+        "itemUuid": "77e2c2f5"
+       },
+       "extraFields": [],
+       "type": "note",
+       "content": {}
+      }
+     },
+     {
+      "itemId": "608eae64-d023-37f1-96b0-528e9439b12c",
+      "shareId": "0699169c-6de1-3207-a32f-cac34bcdf567",
+      "state": 1,
+      "aliasEmail": null,
+      "createTime": 1797230584,
+      "modifyTime": 1797230584,
+      "pinned": false,
+      "data": {
+       "metadata": {
+        "name": "Ünïcödé ✓",
+        "note": "",
+        "itemUuid": "877172ab"
+       },
+       "extraFields": [],
+       "type": "login",
+       "content": {
+        "itemEmail": "",
+        "itemUsername": "名前",
+        "password": "пароль",
+        "urls": [],
+        "autofillUrls": [],
+        "totpUri": "",
+        "passkeys": []
+       }
+      }
+     },
+     {
+      "itemId": "f91913d2-55ed-317c-bdb1-78c91b803150",
+      "shareId": "0699169c-6de1-3207-a32f-cac34bcdf567",
+      "state": 1,
+      "aliasEmail": null,
+      "createTime": 1797230584,
+      "modifyTime": 1797230584,
+      "pinned": false,
+      "data": {
+       "metadata": {
+        "name": "Shopping alias",
+        "note": "",
+        "itemUuid": "4b76871a"
+       },
+       "extraFields": [],
+       "type": "login",
+       "content": {
+        "itemEmail": "shop.xyz@passmail.net",
+        "itemUsername": "",
+        "password": "",
+        "urls": [],
+        "autofillUrls": [],
+        "totpUri": "",
+        "passkeys": []
+       }
+      }
+     },
+     {
+      "itemId": "6ce6f393-c5ee-34e1-837a-71e658f57153",
+      "shareId": "0699169c-6de1-3207-a32f-cac34bcdf567",
+      "state": 1,
+      "aliasEmail": null,
+      "createTime": 1797230584,
+      "modifyTime": 1797230584,
+      "pinned": false,
+      "data": {
+       "metadata": {
+        "name": "Office WiFi",
+        "note": "",
+        "itemUuid": "3ca1a475"
+       },
+       "extraFields": [
+        {
+         "fieldName": "Ssid",
+         "type": "text",
+         "data": {
+          "content": "CorpNet"
+         }
+        }
+       ],
+       "type": "login",
+       "content": {
+        "itemEmail": "",
+        "itemUsername": "",
+        "password": "wifi-pass",
+        "urls": [],
+        "autofillUrls": [],
+        "totpUri": "",
+        "passkeys": []
+       }
+      }
+     },
+     {
+      "itemId": "dfaceece-564b-36ac-a5de-1ebd1c177e35",
+      "shareId": "0699169c-6de1-3207-a32f-cac34bcdf567",
+      "state": 1,
+      "aliasEmail": null,
+      "createTime": 1797230584,
+      "modifyTime": 1797230584,
+      "pinned": false,
+      "data": {
+       "metadata": {
+        "name": "Mail",
+        "note": "",
+        "itemUuid": "fc50fd1a"
+       },
+       "extraFields": [],
+       "type": "login",
+       "content": {
+        "itemEmail": "me@example.com",
+        "itemUsername": "",
+        "password": "pw2",
+        "urls": [
+         "https://www.example.org/login"
+        ],
+        "autofillUrls": [
+         {
+          "url": "https://www.example.org/login",
+          "mode": 0
+         }
+        ],
+        "totpUri": "otpauth://totp/Mail:me?secret=JBSWY3DPEHPK3PXP&issuer=Mail",
+        "passkeys": []
+       }
+      }
+     },
+     {
+      "itemId": "c34a6a42-ca2a-3538-8a68-fe691d03db84",
+      "shareId": "0699169c-6de1-3207-a32f-cac34bcdf567",
+      "state": 1,
+      "aliasEmail": null,
+      "createTime": 1797230584,
+      "modifyTime": 1797230584,
+      "pinned": false,
+      "data": {
+       "metadata": {
+        "name": "Passport",
+        "note": "",
+        "itemUuid": "484e7767"
+       },
+       "extraFields": [
+        {
+         "fieldName": "Username",
+         "type": "text",
+         "data": {
+          "content": "jdoe"
+         }
+        },
+        {
+         "fieldName": "Passport number",
+         "type": "hidden",
+         "data": {
+          "content": "X1"
+         }
+        }
+       ],
+       "type": "note",
+       "content": {}
+      }
+     }
+    ]
+   },
+   "374f9dcc-566e-3436-9f83-52043a3638ce": {
+    "name": "Personal",
+    "description": "",
+    "display": {
+     "color": 0,
+     "icon": 0
+    },
+    "items": [
+     {
+      "itemId": "1b3b2fe3-9612-326d-8f98-1f9eb43b82ce",
+      "shareId": "374f9dcc-566e-3436-9f83-52043a3638ce",
+      "state": 1,
+      "aliasEmail": null,
+      "createTime": 1700000000,
+      "modifyTime": 1700000123,
+      "pinned": false,
+      "data": {
+       "metadata": {
+        "name": "Visa",
+        "note": "",
+        "itemUuid": "054efa48"
+       },
+       "extraFields": [
+        {
+         "fieldName": "Cardholder name",
+         "type": "text",
+         "data": {
+          "content": "Jane Doe"
+         }
+        },
+        {
+         "fieldName": "Number",
+         "type": "hidden",
+         "data": {
+          "content": "4111111111111111"
+         }
+        },
+        {
+         "fieldName": "Pin",
+         "type": "hidden",
+         "data": {
+          "content": "9876"
+         }
+        }
+       ],
+       "type": "note",
+       "content": {}
+      }
+     }
+    ]
+   }
+  }
+ },
+ "passphrase": "Export-Passphrase-Lantern-58",
+ "imported": {
+  "export_bitwarden.json": [
+   {
+    "title": "GitHub",
+    "username": "octocat",
+    "email": "octo@example.com",
+    "password": "pa,ss\"word\nline2",
+    "urls": [
+     "https://github.com",
+     "https://gist.github.com"
+    ],
+    "notes": "Recovery: see drawer",
+    "totp": "JBSWY3DPEHPK3PXPJBSWY3DPEHPK3PXP",
+    "folder": "Work",
+    "item_type": "login",
+    "custom_fields": [
+     {
+      "name": "PIN",
+      "value": "1234",
+      "hidden": true
+     }
+    ],
+    "password_history": [
+     {
+      "password": "old-pw",
+      "retired": 1700000000.5
+     }
+    ],
+    "source": "Bitwarden",
+    "created": 1797230584.067,
+    "modified": 1797230584.067
+   },
+   {
+    "title": "Notes only",
+    "username": "",
+    "email": "",
+    "password": "",
+    "urls": [],
+    "notes": "Line 1\r\nLine 2, with comma",
+    "totp": "",
+    "folder": "",
+    "item_type": "note",
+    "custom_fields": [],
+    "password_history": [],
+    "source": "Bitwarden",
+    "created": 1797230584.067,
+    "modified": 1797230584.067
+   },
+   {
+    "title": "Ünïcödé ✓",
+    "username": "名前",
+    "email": "",
+    "password": "пароль",
+    "urls": [],
+    "notes": "",
+    "totp": "",
+    "folder": "",
+    "item_type": "login",
+    "custom_fields": [],
+    "password_history": [],
+    "source": "Bitwarden",
+    "created": 1797230584.067,
+    "modified": 1797230584.067
+   },
+   {
+    "title": "Visa",
+    "username": "",
+    "email": "",
+    "password": "",
+    "urls": [],
+    "notes": "",
+    "totp": "",
+    "folder": "Personal",
+    "item_type": "card",
+    "custom_fields": [
+     {
+      "name": "Cardholder name",
+      "value": "Jane Doe",
+      "hidden": false
+     },
+     {
+      "name": "Number",
+      "value": "4111111111111111",
+      "hidden": true
+     },
+     {
+      "name": "Pin",
+      "value": "9876",
+      "hidden": true
+     }
+    ],
+    "password_history": [],
+    "source": "Bitwarden",
+    "created": 1700000000.25,
+    "modified": 1700000123.75
+   },
+   {
+    "title": "Shopping alias",
+    "username": "shop.xyz@passmail.net",
+    "email": "",
+    "password": "",
+    "urls": [],
+    "notes": "",
+    "totp": "",
+    "folder": "",
+    "item_type": "login",
+    "custom_fields": [],
+    "password_history": [],
+    "source": "Bitwarden",
+    "created": 1797230584.067,
+    "modified": 1797230584.067
+   },
+   {
+    "title": "Old intranet",
+    "username": "",
+    "email": "",
+    "password": "",
+    "urls": [],
+    "notes": "secure note body",
+    "totp": "",
+    "folder": "Work (Trash)",
+    "item_type": "note",
+    "custom_fields": [],
+    "password_history": [],
+    "source": "Bitwarden",
+    "created": 1797230584.067,
+    "modified": 1797230584.067
+   },
+   {
+    "title": "Office WiFi",
+    "username": "",
+    "email": "",
+    "password": "wifi-pass",
+    "urls": [],
+    "notes": "",
+    "totp": "",
+    "folder": "",
+    "item_type": "login",
+    "custom_fields": [
+     {
+      "name": "Ssid",
+      "value": "CorpNet",
+      "hidden": false
+     }
+    ],
+    "password_history": [],
+    "source": "Bitwarden",
+    "created": 1797230584.067,
+    "modified": 1797230584.067
+   },
+   {
+    "title": "Mail",
+    "username": "me@example.com",
+    "email": "",
+    "password": "pw2",
+    "urls": [
+     "https://www.example.org/login"
+    ],
+    "notes": "",
+    "totp": "otpauth://totp/Mail:me?secret=JBSWY3DPEHPK3PXP&issuer=Mail",
+    "folder": "",
+    "item_type": "login",
+    "custom_fields": [],
+    "password_history": [],
+    "source": "Bitwarden",
+    "created": 1797230584.067,
+    "modified": 1797230584.067
+   },
+   {
+    "title": "Passport",
+    "username": "",
+    "email": "",
+    "password": "",
+    "urls": [],
+    "notes": "",
+    "totp": "",
+    "folder": "",
+    "item_type": "identity",
+    "custom_fields": [
+     {
+      "name": "Username",
+      "value": "jdoe",
+      "hidden": false
+     },
+     {
+      "name": "Passport number",
+      "value": "X1",
+      "hidden": true
+     }
+    ],
+    "password_history": [],
+    "source": "Bitwarden",
+    "created": 1797230584.067,
+    "modified": 1797230584.067
+   }
+  ],
+  "export_proton.zip": [
+   {
+    "title": "GitHub",
+    "username": "octocat",
+    "email": "octo@example.com",
+    "password": "pa,ss\"word\nline2",
+    "urls": [
+     "https://github.com",
+     "https://gist.github.com"
+    ],
+    "notes": "Recovery: see drawer",
+    "totp": "otpauth://totp/GitHub?secret=JBSWY3DPEHPK3PXPJBSWY3DPEHPK3PXP",
+    "folder": "Work",
+    "item_type": "login",
+    "custom_fields": [
+     {
+      "name": "PIN",
+      "value": "1234",
+      "hidden": true
+     }
+    ],
+    "password_history": [],
+    "source": "Proton Pass",
+    "created": 1797230584.0,
+    "modified": 1797230584.0
+   },
+   {
+    "title": "Old intranet",
+    "username": "",
+    "email": "",
+    "password": "",
+    "urls": [],
+    "notes": "secure note body",
+    "totp": "",
+    "folder": "Work (Trash)",
+    "item_type": "note",
+    "custom_fields": [],
+    "password_history": [],
+    "source": "Proton Pass",
+    "created": 1797230584.0,
+    "modified": 1797230584.0
+   },
+   {
+    "title": "Notes only",
+    "username": "",
+    "email": "",
+    "password": "",
+    "urls": [],
+    "notes": "Line 1\r\nLine 2, with comma",
+    "totp": "",
+    "folder": "",
+    "item_type": "note",
+    "custom_fields": [],
+    "password_history": [],
+    "source": "Proton Pass",
+    "created": 1797230584.0,
+    "modified": 1797230584.0
+   },
+   {
+    "title": "Ünïcödé ✓",
+    "username": "名前",
+    "email": "",
+    "password": "пароль",
+    "urls": [],
+    "notes": "",
+    "totp": "",
+    "folder": "",
+    "item_type": "login",
+    "custom_fields": [],
+    "password_history": [],
+    "source": "Proton Pass",
+    "created": 1797230584.0,
+    "modified": 1797230584.0
+   },
+   {
+    "title": "Shopping alias",
+    "username": "",
+    "email": "shop.xyz@passmail.net",
+    "password": "",
+    "urls": [],
+    "notes": "",
+    "totp": "",
+    "folder": "",
+    "item_type": "login",
+    "custom_fields": [],
+    "password_history": [],
+    "source": "Proton Pass",
+    "created": 1797230584.0,
+    "modified": 1797230584.0
+   },
+   {
+    "title": "Office WiFi",
+    "username": "",
+    "email": "",
+    "password": "wifi-pass",
+    "urls": [],
+    "notes": "",
+    "totp": "",
+    "folder": "",
+    "item_type": "login",
+    "custom_fields": [
+     {
+      "name": "Ssid",
+      "value": "CorpNet",
+      "hidden": false
+     }
+    ],
+    "password_history": [],
+    "source": "Proton Pass",
+    "created": 1797230584.0,
+    "modified": 1797230584.0
+   },
+   {
+    "title": "Mail",
+    "username": "",
+    "email": "me@example.com",
+    "password": "pw2",
+    "urls": [
+     "https://www.example.org/login"
+    ],
+    "notes": "",
+    "totp": "otpauth://totp/Mail:me?secret=JBSWY3DPEHPK3PXP&issuer=Mail",
+    "folder": "",
+    "item_type": "login",
+    "custom_fields": [],
+    "password_history": [],
+    "source": "Proton Pass",
+    "created": 1797230584.0,
+    "modified": 1797230584.0
+   },
+   {
+    "title": "Passport",
+    "username": "",
+    "email": "",
+    "password": "",
+    "urls": [],
+    "notes": "",
+    "totp": "",
+    "folder": "",
+    "item_type": "note",
+    "custom_fields": [
+     {
+      "name": "Username",
+      "value": "jdoe",
+      "hidden": false
+     },
+     {
+      "name": "Passport number",
+      "value": "X1",
+      "hidden": true
+     }
+    ],
+    "password_history": [],
+    "source": "Proton Pass",
+    "created": 1797230584.0,
+    "modified": 1797230584.0
+   },
+   {
+    "title": "Visa",
+    "username": "",
+    "email": "",
+    "password": "",
+    "urls": [],
+    "notes": "",
+    "totp": "",
+    "folder": "Personal",
+    "item_type": "note",
+    "custom_fields": [
+     {
+      "name": "Cardholder name",
+      "value": "Jane Doe",
+      "hidden": false
+     },
+     {
+      "name": "Number",
+      "value": "4111111111111111",
+      "hidden": true
+     },
+     {
+      "name": "Pin",
+      "value": "9876",
+      "hidden": true
+     }
+    ],
+    "password_history": [],
+    "source": "Proton Pass",
+    "created": 1700000000.0,
+    "modified": 1700000123.0
+   }
+  ]
+ }
+}

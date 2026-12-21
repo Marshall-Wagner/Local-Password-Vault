@@ -1,0 +1,59 @@
+/* Midnight - the app's default theme. The popup switches to the app's current colours (popup.js applyTheme). */
+:root {
+  --bg: #0f172a; --surface: #1e293b; --field: #131c31; --text: #e2e8f0; --muted: #94a3b8; --border: #334155;
+  --hover: #273449; --accent: #38bdf8; --accent-text: #0f172a; --danger: #f87171; --warning: #fb923c;
+  --success: #4ade80; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--text); }
+body { width: 370px; min-height: 200px; max-height: 590px; font: 13px/1.45 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; }
+header { display: flex; align-items: center; gap: 8px; padding: 10px 12px; background: var(--surface); border-bottom: 1px solid var(--border); }
+.app-name { font-weight: 600; font-size: 14px; }
+.spacer { flex: 1; }
+main { padding: 12px; overflow-y: auto; max-height: 520px; }
+h2 { font-size: 15px; margin: 0 0 6px; }
+p { margin: 0 0 10px; }
+.muted { color: var(--muted); }
+.danger { color: var(--danger); }
+.warning { color: var(--warning); }
+.success { color: var(--success); }
+.small { font-size: 12px; }
+button { font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: 0; padding: 5px 10px; cursor: pointer; }
+button:hover { background: var(--hover); }
+button:disabled { opacity: .5; cursor: default; }
+button.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-text); font-weight: 600; }
+button.primary:hover { filter: brightness(1.08); }
+button.icon { padding: 3px 8px; font-size: 12px; }
+button.link { background: none; border: none; color: var(--accent); padding: 4px 0; }
+input[type=password], input[type=text], input[type=search] {
+  font: inherit; color: var(--text); background: var(--field); border: 1px solid var(--border); border-radius: 0;
+  padding: 7px 9px; width: 100%; outline: none;
+}
+input:focus { border-color: var(--accent); }
+input.pin { font-family: "Cascadia Mono", Consolas, monospace; font-size: 20px; letter-spacing: 6px; text-align: center; }
+.row { display: flex; gap: 8px; align-items: center; }
+.stack > * + * { margin-top: 8px; }
+.section { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 12px 0 4px; }
+.item { display: flex; align-items: center; gap: 8px; padding: 7px 8px; border-radius: 0; cursor: pointer; }
+.item:hover { background: var(--surface); }
+.item .text { flex: 1; min-width: 0; }
+.item .title { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.item .sub { color: var(--muted); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.badge { font-size: 10px; border: 1px solid var(--border); color: var(--muted); border-radius: 0; padding: 0 4px; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 0; padding: 10px 12px; }
+.field { display: flex; align-items: center; gap: 8px; padding: 6px 0; border-bottom: 1px solid var(--border); }
+.field:last-child { border-bottom: none; }
+.field .label { color: var(--muted); font-size: 11px; }
+.field .value { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.mono { font-family: "Cascadia Mono", Consolas, monospace; }
+.code { font-family: "Cascadia Mono", Consolas, monospace; font-size: 22px; color: var(--accent); letter-spacing: 2px; }
+.bar { height: 3px; background: var(--border); border-radius: 0; overflow: hidden; margin-top: 4px; }
+.bar > div { height: 100%; background: var(--accent); transition: width 1s linear; }
+.banner { background: color-mix(in srgb, var(--accent) 14%, var(--surface)); border: 1px solid var(--accent); border-radius: 0; padding: 10px; margin-bottom: 10px; }
+#toast { position: fixed; left: 12px; right: 12px; bottom: 10px; background: var(--surface); border: 1px solid var(--border); border-radius: 0; padding: 8px 10px; box-shadow: 0 4px 16px rgba(0,0,0,.4); }
+.gen-password { font-family: "Cascadia Mono", Consolas, monospace; font-size: 15px; background: var(--field); border: 1px solid var(--border); border-radius: 0; padding: 10px; overflow-wrap: anywhere; }
+label.check { display: flex; align-items: center; gap: 6px; padding: 2px 0; }
+input[type=range] { width: 100%; accent-color: var(--accent); }
+input[type=checkbox] { accent-color: var(--accent); }
+.footer { margin-top: 14px; padding-top: 8px; border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
+.versions { margin: 8px 0 0; text-align: right; }

@@ -1,0 +1,42 @@
+{
+  "manifest_version": 3,
+  "name": "Local Password Vault",
+  "version": "1.1.6",
+  "description": "Fill logins and 2FA codes from Local Password Vault, the offline password manager. Talks only to the Local Password Vault app on this computer.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAsTFiY2ySSEUqB+yy0RNEd0XL5wcwY97J8O4djpIJZh5S/l6/7ut4vo5ov2F/owQRxMjJJ8XkVLEneuNGheZwBqqocxnWc0nqhED+Enx9wDFJ+oAAEwD0eKRV2KgmWmlsbIUly9QeFYYLZBuZa/po/a7FOXBQYuexiLG1tfcK2AyfjOLyYp2viw13kQduVF/c52/9mFOQYJ9pq3XaZUmfUMxpGRw3eg7/KMdUbxlrsuuiEqNPI9Qin754pdVMvBtK/onPR0v0LhHjeqMooWG+UNAXPz6U/4aF3EpWa3kaZta8u0+a+RZJbrdgnzhUdpM9WLT1xpTkOumDji6ryp+4DQIDAQAB",
+  "minimum_chrome_version": "116",
+  "permissions": ["nativeMessaging", "tabs", "storage", "scripting", "webNavigation"],
+  "host_permissions": ["http://*/*", "https://*/*"],
+  "background": {
+    "service_worker": "service-worker.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["common.js", "content.js"],
+      "all_frames": true,
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "Local Password Vault",
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "commands": {
+    "fill-login": {
+      "suggested_key": { "default": "Ctrl+Shift+L" },
+      "description": "Fill the login for this page"
+    }
+  }
+}

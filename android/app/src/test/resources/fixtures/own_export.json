@@ -1,0 +1,1 @@
+{"format": "LocalPasswordVault-export", "version": 1, "entries": [{"title": "From Windows", "password": "x", "id": "same-id", "item_type": "login", "custom_fields": [{"name": "a", "value": "b", "hidden": true}]}]}
