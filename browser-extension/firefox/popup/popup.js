@@ -320,7 +320,7 @@ async function renderDetail(itemId) {
 
   const nodes = [
     el("div", { class: "row" },
-      el("button", { class: "icon", text: "← Back", onclick: renderMain }),
+      el("button", { class: "icon", text: "Back", onclick: renderMain }),
       el("span", { class: "spacer" })),
     el("h2", { text: item.title || "(untitled)" }),
     fields,
@@ -404,7 +404,7 @@ async function renderGenerator() {
   slider.addEventListener("change", regenerate);
 
   show(
-    el("div", { class: "row" }, el("button", { class: "icon", text: "← Back", onclick: renderMain })),
+    el("div", { class: "row" }, el("button", { class: "icon", text: "Back", onclick: renderMain })),
     el("h2", { text: "Password generator", style: "margin-top: 8px" }),
     output, info,
     el("div", { class: "row", style: "margin: 8px 0" },

@@ -12,8 +12,8 @@ android {
         applicationId = "com.localpasswordvault"
         minSdk = 26 // Android 8.0: Autofill framework, java.util.Base64, java.nio.file
         targetSdk = 36
-        versionCode = 7
-        versionName = "1.3.1"
+        versionCode = 8
+        versionName = "1.13.0"
     }
 
     buildTypes {

@@ -1,7 +1,7 @@
 {
   "manifest_version": 2,
   "name": "Local Password Vault",
-  "version": "1.1.6",
+  "version": "1.13.0",
   "description": "Fill logins and 2FA codes from Local Password Vault, the offline password manager. Talks only to the Local Password Vault app on this computer.",
   "author": "Local Password Vault",
   "browser_specific_settings": {
