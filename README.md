@@ -628,8 +628,20 @@ identical entropy, brute-force, import and 2FA results.
 
 ## Security
 
-See [SECURITY.md](SECURITY.md) for how to report a vulnerability privately, how the app protects your data,
-and its known limitations.
+This version follows the OWASP security guidance that applies to it: the Mobile Application Security
+Verification Standard (MASVS) for the Android app, the Desktop App Security Top 10 for the Windows app, and
+the Password Storage and Cryptographic Storage Cheat Sheets for the vault itself. For example:
+
+- The master password is stretched with Argon2id at 256 MiB of memory and 4 passes, far above OWASP's
+  minimum of 19 MiB and 2 passes. The vault is encrypted with AES-256-GCM.
+- Unlocking slows down after repeated wrong passwords, and the vault locks itself when it isn't used.
+- The Android app has no permissions (not even internet access), no backups, and blocks screenshots.
+- Nothing is sent anywhere: there are no accounts, servers, telemetry or analytics.
+- All libraries are pinned to exact versions and checked for known vulnerabilities every week.
+
+The few places where it falls short of that guidance, such as the Windows program not being code-signed,
+are listed in SECURITY.md, together with how to report a vulnerability privately and how the app protects
+your data in detail: see [SECURITY.md](SECURITY.md).
 
 ## License
 
