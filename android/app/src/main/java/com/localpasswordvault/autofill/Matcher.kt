@@ -33,7 +33,7 @@ object Matcher {
     }
 
     fun matchesApp(entry: Entry, packageName: String): Boolean =
-        entry.urls.any { isAppUrl(it) && it.substring(APP_SCHEME.length).trimEnd('/').equals(packageName, ignoreCase = true) }
+        entry.urls.any { isAppUrl(it) && it.substring(APP_SCHEME.length).trimEnd('/') == packageName }
 
     fun matches(entry: Entry, parsed: ParsedStructure): Boolean {
         val domain = parsed.trustedDomain

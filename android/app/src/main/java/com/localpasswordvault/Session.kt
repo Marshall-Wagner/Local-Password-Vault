@@ -154,15 +154,24 @@ object Session {
         }
     }
 
-    /** Turn on (or change) the PIN. Runs Argon2id - call off the main thread. */
-    fun setPin(pin: String) {
-        val v = vault ?: return
+    /**
+     * Turn on (or change) the PIN. Runs Argon2id - call off the main thread.
+     * Returns null on success, otherwise the reason the PIN was not changed (the old PIN stays armed).
+     * The sealed copy is written before the lock is armed, so a failure part-way cannot leave the
+     * phone with a PIN that does not survive the next restart.
+     */
+    fun setPin(pin: String): String? {
+        val v = vault ?: return "The vault is locked."
         val key = v.keyCopy()
         try {
+            val sealed = PinLock.sealPin(pin, key).toString()
             val lock = PinLock.create(pin, key)
-            prefs().edit().putString("pin_sealed", PinLock.sealPin(pin, key).toString()).apply()
+            prefs().edit().putString("pin_sealed", sealed).apply()
             pinEnabled = true
             replacePinLock(lock)
+            return null
+        } catch (e: Exception) {
+            return "The PIN could not be saved: ${e.message}"
         } finally {
             key.fill(0)
         }
@@ -239,20 +248,32 @@ object Session {
         }
     }
 
-    /** Change the master password and keep PIN unlock working (the PIN is resealed with the new key). */
-    fun changeMasterPassword(current: String, new: String) {
+    /**
+     * Change the master password and keep PIN unlock working (the PIN is resealed with the new key).
+     * Throws VaultLockedException when locked, WrongPasswordException for a wrong current password. Returns
+     * null when all is done, or a warning when the new password is saved but the PIN couldn't be kept.
+     */
+    fun changeMasterPassword(current: String, new: String): String? {
         val v = vault ?: throw VaultLockedException()
         val oldKey = v.keyCopy()
         val pin = sealedPin()?.let { PinLock.unsealPin(it, oldKey) }
         oldKey.fill(0)
         v.changeMasterPassword(current, new)
-        if (pin != null) setPin(pin) else if (pinEnabled) disablePin()
+        if (pin != null) {
+            val problem = setPin(pin) ?: return null
+            disablePin() // the old PIN can't open the re-encrypted vault any more
+            return "The master password was changed, but the PIN couldn't be kept ($problem). Set a PIN again in Settings."
+        }
+        if (pinEnabled) disablePin()
+        return null
     }
 
     fun lock() {
         val v = vault ?: return
         v.lock()
         vault = null
+        // The PIN lock stays: it's what unlocks the vault again with the PIN after it locks (it holds the vault
+        // key only wrapped with the PIN, and wipes itself after 5 wrong PINs).
         changed()
         Nav.reset(Screen.Start)
     }

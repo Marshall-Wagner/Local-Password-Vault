@@ -133,7 +133,11 @@ def unseal_pin(sealed: object, vault_key: bytes | bytearray) -> str | None:
 
 
 def _key_for(vault_path: Path | str) -> str:
-    return str(Path(vault_path).resolve()).lower()  # Windows paths are case-insensitive
+    # Config keys are lower-cased full paths: on Windows (the only supported desktop OS) file names
+    # are case-insensitive, so C:\Vault.pv and c:\VAULT.PV must share one entry. On a case-sensitive
+    # filesystem two distinct files could collide here - acceptable, since the sealed value is
+    # per-vault and a collision only means "PIN already armed for a same-named file".
+    return str(Path(vault_path).resolve()).lower()
 
 
 def load_sealed(vault_path: Path | str) -> dict | None:

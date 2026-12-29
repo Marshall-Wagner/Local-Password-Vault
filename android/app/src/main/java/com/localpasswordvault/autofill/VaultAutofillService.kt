@@ -175,7 +175,7 @@ fun saveLogin(save: PendingSave, update: Entry?, title: String? = null): String?
             if (Matcher.matches(it, save.parsed)) it else it.copy(urls = it.urls + url)
         })
     } else {
-        val isEmail = '@' in save.username
+        val isEmail = '@' in save.username && '.' in save.username.substringAfter('@')  // needs a dotted domain
         v.addEntry(Entry(
             title = title?.takeIf { it.isNotBlank() } ?: Matcher.suggestTitle(save.parsed),
             username = if (isEmail) "" else save.username,

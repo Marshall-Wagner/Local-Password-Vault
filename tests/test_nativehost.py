@@ -138,6 +138,29 @@ class NativeHostTests(unittest.TestCase):
         self.assertEqual(self.call("lock")["state"], "locked")
         self.assertEqual(self.clipboard.copied[-1][0], "<cleared>")
 
+    def test_guessing_slows_down_without_blocking_auto_lock(self):
+        waits, lock_free = [], []
+
+        def fake_sleep(seconds):
+            waits.append(seconds)
+            free = self.session._lock.acquire(blocking=False)  # the watchdog could run meanwhile
+            lock_free.append(free)
+            if free:
+                self.session._lock.release()
+
+        with mock.patch.object(nativehost.time, "sleep", side_effect=fake_sleep):
+            for _ in range(3):
+                self.assertEqual(self.call("unlock", password="wrong")["code"], "wrong_password")
+            self.assertEqual(waits, [])  # the first 3 attempts don't wait
+            for _ in range(3):
+                self.assertEqual(self.call("unlock", password="wrong")["code"], "wrong_password")
+            self.assertEqual(waits, [2, 4, 8])  # every further wrong guess waits longer, before it's checked
+            self.unlock()  # the right password still works (after its wait)
+        self.assertEqual(waits[-1], 16)
+        self.assertTrue(all(lock_free), "the wait must not hold the lock the auto-lock watchdog needs")
+        self.call("lock")
+        self.assertEqual(self.session._failures, 0)  # reset by the successful unlock
+
     def test_no_vault(self):
         session = nativehost.HostSession(Path(self.tmp.name) / "missing.lpv", clipboard=self.clipboard)
         self.assertEqual(session.handle({"action": "status"})["state"], "no_vault")

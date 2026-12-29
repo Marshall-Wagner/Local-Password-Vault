@@ -216,10 +216,14 @@ private fun SetPinDialog(onClose: () -> Unit) {
         val chosen = pin
         busy = true
         scope.launch {
-            withContext(Dispatchers.Default) { Session.setPin(chosen) }
+            val failure = withContext(Dispatchers.Default) { Session.setPin(chosen) }
             busy = false
-            Session.message = "PIN set. Use it to unlock after the vault locks."
-            onClose()
+            if (failure != null) {
+                error = failure // stay open so the user can see why and retry
+            } else {
+                Session.message = "PIN set. Use it to unlock after the vault locks."
+                onClose()
+            }
         }
     }
 
@@ -273,8 +277,8 @@ private fun ChangePasswordDialog(onClose: () -> Unit) {
         scope.launch {
             val outcome = withContext(Dispatchers.Default) { runCatching { Session.changeMasterPassword(current, new) } }
             busy = false
-            outcome.onSuccess {
-                Session.message = "Master password changed. The vault was re-encrypted with a new key."
+            outcome.onSuccess { warning ->
+                Session.message = warning ?: "Master password changed. The vault was re-encrypted with a new key."
                 onClose()
             }.onFailure {
                 error = if (it is WrongPasswordException) "The current master password is incorrect."

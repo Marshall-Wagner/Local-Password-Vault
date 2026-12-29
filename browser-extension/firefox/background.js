@@ -179,7 +179,10 @@ async function framesOnSite(tabId, check) {
   try {
     frames = await webext.webNavigation.getAllFrames({ tabId });
   } catch (e) {
-    return [0]; // the page itself (its site is `check` by definition)
+    // The frame list is unknown (tab closed, or webNavigation unavailable): send to nothing rather
+    // than to frame 0, whose site we can't confirm is `check`. The caller re-tries after injecting
+    // the content script; if the page truly belongs to `check`, the next getAllFrames works.
+    return [];
   }
   const ids = (frames || []).filter((f) => {
     try {

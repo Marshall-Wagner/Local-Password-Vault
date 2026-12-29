@@ -151,9 +151,53 @@ class HostSession:
 
     # -- plumbing
     def handle(self, message: dict) -> dict:
-        with self._lock:
+        action = message.get("action")
+        if action == "unlock":
+            # Unlock runs in two phases so the slow parts (Argon2id derivation and the guess-slowdown
+            # sleep) happen *outside* the lock: the watchdog needs the lock for idle auto-lock, and
+            # another request (or the app switching vaults) may change the state meanwhile.
             reply: dict = {"id": message.get("id")}
-            action = message.get("action")
+            vault = None
+            try:
+                with self._lock:
+                    if action not in self.ACTIONS:
+                        raise HostError(f"Unknown request: {action!r}")
+                    self._follow_app()
+                    self._auto_lock()
+                    password = str(message.get("password", ""))
+                    if not password:
+                        raise HostError("Enter your master password.")
+                    path = self.vault_path  # _follow_app may have switched it to the app's vault
+                    failures = self._failures
+                # After 3 wrong passwords every further attempt waits first (2, 4, 8... up to 30 s), like the
+                # app, so guessing stays slow. Requests are handled one at a time, so attempts can't overlap.
+                if failures >= 3:
+                    time.sleep(min(2 ** (failures - 2), 30))
+                try:
+                    vault = Vault.unlock(path, password)  # Argon2id with 256 MiB: about a second
+                except crypto.WrongPasswordError:
+                    with self._lock:
+                        self._failures += 1
+                    raise HostError("Incorrect master password.", "wrong_password") from None
+                except FileNotFoundError:
+                    raise HostError("No vault found. Create one in the Local Password Vault app first.",
+                                    "no_vault") from None
+                except crypto.VaultCryptoError as exc:
+                    raise HostError(f"Could not open the vault: {exc}") from None
+                with self._lock:
+                    reply.update(self._install_unlock(vault, path))
+                vault = None  # installed; the vault owns the key from here on
+                reply["ok"] = True
+            except HostError as exc:
+                reply.update(ok=False, error=str(exc), code=exc.code)
+            except Exception as exc:  # never crash the helper over one request
+                reply.update(ok=False, error=f"{type(exc).__name__}: {exc}", code="error")
+            finally:
+                if vault is not None:
+                    vault.lock()  # derivation succeeded but the install failed: wipe the key
+            return reply
+        with self._lock:
+            reply = {"id": message.get("id")}
             try:
                 if action not in self.ACTIONS:
                     raise HostError(f"Unknown request: {action!r}")
@@ -169,6 +213,19 @@ class HostSession:
             except Exception as exc:  # never crash the helper over one request
                 reply.update(ok=False, error=f"{type(exc).__name__}: {exc}", code="error")
             return reply
+
+    def _install_unlock(self, vault: Vault, path: Path) -> dict:
+        """Install a vault derived outside the lock. If the vault path changed meanwhile (the app
+        switched files, or another unlock replaced it), discard this one so a stale key isn't kept."""
+        if os.path.normcase(os.path.abspath(path)) != os.path.normcase(os.path.abspath(self.vault_path)):
+            vault.lock()
+            raise HostError("The app switched to another vault. Unlock again.", "locked")
+        self._failures = 0
+        self._close_vault()
+        self.vault = vault
+        self._arm_pin(vault)
+        self._last_activity = self._clock()
+        return self._do_status({})
 
     def check_idle(self) -> None:
         """Called periodically by the watchdog thread."""
@@ -209,6 +266,7 @@ class HostSession:
         if os.path.normcase(os.path.abspath(path)) != os.path.normcase(os.path.abspath(self.vault_path)):
             self._close_vault()
             self.vault_path = Path(path)
+            self._failures = 0  # failed attempts were for the previous vault, not this one
 
     def _vault(self) -> Vault:
         if self.vault is None:
@@ -243,26 +301,8 @@ class HostSession:
                 "pin": self.vault is None and self.pin_lock is not None and self.pin_lock.matches(self.vault_path),
                 "theme": theme_colors()}
 
-    def _do_unlock(self, m) -> dict:
-        password = str(m.get("password", ""))
-        if not password:
-            raise HostError("Enter your master password.")
-        if self._failures >= 3:  # slow down guessing, like the app
-            time.sleep(min(2 ** (self._failures - 2), 30))
-        try:
-            vault = Vault.unlock(self.vault_path, password)
-        except crypto.WrongPasswordError:
-            self._failures += 1
-            raise HostError("Incorrect master password.", "wrong_password") from None
-        except FileNotFoundError:
-            raise HostError("No vault found. Create one in the Local Password Vault app first.", "no_vault") from None
-        except crypto.VaultCryptoError as exc:
-            raise HostError(f"Could not open the vault: {exc}") from None
-        self._failures = 0
-        self._close_vault()
-        self.vault = vault
-        self._arm_pin(vault)
-        return self._do_status({})
+    # `unlock` is handled by `handle()` itself (two phases, slow parts outside the lock)
+    # and installed by `_install_unlock()`, not by a `_do_unlock` here.
 
     def _arm_pin(self, vault: Vault) -> None:
         """Same as the app: if a PIN is set for this vault, PIN unlock works after this master unlock."""
@@ -433,7 +473,7 @@ class HostSession:
             changed.set_password(password)
             vault.update_entry(changed)
             return {"item": changed.id, "updated": True}
-        is_email = "@" in username
+        is_email = "@" in username and "." in username.split("@", 1)[1]  # needs a dotted domain
         entry = Entry(title=str(m.get("title") or site), username="" if is_email else username.strip(),
                       email=username.strip() if is_email else "", password=password,
                       urls=[_page_address(url)], source="Saved by the browser extension")

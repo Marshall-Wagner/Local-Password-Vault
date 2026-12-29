@@ -147,6 +147,19 @@ if (typeof LPV_CONTENT_LOADED === "undefined") {
   let lastSent = "";
   let lastSentAt = 0;
 
+  /** A short digest of a string (FNV-1a, 32-bit). The dedup key below holds no plaintext password:
+   * the content script shares its world with the page, and a weak non-cryptographic hash is enough
+   * to tell "the same sign-in twice" from "another one" - a page that wants to brute-force it would
+   * have to guess the host, username and password length too, and only within 5 s. */
+  function digest(text) {
+    let h = 0x811c9dc5;
+    for (let i = 0; i < text.length; i++) {
+      h ^= text.charCodeAt(i);
+      h = Math.imul(h, 0x01000193) >>> 0;
+    }
+    return h.toString(16).padStart(8, "0");
+  }
+
   function capture(scope) {
     const fields = passwordFields(scope).filter((f) => f.value);
     if (!fields.length) return;
@@ -157,7 +170,7 @@ if (typeof LPV_CONTENT_LOADED === "undefined") {
     else if (fields.length === 2) pw = fields[1]; // sign-up (same twice) or current + new
     const user = usernameFor(pw, true);
     const username = user ? user.value.trim() : "";
-    const key = `${location.host}|${username}|${pw.value}`;
+    const key = `${location.host}|${username}|${digest(pw.value)}`;
     if (key === lastSent && Date.now() - lastSentAt < 5000) return;
     lastSent = key;
     lastSentAt = Date.now();
