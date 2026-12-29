@@ -1,4 +1,11 @@
-cryptography>=44.0
+# Exact versions, so every build uses the same, checked libraries. Dependabot (.github/dependabot.yml)
+# proposes updates, including security fixes.
+
+# Encryption: Argon2id, AES-256-GCM, Bitwarden and PGP exports.
+cryptography==51.0.1
+cffi==2.1.1
+pycparser==3.12
+
 # Reading 2FA QR codes from the screen, a copied screenshot or a picture file.
-pillow>=11.0
-zxing-cpp>=2.3
+pillow==13.0.0
+zxing-cpp==3.2.2

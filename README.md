@@ -626,6 +626,11 @@ signed with the same key as the installed app, so a debug-signed build can't upd
 The Android unit tests check that it reads and writes the same vault files as the Windows app and gives
 identical entropy, brute-force, import and 2FA results.
 
+## Security
+
+See [SECURITY.md](SECURITY.md) for how to report a vulnerability privately, how the app protects your data,
+and its known limitations.
+
 ## License
 
 [MIT](LICENSE). Copyright (c) 2026 Marshall Wagner.

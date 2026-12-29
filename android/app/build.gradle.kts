@@ -66,8 +66,8 @@ dependencies {
     implementation("androidx.lifecycle:lifecycle-runtime-compose:2.10.0")
 
     implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.9.0")
-    implementation("org.bouncycastle:bcprov-jdk18on:1.79") // Argon2id
-    implementation("org.bouncycastle:bcpg-jdk18on:1.79") // OpenPGP (Proton Pass encrypted export)
+    implementation("org.bouncycastle:bcprov-jdk18on:1.87") // Argon2id
+    implementation("org.bouncycastle:bcpg-jdk18on:1.87") // OpenPGP (Proton Pass encrypted export)
     implementation("net.lingala.zip4j:zip4j:2.11.6") // ZIP incl. password-protected
     implementation("org.apache.commons:commons-compress:1.28.0") // tar, bzip2, xz
     implementation("org.tukaani:xz:1.12")
