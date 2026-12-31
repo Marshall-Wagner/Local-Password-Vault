@@ -3,8 +3,8 @@
 * Windows: "Local Password Vault.exe", a single, self-contained executable. Run it through build_exe.bat,
   which sets up the environment and runs the tests first. The finished .exe is written to the project folder,
   next to the data\\ folder, so it opens the same vault as the source version.
-* Linux: a .deb and an AppImage in the project folder (see package_linux.py). Run it through build_linux.sh,
-  which does the same setup and tests first.
+* Linux: a .deb, an .rpm and an AppImage in the project folder (see package_linux.py). Run it through
+  build_linux.sh, which does the same setup and tests first.
 """
 
 from __future__ import annotations
@@ -57,12 +57,12 @@ def main() -> int:
         return build_windows()
     if sys.platform.startswith("linux"):
         return build_linux()
-    print("Builds are made on Windows (the .exe) or Linux (the .deb and the AppImage).")
+    print("Builds are made on Windows (the .exe) or Linux (the .deb, the .rpm and the AppImage).")
     return 1
 
 
 def build_linux() -> int:
-    """The app as a folder (build/linux/local-password-vault), then the .deb and the AppImage made from it.
+    """The app as a folder (build/linux/local-password-vault), then the packages made from it.
 
     A folder rather than one self-extracting file: it starts faster (it isn't unpacked into /tmp at every
     start), which matters most for the browser extension's helper, and an AppImage is already one file.

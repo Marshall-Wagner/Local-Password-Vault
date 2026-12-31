@@ -23,6 +23,7 @@ build/
 *.exe
 *.spec
 *.deb
+*.rpm
 *.AppImage
 tools/runtime-*
 

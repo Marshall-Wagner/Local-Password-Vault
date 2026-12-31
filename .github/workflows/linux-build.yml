@@ -1,7 +1,8 @@
-# Builds the Linux .deb and AppImage on Ubuntu 24.04 (so they run on 24.04 and every newer system), after the
-# tests pass. The files are kept as a download on the run's page: Actions tab > Linux build > the run >
-# Artifacts. Everything it uses is pinned: the actions to exact commits, the AppImage tools to exact files
-# checked against their SHA-256, and the Python libraries by requirements-build.txt.
+# Builds the Linux .deb, .rpm and AppImage on Ubuntu 24.04 (so they run on 24.04 and every newer system), after
+# the tests pass, then installs the .rpm on Fedora and runs its self-test there. The files are kept as a
+# download on the run's page: Actions tab > Linux build > the run > Artifacts. What goes into the packages is
+# pinned: the actions to exact commits, the AppImage tools to exact files checked against their SHA-256, and
+# the Python libraries by requirements-build.txt.
 name: Linux build
 
 on:
@@ -36,11 +37,11 @@ jobs:
           persist-credentials: false
 
       - name: Install system packages
-        # What build_linux.sh needs, plus a virtual screen for the tests (xvfb) and fonts the font test
-        # switches between.
+        # What build_linux.sh needs, rpmbuild for the .rpm, a virtual screen for the tests (xvfb) and fonts the
+        # font test switches between.
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends python3-venv python3-tk python3-dev binutils \
+          sudo apt-get install -y --no-install-recommends python3-venv python3-tk python3-dev binutils rpm \
             xvfb xauth fonts-dejavu-core fonts-liberation
 
       - name: Get the AppImage tools (pinned, checksums verified)
@@ -71,6 +72,54 @@ jobs:
           name: local-password-vault-linux
           path: |
             local-password-vault-*-linux-*.deb
+            local-password-vault-*-linux-*.rpm
             local-password-vault-*-linux-*.AppImage
           if-no-files-found: error
           retention-days: 30
+
+  fedora:
+    # The packages are built on Ubuntu: install the .rpm on a clean Fedora (the two current releases), as a
+    # user would, and run its self-test there, window included.
+    name: Install on Fedora ${{ matrix.fedora }}
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        fedora: ["44", "45"]
+    container: registry.fedoraproject.org/fedora:${{ matrix.fedora }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Get the packages
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333  # v8.0.2
+        with:
+          name: local-password-vault-linux
+
+      - name: Install the .rpm
+        # dnf installs a downloaded .rpm that isn't signed (with a warning), as the README tells users to.
+        # Xvfb is the virtual screen (xvfb-run also uses xauth and util-linux); a desktop install has fonts,
+        # the container needs one.
+        run: |
+          dnf install -y ./local-password-vault-*-linux-*.rpm xorg-x11-server-Xvfb xorg-x11-xauth util-linux \
+            dejavu-sans-fonts 2>&1 | tee install.log
+          rpm -q --requires local-password-vault
+
+      - name: Self-test, window included
+        run: |
+          xvfb-run -a -s "-screen 0 1920x1080x24" local-password-vault --self-test 2>&1 | tee self-test.log
+          echo "Self-test passed"
+
+      - name: Show what failed (as annotations, readable without signing in)
+        if: failure()
+        run: |
+          for log in install.log self-test.log; do
+            [ -s "$log" ] || continue
+            text=$(tail -n 40 "$log")
+            text=${text//'%'/%25}
+            text=${text//$'\r'/%0D}
+            text=${text//$'\n'/%0A}
+            echo "::error title=Fedora ${{ matrix.fedora }} $log::$text"
+          done

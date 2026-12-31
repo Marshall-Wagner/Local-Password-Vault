@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Builds the Linux version of Local Password Vault: a .deb and (with appimagetool) an AppImage, in this folder.
+# Builds the Linux version of Local Password Vault in this folder: a .deb, an .rpm (if rpmbuild is installed:
+# sudo apt install rpm) and an AppImage (with appimagetool).
 # Run it on the oldest system you want to support (Ubuntu 24.04); the result also runs on newer ones.
 set -euo pipefail
 cd "$(dirname "$0")"

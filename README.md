@@ -21,8 +21,8 @@ encrypted file on your device. Nothing is ever sent over the network.
 - Browser extension: fill logins and 2FA codes in Firefox, Chrome, Edge or Opera (also Opera GX and
   Brave) on Windows and Linux, and save new ones, straight from the same vault. See
   [Browser extension](#browser-extension).
-- Linux: a .deb for Ubuntu, Debian and Linux Mint, and an AppImage for most other systems. See
-  [Linux](#linux).
+- Linux: a .deb for Ubuntu, Debian and Linux Mint, an .rpm for Fedora, and an AppImage for most other
+  systems. See [Linux](#linux).
 
 ## Getting started
 
@@ -421,9 +421,9 @@ device, PIN unlock turns itself off and the app tells you to set the PIN again.
 
 ## Linux
 
-The app also runs on Linux: Ubuntu 24.04 or newer, Linux Mint, Debian and most other systems, on GNOME,
-KDE, Cinnamon and MATE, and on Wayland desktops such as Hyprland (through XWayland). It is the same app,
-with the same vault file, so a vault from Windows or Android opens here too.
+The app also runs on Linux: Ubuntu 24.04 or newer, Linux Mint, Debian, Fedora and most other systems, on
+GNOME, KDE, Cinnamon and MATE, and on Wayland desktops such as Hyprland (through XWayland). It is the same
+app, with the same vault file, so a vault from Windows or Android opens here too.
 
 Installing:
 
@@ -435,7 +435,15 @@ Installing:
 
   Then start Local Password Vault from the app menu, or run local-password-vault in a terminal. To remove
   it: sudo apt remove local-password-vault (your vault stays).
-- AppImage, for most other systems (Arch, Fedora...): one file you make executable and run.
+- .rpm, for Fedora. Install it (and later updates) with:
+
+  ```
+  sudo dnf install ./local-password-vault-1.13.1-linux-x86_64.rpm
+  ```
+
+  dnf warns that it skipped the signature check, because the packages aren't signed (see SECURITY.md).
+  It starts the same way as above. To remove it: sudo dnf remove local-password-vault (your vault stays).
+- AppImage, for most other systems (Arch, openSUSE...): one file you make executable and run.
 
   ```
   chmod +x local-password-vault-1.13.1-linux-x86_64.AppImage
@@ -453,14 +461,14 @@ The browser extension works the same way as on Windows (Tools > Firefox extensio
 Opera extension..., then Connect). Connect saves a small file in the browser's folder, for example
 ~/.mozilla/native-messaging-hosts for Firefox. Things to know:
 
-- It works with browsers installed from .deb packages or the browser maker's site: Firefox from Mozilla or
-  Linux Mint, Google Chrome, Microsoft Edge, Brave, Vivaldi, Opera.
+- It works with browsers installed from .deb or .rpm packages or the browser maker's site: Firefox from
+  Mozilla, Fedora or Linux Mint, Google Chrome, Microsoft Edge, Brave, Vivaldi, Opera.
 - Ubuntu's own Firefox is a snap, which reaches the app through the desktop's browser portal and may ask
   for permission. If it can't connect, install Firefox from Mozilla's package repository.
 - Browsers installed as Flatpaks, and the Chromium snap, can't start other programs, so the extension can't
   connect from them.
-- The .deb includes the Chrome / Edge / Opera extension folder for Load unpacked (Open extension folder
-  shows it). With the AppImage, unzip the extension's .zip next to it.
+- The .deb and the .rpm include the Chrome / Edge / Opera extension folder for Load unpacked (Open
+  extension folder shows it). With the AppImage, unzip the extension's .zip next to it.
 
 Differences from Windows:
 
@@ -475,8 +483,9 @@ Differences from Windows:
   windows there. Take a screenshot (Print Screen) and use Picture file... instead, or Copied picture (that
   needs wl-clipboard or xclip installed).
 
-GitHub builds both packages after every change pushed to main, on Ubuntu 24.04, once the tests pass (the
-Linux build in .github/workflows). To get them: the repository's Actions tab > Linux build > the latest run >
+GitHub builds the three packages after every change pushed to main, on Ubuntu 24.04, once the tests pass,
+and then installs the .rpm on Fedora and checks that it runs there (the Linux build in .github/workflows).
+To get them: the repository's Actions tab > Linux build > the latest run >
 Artifacts > local-password-vault-linux. GitHub delivers them in a .zip and keeps them for 30 days; after
 unzipping, make the AppImage executable again (chmod +x). The Run workflow button on that page starts a build
 by hand.
@@ -489,9 +498,10 @@ bash build_linux.sh
 ```
 
 It sets up .venv-linux, installs the same pinned libraries as the Windows build, runs the tests, builds the
-app, checks it with the same self-test as the exe, and writes the .deb into this folder. For the AppImage
-too, download appimagetool-x86_64.AppImage from https://github.com/AppImage/appimagetool/releases into
-the tools folder and make it executable (chmod +x) first. To run from source instead:
+app, checks it with the same self-test as the exe, and writes the .deb into this folder, and the .rpm too
+if rpmbuild is installed (sudo apt install rpm). For the AppImage too, download appimagetool-x86_64.AppImage
+from https://github.com/AppImage/appimagetool/releases into the tools folder and make it executable
+(chmod +x) first. To run from source instead:
 
 ```
 python3 -m venv .venv-linux
@@ -652,11 +662,11 @@ keylogger already running on the PC.
 
 ```
 Local Password Vault.exe   built app (from build_exe.bat)
-build_linux.sh             builds the Linux .deb and AppImage
+build_linux.sh             builds the Linux .deb, .rpm and AppImage
 packaging/
   build.py                  builds the exe (--dist DIR builds a test copy elsewhere) or, on Linux, the app
                             folder; then the extension
-  package_linux.py          Linux: the .deb (dpkg-deb) and the AppImage (appimagetool)
+  package_linux.py          Linux: the .deb (dpkg-deb), the .rpm (rpmbuild) and the AppImage (appimagetool)
   build_extension.py        Firefox .zip + completes browser-extension/chrome
   update_public_suffixes.py refreshes the Public Suffix List copies (Windows, extension, Android)
   make_icon.py, make_extension_icons.py   icon generators
