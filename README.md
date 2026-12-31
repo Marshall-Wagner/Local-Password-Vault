@@ -543,8 +543,8 @@ list (pwvault\public_suffixes.txt). packaging\update_public_suffixes.py refreshe
 ## Security design
 
 - No hash of your master password is stored. Argon2id (256 MiB of memory, 4 passes) turns
-  it into a 256-bit key. It takes about 0.15 s on this PC and is very expensive to brute-force
-  on GPUs.
+  it into a 256-bit key. It takes about 0.15 s on a modern desktop PC and is very expensive to
+  brute-force on GPUs.
 - The whole vault is encrypted, including titles, usernames, URLs and notes, not just the
   passwords. It uses AES-256-GCM with a fresh random nonce on every save. The file header,
   which holds the KDF parameters and salt, is authenticated too, so any tampering is detected.
