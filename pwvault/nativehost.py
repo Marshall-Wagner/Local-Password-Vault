@@ -1,6 +1,7 @@
 """Helper for the browser extension ("native messaging host") in Firefox, Chrome and Edge.
 
-The browser starts ``Local Password Vault.exe`` with the extension's ID when the extension connects, and
+The browser starts the app's program (``Local Password Vault.exe``, ``local-password-vault`` on Linux) with
+the extension's ID when the extension connects, and
 the two exchange JSON messages over stdin/stdout (each prefixed with its length as a 4-byte little-endian
 integer). Only the extension named in the host manifest may start it (the browser enforces this); web
 pages can never talk to it.
@@ -8,7 +9,7 @@ pages can never talk to it.
 The helper opens the same vault file as the app, with the master password (or the PIN, once the master
 password has been entered), and answers the extension's requests. Secrets are only sent when the
 extension asks to fill a page the item belongs to (or the user picked the item themselves), and copied
-values go on the Windows clipboard the same way the app copies them (kept out of clipboard history and
+values go on the clipboard the same way the app copies them (marked to be kept out of clipboard history, and
 cleared after the vault's "clear clipboard" delay). The vault locks itself after the vault's auto-lock
 time without requests, and when the browser closes (the helper exits with it).
 """
@@ -87,7 +88,12 @@ def write_message(stream: BinaryIO, message: dict) -> None:
 
 # ------------------------------------------------------------------- clipboard
 class HostClipboard:
-    """Copies on a dedicated thread (the Windows clipboard wants one owner thread) and clears later."""
+    """Copies on a dedicated thread and clears again later.
+
+    Windows: the clipboard wants one owner thread, and what is copied stays there after the program exits.
+    Linux: the clipboard's content belongs to the program that copied it, for as long as it runs, so a hidden
+    Tk window on this thread holds it. The helper runs while the browser keeps the extension connected.
+    """
 
     def __init__(self):
         self._jobs: queue.Queue = queue.Queue()
@@ -95,40 +101,121 @@ class HostClipboard:
         self._thread.start()
 
     def copy(self, text: str, clear_after: int) -> None:
-        self._jobs.put(("copy", text, clear_after))
+        """Raises OSError if the clipboard can't be used."""
+        done: queue.Queue = queue.Queue(maxsize=1)
+        self._jobs.put(("copy", text, clear_after, done))
+        try:
+            error = done.get(timeout=5)
+        except queue.Empty:
+            error = "The clipboard didn't respond."
+        if error:
+            raise OSError(error)
 
     def clear_now(self) -> None:
-        self._jobs.put(("clear", None, 0))
+        self._jobs.put(("clear", None, 0, None))
 
     def stop(self) -> None:
-        self._jobs.put(("stop", None, 0))
+        self._jobs.put(("stop", None, 0, None))
         self._thread.join(timeout=2)
 
     def _run(self) -> None:
-        if sys.platform != "win32":
-            return
+        if sys.platform == "win32":
+            self._run_windows()
+        else:
+            self._run_tk()
+
+    def _run_windows(self) -> None:
         from .clipboard import win_clear, win_sequence, win_set_text
 
         sequence, deadline = None, None
         while True:
             timeout = None if deadline is None else max(0.0, deadline - time.monotonic())
             try:
-                action, text, clear_after = self._jobs.get(timeout=timeout)
+                action, text, clear_after, done = self._jobs.get(timeout=timeout)
             except queue.Empty:
-                action, text, clear_after = "clear", None, 0
+                action, text, clear_after, done = "clear", None, 0, None
             try:
                 if action == "copy":
                     sequence = win_set_text(text)
                     deadline = time.monotonic() + clear_after if clear_after > 0 else None
+                    done.put(None)
                     continue
                 # Clear only if the clipboard still holds what we put there.
                 if sequence is not None and win_sequence() == sequence:
                     win_clear()
-            except OSError:
-                pass
+            except OSError as exc:
+                if done is not None:
+                    done.put(str(exc) or "The clipboard is in use by another program.")
+                    continue
             sequence, deadline = None, None
             if action == "stop":
                 return
+
+    def _run_tk(self) -> None:
+        import hashlib
+        import tkinter as tk
+
+        from .clipboard import tk_copy_secret
+
+        root = None
+        digest, deadline = None, None
+        while True:
+            holding = digest is not None and root is not None and _clipboard_digest(root) == digest
+            if holding:
+                try:
+                    root.update()  # answer programs asking for the clipboard's content (pasting)
+                except tk.TclError:
+                    holding = False
+            if not holding:
+                digest = None
+            timeout = 0.05 if holding else None
+            if deadline is not None:
+                remaining = max(0.0, deadline - time.monotonic())
+                timeout = remaining if timeout is None else min(timeout, remaining)
+            try:
+                action, text, clear_after, done = self._jobs.get(timeout=timeout)
+            except queue.Empty:
+                if deadline is None or time.monotonic() < deadline:
+                    continue
+                action, text, clear_after, done = "clear", None, 0, None
+            if action == "copy":
+                try:
+                    if root is None:
+                        root = tk.Tk()
+                        root.withdraw()
+                    tk_copy_secret(root, text)
+                    root.update()
+                    digest = hashlib.sha256(text.encode("utf-8")).digest()
+                    deadline = time.monotonic() + clear_after if clear_after > 0 else None
+                    done.put(None)
+                except (tk.TclError, RuntimeError):
+                    done.put("Copying needs the desktop's clipboard, which this helper can't reach.")
+                continue
+            # Clear only if the clipboard still holds what we put there.
+            if digest is not None and root is not None and _clipboard_digest(root) == digest:
+                try:
+                    root.clipboard_clear()
+                    root.update()
+                except tk.TclError:
+                    pass
+            digest, deadline = None, None
+            if action == "stop":
+                if root is not None:
+                    try:
+                        root.destroy()
+                    except tk.TclError:
+                        pass
+                return
+
+
+def _clipboard_digest(root) -> bytes | None:
+    """SHA-256 of the clipboard's text (Tk answers locally while the clipboard is still ours)."""
+    import hashlib
+
+    try:
+        return hashlib.sha256(root.clipboard_get().encode("utf-8")).digest()
+    except Exception:  # tk.TclError: empty, or not text
+        return None
 
 
 # --------------------------------------------------------------------- session
@@ -423,7 +510,10 @@ class HostSession:
         seconds = int(self._vault().settings.get("clipboard_clear_seconds", 20) or 0)
         if self.clipboard is None:
             raise HostError("The clipboard isn't available.")
-        self.clipboard.copy(value, seconds)
+        try:
+            self.clipboard.copy(value, seconds)
+        except OSError as exc:
+            raise HostError(f"Couldn't copy: {exc}") from None
         return {"seconds": seconds}
 
     def _do_totp(self, m) -> dict:

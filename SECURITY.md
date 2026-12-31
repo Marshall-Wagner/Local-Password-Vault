@@ -5,13 +5,13 @@
 Please don't report security problems in a public issue. Use the "Report a vulnerability" button on this
 repository's Security tab instead, so the report stays private until a fix is released.
 
-Include the app and version (Windows, Android or the browser extension), the steps to reproduce the problem,
+Include the app and version (Windows, Linux, Android or the browser extension), the steps to reproduce the problem,
 and what an attacker could do with it. You should get an answer within a week. Confirmed problems are fixed
 in a new release as soon as possible, and the report is credited unless you'd rather stay anonymous.
 
 ## Supported versions
 
-Only the latest release gets security fixes. The Windows app, the Android app and the browser extension are
+Only the latest release gets security fixes. The Windows, Linux and Android apps and the browser extension are
 released together.
 
 ## How the app protects your data
@@ -26,8 +26,9 @@ The vault file
 
 No network, no accounts
 
-- The Windows and Android apps make no network connections. The Android app requests no permissions at all,
-  not even internet access.
+- The Windows, Linux and Android apps make no network connections. The Android app requests no permissions at
+  all, not even internet access.
+- On Linux the settings file and the vault file can only be read by your own user account.
 - There are no accounts, no servers, no telemetry and no analytics. Your data stays on your own devices.
 
 Unlocking and while unlocked
@@ -38,6 +39,7 @@ Unlocking and while unlocked
 - The vault locks itself after a period without use.
 - Copied passwords are cleared from the clipboard after a delay. On Windows they're kept out of clipboard
   history and cloud clipboard sync; on Android they're marked as sensitive, so they don't show in previews.
+  On Linux they carry the marker KDE's clipboard history follows to leave passwords out.
 
 Android
 
@@ -73,8 +75,10 @@ Dependencies
 - The PGP .zip export stretches its passphrase with iterated SHA-256, as OpenPGP and Proton Pass do. That is
   faster to guess than Argon2id, so use a long passphrase. The encrypted .json export is the stronger choice
   when you don't need Proton Pass.
-- The Windows program isn't code-signed. Download it only from this repository's Releases page, where
-  GitHub shows each file's SHA-256 checksum.
+- The Windows program isn't code-signed, and the Linux packages aren't signed either. Download them only from
+  this repository's Releases page, where GitHub shows each file's SHA-256 checksum.
+- Linux clipboard managers other than KDE's may still save copied passwords in their history. Linux has no
+  common way to keep a copied value out of every clipboard manager.
 - With the Android option to keep the PIN after a restart turned on, the vault on that phone is only as strong
   as the PIN for someone who has the phone.
 - The project hasn't had an independent security audit.

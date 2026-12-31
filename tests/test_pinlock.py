@@ -8,6 +8,7 @@ from unittest import mock
 from pwvault import appconfig, crypto, pinlock
 from pwvault.models import Entry
 from pwvault.storage import Vault
+from tests.tk_cleanup import destroy_root
 
 FAST_KDF = {"memory_cost": 1024, "iterations": 1, "lanes": 1}
 
@@ -99,7 +100,7 @@ class PinUnlockWindowTests(unittest.TestCase):
         self.app.on_unlocked(vault)
 
     def tearDown(self):
-        self.root.destroy()
+        destroy_root(self.root)
         self.tmp.cleanup()
 
     def test_pin_flow(self):

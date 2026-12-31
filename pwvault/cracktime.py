@@ -26,6 +26,7 @@ from __future__ import annotations
 
 import math
 import re
+import sys
 from dataclasses import dataclass
 
 from .crypto import DEFAULT_KDF_PARAMS
@@ -243,7 +244,8 @@ HASHCAT_MODES = {
     3200: ("bcrypt", 32, 1024),  # bcrypt cost 5 in the benchmark; websites typically use cost 10
 }
 BENCHMARK_COMMAND = ("foreach ($m in 0,1400,10900,3200) { .\\hashcat.exe -b -m $m | "
-                     "Out-File -Append -Encoding utf8 benchmark.txt }")
+                     "Out-File -Append -Encoding utf8 benchmark.txt }") if sys.platform == "win32" else (
+    "for m in 0 1400 10900 3200; do ./hashcat.bin -b -m $m; done >> benchmark.txt")
 _UNITS = {"": 1.0, "k": 1e3, "M": 1e6, "G": 1e9, "T": 1e12, "P": 1e15}
 _MODE_RE = re.compile(r"Hash-?mode:?\s*(\d+)", re.IGNORECASE)
 _ITERATIONS_RE = re.compile(r"[\[(]Iterations:\s*(\d+)[\])]", re.IGNORECASE)

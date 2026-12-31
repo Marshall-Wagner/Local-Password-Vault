@@ -2,7 +2,7 @@
 # security fixes. (Security alerts also need "Dependabot alerts" switched on in the repository's settings.)
 version: 2
 updates:
-  # Windows app: requirements.txt and requirements-build.txt
+  # Windows and Linux apps: requirements.txt and requirements-build.txt
   - package-ecosystem: "pip"
     directory: "/"
     schedule:
@@ -18,4 +18,13 @@ updates:
       interval: "weekly"
     groups:
       android:
+        patterns: ["*"]
+
+  # The GitHub build (.github/workflows): the actions it uses, pinned to exact commits
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    groups:
+      actions:
         patterns: ["*"]

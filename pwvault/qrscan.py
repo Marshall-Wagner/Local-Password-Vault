@@ -10,6 +10,7 @@ Same rules as the Android app (ui/TotpUi.kt interpretQr): only real 2FA setup co
 from __future__ import annotations
 
 import os
+import sys
 from dataclasses import dataclass
 
 from . import totp
@@ -88,8 +89,11 @@ def from_screen() -> ScannedKey:
 
     try:
         image = ImageGrab.grab(all_screens=True)
-    except OSError as exc:
-        raise QrScanError(f"Couldn't look at the screen: {exc}") from None
+    except (OSError, NotImplementedError) as exc:
+        hint = "" if sys.platform == "win32" else (
+            " On Wayland desktops apps can't look at the screen: take a screenshot (Print Screen) and use "
+            "'Picture file...' (screenshots are saved in Pictures/Screenshots) or 'Copied picture' instead.")
+        raise QrScanError(f"Couldn't look at the screen: {exc}.{hint}") from None
     try:
         texts = _decode(image)
     finally:
@@ -104,23 +108,31 @@ def from_screen() -> ScannedKey:
                           "instead.") from exc
 
 
+#: How to copy a screenshot, for the messages.
+SCREENSHOT_KEYS = "Windows+Shift+S" if sys.platform == "win32" else "Print Screen, then Copy"
+
+
 def from_clipboard() -> ScannedKey:
     """A screenshot (or an image file) that was copied, e.g. with Windows+Shift+S."""
     from PIL import ImageGrab
 
     try:
         content = ImageGrab.grabclipboard()
+    except NotImplementedError:  # Linux: Pillow reads the clipboard with wl-paste (Wayland) or xclip (X11)
+        raise QrScanError("Reading a copied picture needs the wl-clipboard package (Wayland) or xclip (X11): "
+                          "sudo apt install wl-clipboard xclip. Or save the screenshot and use 'Picture "
+                          "file...'.") from None
     except OSError as exc:
         raise QrScanError(f"Couldn't read the clipboard: {exc}") from None
     if isinstance(content, list):  # files copied in Explorer
         images = [p for p in content if os.path.isfile(p)]
         if not images:
             raise QrScanError("The clipboard has no picture. Copy a screenshot of the QR code first "
-                              "(Windows+Shift+S), then try again.")
+                              f"({SCREENSHOT_KEYS}), then try again.")
         return from_file(images[0])
     if content is None:
         raise QrScanError("The clipboard has no picture. Copy a screenshot of the QR code first "
-                          "(Windows+Shift+S), then try again.")
+                          f"({SCREENSHOT_KEYS}), then try again.")
     try:
         texts = _decode(content)
     finally:

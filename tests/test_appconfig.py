@@ -23,9 +23,38 @@ class AppConfigTests(unittest.TestCase):
 
     def test_frozen_default_is_next_to_exe(self):
         exe = self.dir / "Local Password Vault.exe"
-        with mock.patch.object(sys, "frozen", True, create=True), mock.patch.object(sys, "executable", str(exe)):
+        with mock.patch.object(sys, "frozen", True, create=True), mock.patch.object(sys, "executable", str(exe)), \
+                mock.patch.object(appconfig, "IS_WINDOWS", True):
             self.assertTrue(appconfig.is_frozen())
             self.assertEqual(appconfig.default_vault_path(), self.dir.resolve() / "data" / "vault.lpv")
+
+    def test_linux_uses_the_usual_folders_unless_a_portable_data_folder_exists(self):
+        program = self.dir / "app" / "local-password-vault"
+        program.parent.mkdir()
+        environment = {"XDG_DATA_HOME": str(self.dir / "share"), "XDG_CONFIG_HOME": str(self.dir / "conf")}
+        with mock.patch.object(sys, "frozen", True, create=True), mock.patch.object(sys, "executable", str(program)), \
+                mock.patch.object(appconfig, "IS_WINDOWS", False), mock.patch.dict("os.environ", environment):
+            self.assertEqual(appconfig.default_vault_path(), self.dir / "share" / "local-password-vault" / "vault.lpv")
+            self.assertEqual(appconfig.user_data_dir(), self.dir / "conf" / "local-password-vault")
+            (program.parent / "data").mkdir()  # portable, as on Windows
+            self.assertEqual(appconfig.default_vault_path(), program.parent.resolve() / "data" / "vault.lpv")
+            # An AppImage runs from a temporary copy: "next to the program" means next to the .AppImage file.
+            appimage = self.dir / "usb" / "Local-Password-Vault.AppImage"
+            (appimage.parent / "data").mkdir(parents=True)
+            appimage.write_bytes(b"\x7fELF")
+            with mock.patch.dict("os.environ", {"APPIMAGE": str(appimage)}):
+                self.assertEqual(appconfig.app_dir(), appimage.parent.resolve())
+                self.assertEqual(appconfig.default_vault_path(), appimage.parent.resolve() / "data" / "vault.lpv")
+        with mock.patch.object(appconfig, "IS_WINDOWS", False), \
+                mock.patch.dict("os.environ", {"XDG_DATA_HOME": "relative/ignored", "XDG_CONFIG_HOME": ""}):
+            self.assertEqual(appconfig.linux_data_dir(), Path.home() / ".local/share/local-password-vault")
+            self.assertEqual(appconfig.user_data_dir(), Path.home() / ".config/local-password-vault")
+
+    @unittest.skipIf(sys.platform == "win32", "Unix file permissions")
+    def test_config_is_private(self):
+        appconfig.update_config(theme="dark")
+        self.assertEqual(appconfig.CONFIG_PATH.stat().st_mode & 0o777, 0o600)
+        self.assertEqual(appconfig.CONFIG_PATH.parent.stat().st_mode & 0o777, 0o700)
 
     def test_unwritable_exe_folder_falls_back_to_appdata(self):
         with mock.patch.object(appconfig, "_writable", return_value=False):

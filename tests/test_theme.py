@@ -2,9 +2,11 @@ import tkinter as tk
 import unittest
 from tkinter import font as tkfont
 from tkinter import ttk
+from unittest import mock
 
 from pwvault.gui import theme
 from pwvault.gui.widgets import ReadOnlyText, StrengthMeter, TextArea
+from tests.tk_cleanup import destroy_root
 
 
 class ColourMathTests(unittest.TestCase):
@@ -93,6 +95,46 @@ class AppearanceTests(unittest.TestCase):
         self.assertEqual(theme.resolve_palette(theme.Appearance(theme="sepia", accent="#16a34a")).accent, "#16a34a")
 
 
+class LinuxDarkModeTests(unittest.TestCase):
+    def test_reading_the_answers(self):
+        answer = theme.linux_dark_answer
+        self.assertIs(answer("portal", "(<<uint32 1>>,)\n"), True)  # the desktop portal: prefer dark
+        self.assertIs(answer("portal", "(<<uint32 2>>,)"), False)  # prefer light
+        self.assertIsNone(answer("portal", "(<<uint32 0>>,)"))  # no preference: ask the desktop itself
+        self.assertIsNone(answer("portal", "Error: GDBus.Error:org.freedesktop.portal.Error.NotFound"))
+        self.assertIs(answer("gnome", "'prefer-dark'\n"), True)
+        self.assertIs(answer("gnome", "'prefer-light'"), False)
+        self.assertIsNone(answer("gnome", "'default'"))  # GNOME's "no preference": the theme name decides
+        self.assertIs(answer("gtk-theme", "'Yaru-dark'"), True)
+        self.assertIs(answer("gtk-theme", "'Mint-Y-Dark-Aqua'"), True)
+        self.assertIs(answer("gtk-theme", "'Adwaita'"), False)
+        self.assertIsNone(answer("gtk-theme", ""))
+
+    def test_each_desktop_is_asked_in_its_own_terms(self):
+        def schemas(desktop):
+            return [cmd[2] if cmd[0] == "gsettings" else "portal" for cmd, _kind in theme.linux_dark_queries(desktop)]
+
+        gnome = ["portal", "org.gnome.desktop.interface", "org.gnome.desktop.interface"]
+        self.assertEqual(schemas("ubuntu:GNOME"), gnome)
+        self.assertEqual(schemas("Hyprland"), gnome)
+        self.assertEqual(schemas("X-Cinnamon"), ["portal", "org.cinnamon.desktop.interface", *gnome[1:]])
+        self.assertEqual(schemas("MATE"), ["portal", "org.mate.interface", *gnome[1:]])
+
+    def test_the_first_answer_wins(self):
+        def run(command, **_kw):  # the portal has no preference; Cinnamon's theme is a dark one
+            if command[0] == "gsettings":
+                out = {"org.cinnamon.desktop.interface": "'Mint-Y-Dark'"}.get(command[2], "'default'")
+            else:
+                out = "(<<uint32 0>>,)"
+            return mock.Mock(returncode=0, stdout=out)
+
+        with mock.patch("shutil.which", return_value="/usr/bin/x"), mock.patch("subprocess.run", run), \
+                mock.patch.dict("os.environ", {"XDG_CURRENT_DESKTOP": "X-Cinnamon"}):
+            self.assertTrue(theme._linux_prefers_dark())
+        with mock.patch("shutil.which", return_value=None):
+            self.assertFalse(theme._linux_prefers_dark())  # nothing to ask: light
+
+
 class ApplyTests(unittest.TestCase):
     """Apply every theme to a real Tk window with one of each widget type."""
 
@@ -103,7 +145,7 @@ class ApplyTests(unittest.TestCase):
 
     @classmethod
     def tearDownClass(cls):
-        cls.root.destroy()
+        destroy_root(cls.root)
 
     def test_apply_all_themes_live(self):
         root = self.root

@@ -393,12 +393,15 @@ class FakeWinreg:
 
 
 class BrowserSetupTests(unittest.TestCase):
+    """Windows: the registry points to the manifest (a fake registry here, so this runs anywhere)."""
+
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
         self.reg = FakeWinreg()
-        for target, value in ((browser_setup, "_registry"), ):
-            patcher = mock.patch.object(target, value, lambda: self.reg)
+        for target, name, value in ((browser_setup, "_registry", lambda: self.reg),
+                                    (browser_setup, "IS_WINDOWS", True), (browser_setup, "IS_LINUX", False)):
+            patcher = mock.patch.object(target, name, value)
             patcher.start()
             self.addCleanup(patcher.stop)
         patcher = mock.patch.object(browser_setup, "manifest_path",
@@ -469,6 +472,104 @@ class BrowserSetupTests(unittest.TestCase):
         with mock.patch.object(browser_setup, "current_program", lambda: None):
             with self.assertRaises(OSError):
                 browser_setup.install()
+
+
+class LinuxBrowserSetupTests(unittest.TestCase):
+    """Linux: the manifest goes straight into each browser's folder (a temporary home folder here)."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.home = Path(self.tmp.name) / "home"
+        self.home.mkdir()
+        for name, value in (("IS_WINDOWS", False), ("IS_LINUX", True), ("_home", lambda: self.home)):
+            patcher = mock.patch.object(browser_setup, name, value)
+            patcher.start()
+            self.addCleanup(patcher.stop)
+        self.program = Path(self.tmp.name) / "local-password-vault"
+        self.program.write_bytes(b"\x7fELF")
+
+    def _current(self, program):
+        return mock.patch.object(browser_setup, "current_program", lambda: program.resolve())
+
+    def test_firefox(self):
+        with self._current(self.program):
+            self.assertFalse(browser_setup.status()["registered"])
+            manifest = browser_setup.install()
+            self.assertEqual(manifest, self.home / ".mozilla" / "native-messaging-hosts" / "local_password_vault.json")
+            data = json.loads(manifest.read_text(encoding="utf-8"))
+            self.assertEqual(data["allowed_extensions"], [nativehost.EXTENSION_ID])
+            self.assertEqual(Path(data["path"]), self.program.resolve())
+            s = browser_setup.status()
+            self.assertTrue(s["registered"] and s["points_here"] and s["can_register"])
+            self.assertFalse(browser_setup.status("chromium")["registered"])
+            browser_setup.uninstall()
+            self.assertFalse(manifest.exists())
+            self.assertFalse(browser_setup.status()["registered"])
+
+    def test_chrome_family_goes_to_each_browser_that_is_used(self):
+        for profile in (".config/google-chrome", ".config/BraveSoftware/Brave-Browser"):
+            (self.home / profile).mkdir(parents=True)
+        with self._current(self.program):
+            browser_setup.install(browser="chromium")
+        written = sorted(str(p.relative_to(self.home)).replace("\\", "/")
+                         for p in self.home.rglob("local_password_vault.json"))
+        self.assertEqual(written, [".config/BraveSoftware/Brave-Browser/NativeMessagingHosts/local_password_vault.json",
+                                   ".config/google-chrome/NativeMessagingHosts/local_password_vault.json"])
+        for path in written:
+            data = json.loads((self.home / path).read_text(encoding="utf-8"))
+            self.assertEqual(data["allowed_origins"], [f"chrome-extension://{nativehost.CHROME_EXTENSION_ID}/"])
+        self.assertFalse((self.home / ".mozilla").exists())  # Firefox untouched
+        browser_setup.uninstall("chromium")
+        self.assertEqual(list(self.home.rglob("local_password_vault.json")), [])
+
+    def test_with_no_chrome_family_browser_used_yet_chrome_gets_it(self):
+        with self._current(self.program):
+            manifest = browser_setup.install(browser="chromium")
+        self.assertEqual(manifest, self.home / ".config/google-chrome/NativeMessagingHosts/local_password_vault.json")
+
+    def test_moved_program_is_picked_up_and_old_copies_are_replaced(self):
+        old = Path(self.tmp.name) / "old" / "local-password-vault"
+        old.parent.mkdir()
+        old.write_bytes(b"\x7fELF")
+        with self._current(old):
+            browser_setup.install()
+        with self._current(self.program):
+            self.assertFalse(browser_setup.refresh_if_moved())  # the old copy still exists
+            old.unlink()
+            self.assertTrue(browser_setup.refresh_if_moved())
+            self.assertTrue(browser_setup.status()["points_here"])
+        self.assertEqual(len(list(self.home.rglob("local_password_vault.json"))), 1)
+
+    def test_appimage_registers_the_appimage_not_its_temporary_copy(self):
+        appimage = Path(self.tmp.name) / "Local-Password-Vault.AppImage"
+        appimage.write_bytes(b"\x7fELF")
+        with mock.patch.object(appconfig, "is_frozen", lambda: True), \
+                mock.patch.dict("os.environ", {"APPIMAGE": str(appimage)}):
+            self.assertEqual(browser_setup.current_program(), appimage.resolve())
+        with mock.patch.object(appconfig, "is_frozen", lambda: True), mock.patch.dict("os.environ", {"APPIMAGE": ""}):
+            self.assertEqual(browser_setup.current_program(), Path(__import__("sys").executable).resolve())
+
+
+class ClipboardErrorTests(unittest.TestCase):
+    def test_a_copy_that_fails_tells_the_extension_why(self):
+        class BrokenClipboard:
+            def copy(self, text, clear_after):
+                raise OSError("no display")
+
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        path = Path(tmp.name) / "v.lpv"
+        vault = Vault.create(path, MASTER, kdf_params=FAST_KDF)
+        vault.add_entry(Entry(title="Example", password="secret-1", urls=["https://example.com"]))
+        vault.lock()
+        with mock.patch.object(appconfig, "CONFIG_PATH", Path(tmp.name) / "config.json"):
+            session = nativehost.HostSession(path, clipboard=BrokenClipboard())
+            self.assertTrue(session.handle({"id": 1, "action": "unlock", "password": MASTER})["ok"])
+            reply = session.handle({"id": 2, "action": "copy_text", "text": "secret-1"})
+            session.close()
+        self.assertFalse(reply["ok"])
+        self.assertIn("no display", reply["error"])
 
 
 if __name__ == "__main__":

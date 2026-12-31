@@ -1,9 +1,9 @@
 {
   "manifest_version": 2,
   "name": "Local Password Vault",
-  "version": "1.13.0",
+  "version": "1.13.1",
   "description": "Fill logins and 2FA codes from Local Password Vault, the offline password manager. Talks only to the Local Password Vault app on this computer.",
-  "author": "Local Password Vault",
+  "author": "Marshall Wagner",
   "browser_specific_settings": {
     "gecko": {
       "id": "local-password-vault@lpv-extension",

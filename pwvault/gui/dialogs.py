@@ -10,7 +10,7 @@ from tkinter import ttk
 from typing import TYPE_CHECKING, Callable
 from urllib.parse import urlparse
 
-from .. import cracktime, crypto, entropy, pinlock, totp
+from .. import appconfig, cracktime, crypto, entropy, pinlock, totp
 from ..generator import (DEFAULT_SYMBOLS, MAX_LENGTH, MIN_LENGTH, GeneratorOptions, generate_password,
                          generator_entropy_bits)
 from ..importers import ImportResult
@@ -208,7 +208,7 @@ class EntryDialog(Dialog):
         self.configure(cursor="watch")
         try:
             self.update()
-            time.sleep(0.35)  # let Windows redraw what's underneath
+            time.sleep(0.35)  # let the system redraw what's underneath
             return qrscan.from_screen()
         finally:
             for window, alpha in previous:
@@ -547,8 +547,8 @@ class ExportDialog(Dialog):
         encrypted = ttk.Labelframe(b, text=f"Encrypted export ({items})", padding=10)
         encrypted.grid(row=0, column=0, sticky="ew")
         ttk.Label(encrypted, wraplength=wrap, justify="left", style="Muted.TLabel", text=(
-            "Protected by a passphrase you choose. Both files can also be imported back into this app on Windows "
-            "or Android - keep one somewhere safe as a backup.")).grid(row=0, column=0, sticky="w")
+            "Protected by a passphrase you choose. Both files can also be imported back into this app on Windows, "
+            "Linux or Android - keep one somewhere safe as a backup.")).grid(row=0, column=0, sticky="w")
         ttk.Label(encrypted, wraplength=wrap, justify="left", style="Muted.TLabel", text=(
             "Encrypted .json (for Bitwarden): Bitwarden's password-protected export. Keeps folders, notes, extra "
             "fields, 2FA keys and password history.\n"
@@ -570,7 +570,7 @@ class ExportDialog(Dialog):
         ttk.Label(plain, wraplength=wrap, justify="left", style="Muted.TLabel", text=(
             "CSV: name, url, username, email, password, note, totp, folder, type - most password managers can import "
             "it. JSON: everything, including extra fields and password history. Both can be imported back into this "
-            "app on Windows or Android. You'll be asked for your master password first.")).grid(
+            "app on Windows, Linux or Android. You'll be asked for your master password first.")).grid(
             row=1, column=0, sticky="w", pady=(6, 0))
         buttons = ttk.Frame(plain)
         buttons.grid(row=2, column=0, sticky="w", pady=(8, 0))
@@ -1238,12 +1238,17 @@ class BenchmarkDialog(Dialog):
 
         ttk.Label(b, text="Measure how fast your graphics card can test passwords", style="Title.TLabel").grid(
             row=0, column=0, columnspan=3, sticky="w")
-        steps = ("1.  Download hashcat from hashcat.net (official site) and extract it - it is a .7z archive, "
-                 "so use 7-Zip.\n"
-                 "2.  Open the extracted folder, then Shift + right-click inside it and choose "
-                 "'Open PowerShell window here' (or 'Open in Terminal').\n"
-                 "3.  Run this command. It only measures speed (benchmark mode, nothing is cracked), runs your "
-                 "GPU at full load for a few minutes, and writes the results to benchmark.txt:")
+        if appconfig.IS_WINDOWS:
+            get_it = ("1.  Download hashcat from hashcat.net (official site) and extract it - it is a .7z archive, "
+                      "so use 7-Zip.\n"
+                      "2.  Open the extracted folder, then Shift + right-click inside it and choose "
+                      "'Open PowerShell window here' (or 'Open in Terminal').\n")
+        else:
+            get_it = ("1.  Download hashcat from hashcat.net (official site) and extract it (a .7z archive: "
+                      "sudo apt install 7zip, then 7z x hashcat-*.7z). Your graphics card's driver must be installed.\n"
+                      "2.  Right-click inside the extracted folder and choose 'Open in Terminal'.\n")
+        steps = get_it + ("3.  Run this command. It only measures speed (benchmark mode, nothing is cracked), runs "
+                          "your GPU at full load for a few minutes, and writes the results to benchmark.txt:")
         ttk.Label(b, text=steps, justify="left", wraplength=660).grid(
             row=1, column=0, columnspan=3, sticky="w", pady=(6, 6))
         self.command = tk.StringVar(value=cracktime.BENCHMARK_COMMAND)
@@ -1273,7 +1278,8 @@ class BenchmarkDialog(Dialog):
     def _copy_command(self) -> None:
         self.app.root.clipboard_clear()
         self.app.root.clipboard_append(self.command.get())
-        self.preview.configure(text="Command copied. Paste it into PowerShell in the hashcat folder.",
+        shell = "PowerShell" if appconfig.IS_WINDOWS else "the terminal"
+        self.preview.configure(text=f"Command copied. Paste it into {shell} in the hashcat folder.",
                                style="Success.TLabel")
 
     def _load(self) -> None:
@@ -1464,8 +1470,8 @@ class BrowserExtensionDialog(Dialog):
         browsers = "Firefox" if self.browser == self.setup.FIREFOX else "Chrome, Edge and Opera"
         if not s["can_register"]:
             self.status.configure(style="Warning.TLabel",
-                                  text=f"Run Local Password Vault.exe to connect {browsers} (a browser can't start the "
-                                       "app when it runs from the source code).")
+                                  text=f"Run the built app ({appconfig.PROGRAM_NAME}) to connect {browsers} (a browser "
+                                       "can't start the app when it runs from the source code).")
             self.connect_button.state(["disabled"])
         elif s["registered"] and s["points_here"]:
             self.status.configure(style="Success.TLabel",
@@ -1477,9 +1483,11 @@ class BrowserExtensionDialog(Dialog):
                                        "this one instead.")
             self.connect_button.configure(text="Connect")
         else:
+            where = ("a small entry for your Windows user" if appconfig.IS_WINDOWS
+                     else "a small file to the browser's folder in your home folder")
             self.status.configure(style="Muted.TLabel",
-                                  text=f"Not connected yet. This adds a small entry for your Windows user so {browsers} "
-                                       "can start this app for the extension (no administrator rights needed).")
+                                  text=f"Not connected yet. This adds {where} so {browsers} can start this app for the "
+                                       "extension (no administrator rights needed).")
             self.connect_button.configure(text="Connect")
         self.disconnect_button.state(["!disabled"] if s["registered"] else ["disabled"])
 
@@ -1499,11 +1507,13 @@ class BrowserExtensionDialog(Dialog):
         if not folder.is_dir():
             self.app.error(f"{self.name} extension",
                            f"The extension folder wasn't found next to the app:\n{folder}\n\n"
-                           "Keep the 'browser-extension' folder next to Local Password Vault.exe.", parent=self)
+                           f"Keep the 'browser-extension' folder next to {appconfig.PROGRAM_NAME}, or unzip the "
+                           "extension's .zip from the release somewhere and load that folder.", parent=self)
             return
-        import os
-
-        os.startfile(folder)  # noqa: S606 - opens Explorer on our own folder
+        try:
+            appconfig.open_path(folder)
+        except OSError as exc:
+            self.app.error(f"{self.name} extension", f"Couldn't open the folder:\n{folder}\n\n{exc}", parent=self)
 
 
 class SetPinDialog(Dialog):

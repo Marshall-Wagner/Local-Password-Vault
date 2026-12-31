@@ -1,0 +1,2 @@
+# Shell scripts keep Linux line endings, even in a Windows checkout (e.g. a folder shared with a Linux VM).
+*.sh text eol=lf

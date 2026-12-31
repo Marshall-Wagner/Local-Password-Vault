@@ -177,7 +177,8 @@ PALETTES: dict[str, Palette] = {p.key: p for p in (
             fair="#ffe066", success="#69f0ae", strong="#33ff88", select_strength=1.0),
 )}
 
-THEME_CHOICES = {"system": "Follow Windows", **{k: p.label for k, p in PALETTES.items()}}
+THEME_CHOICES = {"system": "Follow Windows" if sys.platform == "win32" else "Follow system",
+                 **{k: p.label for k, p in PALETTES.items()}}
 ACCENT_PRESETS = (("Blue", "#2563eb"), ("Sky", "#0284c7"), ("Teal", "#0d9488"), ("Green", "#16a34a"),
                   ("Purple", "#7c3aed"), ("Pink", "#db2777"), ("Orange", "#ea580c"), ("Red", "#dc2626"))
 BACKGROUND_PRESETS = (("Navy", "#0f172a"), ("Charcoal", "#1e1f22"), ("Black", "#000000"),
@@ -194,11 +195,16 @@ COLUMN_LABELS = {"username": "Username / email", "folder": "Folder", "strength":
                  "modified": "Modified"}
 MIN_FONT_SIZE, MAX_FONT_SIZE = 8, 24
 DEFAULT_UI_SIZE, DEFAULT_MONO_SIZE = 10, 11
-#: Default fonts, best first. The first one installed is used; otherwise Windows' own UI font.
-PREFERRED_UI_FONTS = ("Segoe UI Variable Text",)  # Windows 11's interface font
+#: Default fonts, best first. The first one installed is used; otherwise the system's own UI font.
 #: Cascadia Mono rather than Cascadia Code: the "Code" variant has ligatures that can merge
 #: characters like "!=" or "->" into one symbol - bad for reading passwords.
-PREFERRED_MONO_FONTS = ("Cascadia Mono", "Consolas")
+if sys.platform == "win32":
+    PREFERRED_UI_FONTS = ("Segoe UI Variable Text",)  # Windows 11's interface font
+    PREFERRED_MONO_FONTS = ("Cascadia Mono", "Consolas")
+else:  # Ubuntu's fonts (Ubuntu Sans from 24.04), then those of other Linux desktops
+    PREFERRED_UI_FONTS = ("Ubuntu Sans", "Ubuntu", "Noto Sans", "Cantarell", "DejaVu Sans")
+    PREFERRED_MONO_FONTS = ("Ubuntu Sans Mono", "Ubuntu Mono", "Noto Sans Mono", "DejaVu Sans Mono",
+                            "Liberation Mono")
 
 
 # ================================================================ preferences
@@ -210,9 +216,9 @@ class Appearance:
     theme: str = DEFAULT_THEME
     accent: str = ""  # "" = the theme's own accent
     background: str = ""  # "" = the theme's own background
-    ui_font: str = ""  # "" = default (Segoe UI Variable Text, else Segoe UI)
+    ui_font: str = ""  # "" = default (the first of PREFERRED_UI_FONTS installed, else the system's)
     ui_size: int = DEFAULT_UI_SIZE
-    mono_font: str = ""  # "" = default (Cascadia Mono, else Consolas)
+    mono_font: str = ""  # "" = default (the first of PREFERRED_MONO_FONTS installed)
     mono_size: int = DEFAULT_MONO_SIZE
     density: str = "normal"
     columns: list[str] = field(default_factory=lambda: list(OPTIONAL_COLUMNS))
@@ -252,24 +258,78 @@ class Appearance:
         return a
 
 
-def windows_prefers_dark() -> bool:
-    """Is Windows set to dark mode for apps?"""
-    if sys.platform != "win32":
-        return False
-    try:
-        import winreg
+def system_prefers_dark() -> bool:
+    """Is the system set to dark mode for apps? (Windows: Settings > Personalization > Colours;
+    Linux: the desktop's dark style, e.g. Ubuntu's Settings > Appearance.)"""
+    if sys.platform == "win32":
+        try:
+            import winreg
 
-        with winreg.OpenKey(winreg.HKEY_CURRENT_USER,
-                            r"Software\Microsoft\Windows\CurrentVersion\Themes\Personalize") as key:
-            return winreg.QueryValueEx(key, "AppsUseLightTheme")[0] == 0
-    except OSError:
-        return False
+            with winreg.OpenKey(winreg.HKEY_CURRENT_USER,
+                                r"Software\Microsoft\Windows\CurrentVersion\Themes\Personalize") as key:
+                return winreg.QueryValueEx(key, "AppsUseLightTheme")[0] == 0
+        except OSError:
+            return False
+    return _linux_prefers_dark()
+
+
+_PORTAL_QUERY = (["gdbus", "call", "--session", "--timeout", "1", "--dest", "org.freedesktop.portal.Desktop",
+                  "--object-path", "/org/freedesktop/portal/desktop", "--method",
+                  "org.freedesktop.portal.Settings.Read", "org.freedesktop.appearance", "color-scheme"], "portal")
+
+
+def _gtk_theme_query(schema: str) -> tuple[list[str], str]:
+    return ["gsettings", "get", schema, "gtk-theme"], "gtk-theme"
+
+
+def linux_dark_queries(desktop: str) -> list[tuple[list[str], str]]:
+    """What to ask, best first, for the desktop named in XDG_CURRENT_DESKTOP (e.g. "ubuntu:GNOME",
+    "X-Cinnamon", "MATE"): the desktop portal's colour scheme (GNOME, KDE, recent Cinnamon), then the
+    desktop's own settings - Cinnamon and MATE only have a theme name, like "Mint-Y-Dark"."""
+    desktop = desktop.lower()
+    queries = [_PORTAL_QUERY]
+    if "cinnamon" in desktop:
+        queries.append(_gtk_theme_query("org.cinnamon.desktop.interface"))
+    elif "mate" in desktop:
+        queries.append(_gtk_theme_query("org.mate.interface"))
+    queries += [(["gsettings", "get", "org.gnome.desktop.interface", "color-scheme"], "gnome"),
+                _gtk_theme_query("org.gnome.desktop.interface")]
+    return queries
+
+
+def linux_dark_answer(kind: str, output: str) -> bool | None:
+    """Read one query's output: True/False, or None when it doesn't say."""
+    output = output.strip().lower()
+    if kind == "portal":  # e.g. "(<<uint32 1>>,)": 1 = prefer dark, 2 = prefer light, 0 = no preference
+        match = re.search(r"uint32\s+(\d)", output)
+        return {"1": True, "2": False}.get(match.group(1)) if match else None
+    if kind == "gnome":  # 'prefer-dark', 'prefer-light' or 'default' (no preference: ask the theme name)
+        return True if "prefer-dark" in output else False if "prefer-light" in output else None
+    return "dark" in output if output else None  # a theme name like 'Yaru-dark' or 'Mint-Y-Dark-Aqua'
+
+
+def _linux_prefers_dark() -> bool:
+    import os
+    import shutil
+    import subprocess
+
+    for command, kind in linux_dark_queries(os.environ.get("XDG_CURRENT_DESKTOP", "")):
+        if shutil.which(command[0]) is None:
+            continue
+        try:
+            result = subprocess.run(command, capture_output=True, text=True, timeout=2)
+        except (OSError, subprocess.SubprocessError):
+            continue
+        answer = linux_dark_answer(kind, result.stdout) if result.returncode == 0 else None
+        if answer is not None:
+            return answer
+    return False
 
 
 def resolve_palette(appearance: Appearance) -> Palette:
     key = appearance.theme
     if key == "system":
-        key = "dark" if windows_prefers_dark() else "light"
+        key = "dark" if system_prefers_dark() else "light"
     palette = PALETTES.get(key, PALETTES["light"])
     if valid_color(appearance.background):
         palette = with_background(palette, appearance.background)
@@ -332,7 +392,8 @@ def monospace_families(root: tk.Misc) -> list[str]:
 
 
 def default_ui_family(root: tk.Misc) -> str:
-    """Segoe UI Variable Text if installed (Windows 11), else Windows' own UI font (Segoe UI)."""
+    """The first of PREFERRED_UI_FONTS installed (Segoe UI Variable Text on Windows 11, Ubuntu Sans on
+    Ubuntu), else the system's own UI font (Segoe UI on Windows)."""
     if "ui" not in _DEFAULT_FAMILIES:
         families = set(font_families(root))
         system = tkfont.nametofont("TkDefaultFont", root=root).actual("family")  # read before we change it
@@ -341,7 +402,7 @@ def default_ui_family(root: tk.Misc) -> str:
 
 
 def default_mono_family(root: tk.Misc) -> str:
-    """Cascadia Mono if installed, else Consolas, else Tk's fixed-width font."""
+    """The first of PREFERRED_MONO_FONTS installed, else Tk's fixed-width font."""
     if "mono" not in _DEFAULT_FAMILIES:
         families = set(font_families(root))
         preferred = next((f for f in PREFERRED_MONO_FONTS if f in families), None)
@@ -541,6 +602,28 @@ def _draw_checkbox(image: tk.PhotoImage, size: int, gap: int, p: Palette, outer:
         rows.append("{" + " ".join(row) + "}")
     image.blank()
     image.configure(width=size + gap, height=size)  # the transparent strip spaces the label
+    image.put(" ".join(rows), to=(0, 0))
+
+
+def draw_strokes(image: tk.PhotoImage, width: int, height: int, strokes: list[list[tuple[float, float]]],
+                 half_width: float, background: str, color: str) -> None:
+    """Anti-aliased lines (each stroke is a list of points) on a solid background, drawn pixel by pixel."""
+    samples = 3
+    segments = [(a, b) for stroke in strokes for a, b in zip(stroke, stroke[1:])]
+    rows = []
+    for y in range(height):
+        row = []
+        for x in range(width):
+            hits = 0
+            for sy in range(samples):
+                for sx in range(samples):
+                    px, py = x + (sx + 0.5) / samples, y + (sy + 0.5) / samples
+                    if any(_segment_distance(px, py, *a, *b) <= half_width for a, b in segments):
+                        hits += 1
+            row.append(mix(background, color, hits / (samples * samples)))
+        rows.append("{" + " ".join(row) + "}")
+    image.blank()
+    image.configure(width=width, height=height)
     image.put(" ".join(rows), to=(0, 0))
 
 

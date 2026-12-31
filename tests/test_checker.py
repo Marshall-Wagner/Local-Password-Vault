@@ -6,6 +6,7 @@ from pathlib import Path
 from unittest import mock
 
 from pwvault import appconfig, cracktime, entropy
+from tests.tk_cleanup import destroy_root
 
 
 class CheckerLogicTests(unittest.TestCase):
@@ -77,7 +78,7 @@ class CheckerWindowTests(unittest.TestCase):
         self.app = VaultApp(self.root, self.vault_path)
 
     def tearDown(self):
-        self.root.destroy()
+        destroy_root(self.root)
         self.tmp.cleanup()
 
     def test_checker_without_vault(self):

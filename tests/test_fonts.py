@@ -12,6 +12,7 @@ from pwvault import appconfig
 from pwvault.importers import ImportResult
 from pwvault.models import CustomField, Entry
 from pwvault.storage import Vault
+from tests.tk_cleanup import destroy_root
 
 FAST_KDF = {"memory_cost": 1024, "iterations": 1, "lanes": 1}
 
@@ -75,7 +76,7 @@ class FontConsistencyTests(unittest.TestCase):
         self.app = VaultApp(self.root, Path(self.tmp.name) / "v.lpv")
 
     def tearDown(self):
-        self.root.destroy()
+        destroy_root(self.root)
         self.tmp.cleanup()
 
     def _open_everything(self):
@@ -131,8 +132,11 @@ class FontConsistencyTests(unittest.TestCase):
         self._check_all(ui, mono)
         # Switching fonts updates every widget in every open window.
         families = set(theme.font_families(self.root))
-        new_ui = next(f for f in ("Arial", "Tahoma", "Verdana") if f in families)
-        new_mono = next(f for f in ("Courier New", "Lucida Console", "Consolas") if f in families and f != mono)
+        # Windows' fonts, then Linux's (DejaVu comes with Ubuntu and most other Linux systems).
+        new_ui = next(f for f in ("Arial", "Tahoma", "Verdana", "DejaVu Sans", "Liberation Sans", "Noto Sans",
+                                  "DejaVu Serif") if f in families and f != ui)
+        new_mono = next(f for f in ("Courier New", "Lucida Console", "Consolas", "DejaVu Sans Mono",
+                                    "Liberation Mono", "Noto Sans Mono", "Ubuntu Mono") if f in families and f != mono)
         changed = self.app.appearance.copy()
         changed.ui_font, changed.mono_font = new_ui, new_mono
         self.app.apply_appearance(changed, persist=False)

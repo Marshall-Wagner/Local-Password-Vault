@@ -40,6 +40,10 @@ def draw() -> Image.Image:
 
 if __name__ == "__main__":
     OUT.parent.mkdir(parents=True, exist_ok=True)
-    draw().save(OUT, sizes=[(16, 16), (20, 20), (24, 24), (32, 32), (40, 40), (48, 48), (64, 64),
-                            (128, 128), (256, 256)])
+    icon = draw()
+    icon.save(OUT, sizes=[(16, 16), (20, 20), (24, 24), (32, 32), (40, 40), (48, 48), (64, 64),
+                          (128, 128), (256, 256)])
     print("wrote", OUT)
+    png = OUT.with_suffix(".png")  # Linux: window icon and the app menu's icon
+    icon.resize((256, 256), Image.LANCZOS).save(png)
+    print("wrote", png)

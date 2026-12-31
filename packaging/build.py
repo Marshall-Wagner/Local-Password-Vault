@@ -1,8 +1,10 @@
-"""Build "Local Password Vault.exe" (a single, self-contained Windows executable).
+"""Build the app for the system this runs on.
 
-Run it through build_exe.bat, which sets up the environment and runs the
-tests first. The finished .exe is written to the project folder, next to the
-data\\ folder, so it opens the same vault as the source version.
+* Windows: "Local Password Vault.exe", a single, self-contained executable. Run it through build_exe.bat,
+  which sets up the environment and runs the tests first. The finished .exe is written to the project folder,
+  next to the data\\ folder, so it opens the same vault as the source version.
+* Linux: a .deb and an AppImage in the project folder (see package_linux.py). Run it through build_linux.sh,
+  which does the same setup and tests first.
 """
 
 from __future__ import annotations
@@ -37,6 +39,7 @@ def write_version_file() -> Path:
       StringStruct('FileDescription', '{APP_NAME}'),
       StringStruct('FileVersion', '{__version__}'),
       StringStruct('InternalName', '{APP_NAME}'),
+      StringStruct('LegalCopyright', 'Copyright (c) 2026 Marshall Wagner'),
       StringStruct('OriginalFilename', '{APP_NAME}.exe'),
       StringStruct('ProductName', '{APP_NAME}'),
       StringStruct('ProductVersion', '{__version__}')])]),
@@ -50,6 +53,56 @@ def write_version_file() -> Path:
 
 
 def main() -> int:
+    if sys.platform == "win32":
+        return build_windows()
+    if sys.platform.startswith("linux"):
+        return build_linux()
+    print("Builds are made on Windows (the .exe) or Linux (the .deb and the AppImage).")
+    return 1
+
+
+def build_linux() -> int:
+    """The app as a folder (build/linux/local-password-vault), then the .deb and the AppImage made from it.
+
+    A folder rather than one self-extracting file: it starts faster (it isn't unpacked into /tmp at every
+    start), which matters most for the browser extension's helper, and an AppImage is already one file.
+    """
+    import PyInstaller.__main__
+
+    from package_linux import LINUX_DIST, LINUX_NAME, main as package_linux
+
+    BUILD.mkdir(exist_ok=True)
+    shutil.rmtree(LINUX_DIST, ignore_errors=True)
+    PyInstaller.__main__.run([
+        str(ENTRY),
+        "--name", LINUX_NAME,
+        "--onedir",
+        "--noconfirm",
+        "--clean",
+        "--add-data", f"{ICON.with_suffix('.png')}{os.pathsep}pwvault/gui/assets",  # window icon at runtime
+        "--add-data", f"{SUFFIXES}{os.pathsep}pwvault",  # Public Suffix List for matching logins to websites
+        "--distpath", str(LINUX_DIST),
+        "--workpath", str(BUILD / "work"),
+        "--specpath", str(BUILD),
+    ])
+    shutil.rmtree(BUILD / "work", ignore_errors=True)
+    program = LINUX_DIST / LINUX_NAME / LINUX_NAME
+    print(f"\nBuilt: {program.parent}")
+
+    print("Self-test of the built program ...", end=" ", flush=True)
+    code = subprocess.run([str(program), "--self-test"], timeout=120).returncode
+    if code != 0:
+        print(f"FAILED (exit code {code})")
+        return 1
+    print("passed")
+
+    from build_extension import main as build_extension
+
+    build_extension()  # also completes browser-extension/chrome, which the .deb includes
+    return package_linux(program.parent)
+
+
+def build_windows() -> int:
     """``--dist DIR`` builds into another folder (e.g. to test while the real exe is running)."""
     import PyInstaller.__main__
 

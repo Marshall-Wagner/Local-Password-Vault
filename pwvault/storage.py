@@ -74,7 +74,8 @@ def _atomic_write(path: Path, data: bytes) -> Stamp:
     The previous version is kept as ``<name>.bak``. The temp file has a unique name, so two programs
     can never write into the same one.
     """
-    path.parent.mkdir(parents=True, exist_ok=True)
+    path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)  # a new folder is private on Linux
+    # mkstemp makes the file readable only by you (on Linux); the rename keeps that, and so does the .bak copy.
     fd, tmp_name = tempfile.mkstemp(dir=path.parent, prefix=path.name + ".", suffix=".tmp")
     tmp = Path(tmp_name)
     try:

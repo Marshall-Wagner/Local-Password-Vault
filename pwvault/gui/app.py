@@ -5,6 +5,7 @@ from __future__ import annotations
 import copy
 import os
 import re
+import sys
 import threading
 import time
 import tkinter as tk
@@ -25,10 +26,12 @@ from .dialogs import (ENCRYPTED_EXPORTS, AppearanceDialog, BrowserExtensionDialo
                       CrackTimeDialog, EntryDialog, ExportDialog, ExportPassphraseDialog, GeneratorDialog,
                       ImportPreviewDialog, PasswordCheckerDialog, PasswordHistoryDialog, SecretPrompt,
                       SecurityReportWindow, SettingsDialog, master_password_problem)
+from .menus import Menu, MenuBar
 from .widgets import MASK, PasswordField, ReadOnlyText, StrengthMeter, fmt_time
 
 ALL_FOLDERS = "All folders"
 ICON_PATH = Path(__file__).resolve().parent / "assets" / "vault.ico"
+ICON_PNG_PATH = ICON_PATH.with_suffix(".png")  # Linux: Tk can't use .ico files there
 IMPORT_FILETYPES = [
     ("Password exports & archives", "*.zip *.json *.csv *.pgp *.gpg *.tar *.tgz *.gz *.bz2 *.xz *.txt"),
     ("Encrypted .json (for Bitwarden)", "*.json"),
@@ -60,11 +63,15 @@ class VaultApp:
         root.title(APP_NAME)
         root.geometry("1180x700")
         root.minsize(900, 540)
-        if ICON_PATH.is_file():
-            try:
+        self._icon = None
+        try:
+            if sys.platform == "win32" and ICON_PATH.is_file():
                 root.iconbitmap(default=str(ICON_PATH))  # also used by every dialog
-            except tk.TclError:
-                pass
+            elif sys.platform != "win32" and ICON_PNG_PATH.is_file():
+                self._icon = tk.PhotoImage(master=root, file=str(ICON_PNG_PATH))
+                root.iconphoto(True, self._icon)  # True: every dialog too
+        except tk.TclError:
+            pass
         self.appearance = theme.Appearance.from_dict(appconfig.load_section("appearance"))
         theme.apply(root, self.appearance)
         cracktime.set_custom_hardware(appconfig.load_config().get("custom_hardware"))
@@ -135,7 +142,7 @@ class VaultApp:
 
     def _save_window(self) -> None:
         try:
-            zoomed = self.root.state() == "zoomed"
+            zoomed = is_zoomed(self.root)
             data = appconfig.load_section("window")
             if not zoomed:
                 data["geometry"] = self.root.wm_geometry()
@@ -259,9 +266,9 @@ class VaultApp:
                     self.lock(f"Locked automatically after {minutes} minute(s) of inactivity.")
             if self.unlocked and self._ticks % 2 == 0 and self._native_dialogs == 0:
                 self._pick_up_outside_changes()
-            # "Follow Windows": pick up light/dark changes made in Windows Settings.
+            # "Follow Windows" / "Follow system": pick up light/dark changes made in the system's settings.
             if self._ticks % 3 == 0 and self.appearance.theme == "system":
-                if theme.windows_prefers_dark() != theme.palette().dark:
+                if theme.system_prefers_dark() != theme.palette().dark:
                     theme.apply(self.root, self.appearance)
         finally:
             self.root.after(1000, self._tick)
@@ -583,33 +590,6 @@ class PinUnlockFrame(ttk.Frame):
         self.app.on_unlocked(vault, arm_pin=False)
 
 
-# ================================================================== menu bar
-class MenuBar(ttk.Frame):
-    """A themeable menu bar (the native Windows one can't be recoloured for dark mode)."""
-
-    def __init__(self, master):
-        super().__init__(master, style="Menubar.TFrame")
-        self._menus: dict[str, tuple[ttk.Menubutton, tk.Menu]] = {}
-
-    def add(self, label: str) -> tk.Menu:
-        button = ttk.Menubutton(self, text=label, style="Menubar.TMenubutton", underline=0)
-        menu = tk.Menu(button, tearoff=False)
-        theme.style_menu(menu)
-        button.configure(menu=menu)
-        button.pack(side="left")
-        self._menus[label] = (button, menu)
-        return menu
-
-    def submenu(self, parent: tk.Menu) -> tk.Menu:
-        menu = tk.Menu(parent, tearoff=False)
-        theme.style_menu(menu)
-        return menu
-
-    def post(self, label: str) -> None:
-        button, menu = self._menus[label]
-        menu.tk_popup(button.winfo_rootx(), button.winfo_rooty() + button.winfo_height())
-
-
 # ================================================================ main window
 class MainFrame(ttk.Frame):
     COLUMNS = (("title", "Title", 200), ("username", "Username / email", 190), ("folder", "Folder", 120),
@@ -698,8 +678,7 @@ class MainFrame(ttk.Frame):
         tools.add_command(label="Chrome / Edge / Opera extension...",
                           command=lambda: BrowserExtensionDialog(self, self.app, "chromium").show())
 
-        self.context_menu = tk.Menu(self, tearoff=False)
-        theme.style_menu(self.context_menu)
+        self.context_menu = Menu(self)
         self.context_menu.add_command(label="Copy username", command=self.copy_username)
         self.context_menu.add_command(label="Copy password", command=self.copy_password)
         self.context_menu.add_command(label="Copy 2FA code", command=self.copy_totp)
@@ -797,8 +776,13 @@ class MainFrame(ttk.Frame):
                       self.winfo_exists() else None)
         # Alt+F / Alt+I / Alt+V / Alt+T open the menus.
         for label in ("File", "Item", "View", "Tools"):
-            root.bind(f"<Alt-{label[0].lower()}>", lambda _e, l=label: self.menubar.post(l)
-                      if self.app.unlocked and self.winfo_exists() else None)
+            root.bind(f"<Alt-{label[0].lower()}>", lambda _e, l=label: self._open_menu(l))
+
+    def _open_menu(self, label: str) -> str | None:
+        if not (self.app.unlocked and self.winfo_exists()):
+            return None
+        self.menubar.post(label)
+        return "break"  # Windows' own Alt-key handling would otherwise look for a native menu and beep
 
     def _apply_columns(self) -> None:
         shown = self.app.appearance.columns
@@ -901,7 +885,7 @@ class MainFrame(ttk.Frame):
         row = self.tree.identify_row(event.y)
         if row:
             self.tree.selection_set(row)
-            self.context_menu.tk_popup(event.x_root, event.y_root)
+            self.context_menu.popup(event.x_root, event.y_root)
 
     def _selected(self) -> Entry | None:
         if not self.app.unlocked or not self.selected_id:
@@ -1365,7 +1349,7 @@ class MainFrame(ttk.Frame):
         self.flash(f"Exported {len(entries)} item(s) to {path} (encrypted).", 12)
         self.app.info("Export complete",
                       f"Saved {len(entries)} item(s), encrypted with your export passphrase, to:\n{path}\n\n{how} "
-                      "This app imports it too (Import...), on Windows or Android.\n\nForget the passphrase and the "
+                      "This app imports it too (Import...), on Windows, Linux or Android.\n\nForget the passphrase and the "
                       "file can't be opened by anyone - keep it safe.")
 
 
@@ -1389,10 +1373,34 @@ def run(vault_path: Path) -> None:
         browser_setup.refresh_if_moved()
     except Exception:
         pass
-    root = tk.Tk()
+    # The class name links the window to the app's menu entry on Linux (StartupWMClass in its .desktop file).
+    root = tk.Tk(className=WINDOW_CLASS)
     root.withdraw()  # build and theme everything before the window appears
     app = VaultApp(root, vault_path)
     theme.reveal(root)
     if app.start_zoomed:
-        root.state("zoomed")
+        set_zoomed(root)
     root.mainloop()
+
+
+WINDOW_CLASS = "LocalPasswordVault"
+
+
+def is_zoomed(root: tk.Tk) -> bool:
+    """Maximized? (Windows has a "zoomed" window state; on Linux it is a window attribute.)"""
+    try:
+        if sys.platform == "win32":
+            return root.state() == "zoomed"
+        return bool(int(root.attributes("-zoomed")))
+    except (tk.TclError, ValueError):
+        return False
+
+
+def set_zoomed(root: tk.Tk) -> None:
+    try:
+        if sys.platform == "win32":
+            root.state("zoomed")
+        else:
+            root.attributes("-zoomed", True)
+    except tk.TclError:
+        pass

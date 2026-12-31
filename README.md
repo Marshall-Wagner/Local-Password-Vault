@@ -1,10 +1,10 @@
 # Local Password Vault
 
-An offline password manager for Windows and Android. Your passwords are stored in a single
+An offline password manager for Windows, Linux and Android. Your passwords are stored in a single
 encrypted file on your device. Nothing is ever sent over the network.
 
 - Encrypted at rest: AES-256-GCM, with a key derived from your master password using Argon2id.
-  The Windows and Android apps use the same vault file format, so one vault opens on both.
+  The Windows, Linux and Android apps use the same vault file format, so one vault opens on all of them.
 - Password generator: random passwords of 15-64 characters from the OS's secure random source.
 - 2FA codes: works as your authenticator app. Store a site's two-factor key and the app shows the
   current 6-digit code (TOTP), like Google Authenticator or Authy.
@@ -19,8 +19,10 @@ encrypted file on your device. Nothing is ever sent over the network.
   an unencrypted CSV or JSON. See [Export and backup](#export-and-backup).
 - Android extras: autofill in other apps and browsers. See [Android app](#android-app).
 - Browser extension: fill logins and 2FA codes in Firefox, Chrome, Edge or Opera (also Opera GX and
-  Brave) on Windows, and save new ones, straight from the same vault. See
+  Brave) on Windows and Linux, and save new ones, straight from the same vault. See
   [Browser extension](#browser-extension).
+- Linux: a .deb for Ubuntu, Debian and Linux Mint, and an AppImage for most other systems. See
+  [Linux](#linux).
 
 ## Getting started
 
@@ -417,6 +419,86 @@ How it's protected:
 Changing the master password keeps the PIN working. If the master password is changed on another
 device, PIN unlock turns itself off and the app tells you to set the PIN again.
 
+## Linux
+
+The app also runs on Linux: Ubuntu 24.04 or newer, Linux Mint, Debian and most other systems, on GNOME,
+KDE, Cinnamon and MATE, and on Wayland desktops such as Hyprland (through XWayland). It is the same app,
+with the same vault file, so a vault from Windows or Android opens here too.
+
+Installing:
+
+- .deb, for Ubuntu, Debian and Linux Mint. Install it (and later updates) with:
+
+  ```
+  sudo apt install ./local-password-vault-1.13.1-linux-amd64.deb
+  ```
+
+  Then start Local Password Vault from the app menu, or run local-password-vault in a terminal. To remove
+  it: sudo apt remove local-password-vault (your vault stays).
+- AppImage, for most other systems (Arch, Fedora...): one file you make executable and run.
+
+  ```
+  chmod +x local-password-vault-1.13.1-linux-x86_64.AppImage
+  ./local-password-vault-1.13.1-linux-x86_64.AppImage
+  ```
+
+Where the vault is stored on Linux:
+
+- The vault is ~/.local/share/local-password-vault/vault.lpv, and the settings are in
+  ~/.config/local-password-vault/config.json (only you can read that file).
+- For a portable setup, as on Windows, create a folder named data next to the AppImage: the vault then goes
+  there.
+
+The browser extension works the same way as on Windows (Tools > Firefox extension... or Chrome / Edge /
+Opera extension..., then Connect). Connect saves a small file in the browser's folder, for example
+~/.mozilla/native-messaging-hosts for Firefox. Things to know:
+
+- It works with browsers installed from .deb packages or the browser maker's site: Firefox from Mozilla or
+  Linux Mint, Google Chrome, Microsoft Edge, Brave, Vivaldi, Opera.
+- Ubuntu's own Firefox is a snap, which reaches the app through the desktop's browser portal and may ask
+  for permission. If it can't connect, install Firefox from Mozilla's package repository.
+- Browsers installed as Flatpaks, and the Chromium snap, can't start other programs, so the extension can't
+  connect from them.
+- The .deb includes the Chrome / Edge / Opera extension folder for Load unpacked (Open extension folder
+  shows it). With the AppImage, unzip the extension's .zip next to it.
+
+Differences from Windows:
+
+- Copied passwords: Windows keeps them out of the clipboard history (Win+V). On Linux they carry the
+  marker KDE's clipboard history follows, but other clipboard managers may still save them. They are still
+  cleared after the vault's delay.
+- Follow system (theme): follows the desktop's dark style on GNOME, KDE, Cinnamon and MATE. On Hyprland
+  and similar desktops it reads GNOME's setting (gsettings set org.gnome.desktop.interface color-scheme
+  prefer-dark).
+- The title bar keeps the desktop's own colours instead of the app's theme.
+- Reading a 2FA QR code from the screen doesn't work on Wayland desktops, because apps can't see other
+  windows there. Take a screenshot (Print Screen) and use Picture file... instead, or Copied picture (that
+  needs wl-clipboard or xclip installed).
+
+GitHub builds both packages after every change pushed to main, on Ubuntu 24.04, once the tests pass (the
+Linux build in .github/workflows). To get them: the repository's Actions tab > Linux build > the latest run >
+Artifacts > local-password-vault-linux. GitHub delivers them in a .zip and keeps them for 30 days; after
+unzipping, make the AppImage executable again (chmod +x). The Run workflow button on that page starts a build
+by hand.
+
+Building it yourself (on Ubuntu 24.04, so the result runs on 24.04 and everything newer):
+
+```
+sudo apt install python3-venv python3-tk python3-dev binutils
+bash build_linux.sh
+```
+
+It sets up .venv-linux, installs the same pinned libraries as the Windows build, runs the tests, builds the
+app, checks it with the same self-test as the exe, and writes the .deb into this folder. For the AppImage
+too, download appimagetool-x86_64.AppImage from https://github.com/AppImage/appimagetool/releases into
+the tools folder and make it executable (chmod +x) first. To run from source instead:
+
+```
+python3 -m venv .venv-linux
+.venv-linux/bin/pip install -r requirements.txt
+.venv-linux/bin/python -m pwvault
+```
+
 ## Android app
 
 Local Password Vault.apk in this folder is the Android version (Android 8.0 or newer, about 3 MB). It
@@ -570,8 +652,11 @@ keylogger already running on the PC.
 
 ```
 Local Password Vault.exe   built app (from build_exe.bat)
+build_linux.sh             builds the Linux .deb and AppImage
 packaging/
-  build.py                  builds the exe (--dist DIR builds a test copy elsewhere), then the extension
+  build.py                  builds the exe (--dist DIR builds a test copy elsewhere) or, on Linux, the app
+                            folder; then the extension
+  package_linux.py          Linux: the .deb (dpkg-deb) and the AppImage (appimagetool)
   build_extension.py        Firefox .zip + completes browser-extension/chrome
   update_public_suffixes.py refreshes the Public Suffix List copies (Windows, extension, Android)
   make_icon.py, make_extension_icons.py   icon generators
@@ -591,10 +676,12 @@ pwvault/
   qrscan.py      reads 2FA QR codes from the screen, the clipboard or a picture (Pillow + zxing-cpp)
   pinlock.py     quick unlock with a PIN (vault key wrapped with an Argon2id PIN key, in memory)
   nativehost.py  the browser extension's helper (native messaging over stdin/stdout)
-  browser_setup.py  registers that helper with Firefox / Chrome / Edge / Opera (HKCU registry + manifest)
+  browser_setup.py  registers that helper with Firefox / Chrome / Edge / Opera (Windows: HKCU registry +
+                 manifest; Linux: a manifest in each browser's folder)
   sitematch.py   which items belong to a web page (Public Suffix List: public_suffixes.txt)
-  clipboard.py   Windows clipboard with history exclusion + auto-clear
-  gui/           Tkinter interface (theme.py = themes, fonts, accent colours, dark title bars)
+  clipboard.py   clipboard with history exclusion (Windows) or the KDE password marker (Linux) + auto-clear
+  gui/           Tkinter interface (theme.py = themes, fonts, accent colours, dark title bars;
+                 menus.py = the menu bar's and right-click menus, drawn in the theme's colours)
 browser-extension/
   firefox/       the extension's code (background, content script, popup) + Firefox manifest
   chrome/        Chrome / Edge / Opera manifest + service worker; the build copies the code in
@@ -608,7 +695,9 @@ android/         Android app (Kotlin + Jetpack Compose)
   app/src/test/  unit tests, incl. parity tests against fixtures produced by the Python code
 ```
 
-To run the tests, use .venv\Scripts\python.exe -m unittest discover -s tests -t ..
+To run the tests, use .venv\Scripts\python.exe -m unittest discover -s tests -t .. On Linux it's
+.venv-linux/bin/python -m unittest discover -s tests -t . (the tests open windows, so run them in a desktop
+session, or with xvfb-run).
 
 Building the Android app needs Android Studio (for its JDK and the Android SDK). Open the android
 folder in Android Studio and use Build > Generate APKs, or from a terminal in the android folder:

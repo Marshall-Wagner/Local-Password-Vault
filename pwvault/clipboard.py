@@ -1,9 +1,11 @@
 """Clipboard handling for secrets.
 
 On Windows, copied passwords are flagged so they are **excluded from the
-Win+V clipboard history and cloud clipboard sync**, and they are cleared
-automatically after a timeout (only if the clipboard still holds what we put
-there - we never wipe something you copied afterwards).
+Win+V clipboard history and cloud clipboard sync**. On Linux they carry the
+hint KDE's clipboard history (and clipboard managers that follow it) use to
+leave passwords out. Either way they are cleared automatically after a timeout
+(only if the clipboard still holds what we put there - we never wipe something
+you copied afterwards).
 """
 
 from __future__ import annotations
@@ -145,6 +147,16 @@ def _digest(text: str) -> bytes:
     return hashlib.sha256(text.encode("utf-8")).digest()
 
 
+def tk_copy_secret(root: tk.Misc, text: str) -> None:
+    """Copy with Tk (used on Linux): the text, plus the "x-kde-passwordManagerHint: secret" marker."""
+    root.clipboard_clear()
+    root.clipboard_append(text)
+    try:
+        root.clipboard_append("secret", type="x-kde-passwordManagerHint")
+    except tk.TclError:
+        pass
+
+
 class SecureClipboard:
     """Copies secrets and clears them again after ``clear_after`` seconds."""
 
@@ -169,8 +181,7 @@ class SecureClipboard:
             self._job = self.root.after(int(clear_after * 1000), self.clear_if_ours)
 
     def _tk_copy(self, text: str) -> None:
-        self.root.clipboard_clear()
-        self.root.clipboard_append(text)
+        tk_copy_secret(self.root, text)
 
     def _current_text(self) -> str | None:
         try:
