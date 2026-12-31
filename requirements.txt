@@ -8,4 +8,4 @@ pycparser==3.12
 
 # Reading 2FA QR codes from the screen, a copied screenshot or a picture file.
 pillow==13.0.0
-zxing-cpp==3.2.2
+zxing-cpp==3.2.3
