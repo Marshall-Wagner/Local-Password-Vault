@@ -30,7 +30,8 @@ echo "Running tests ..."
 if [ -n "${DISPLAY:-}${WAYLAND_DISPLAY:-}" ]; then
     "$VENV/bin/python" -m unittest discover -s tests -t .
 elif command -v xvfb-run >/dev/null; then
-    xvfb-run -a "$VENV/bin/python" -m unittest discover -s tests -t .  # no desktop (e.g. over SSH)
+    # No desktop (over SSH, or GitHub's build): a virtual screen, sized and coloured like a real one.
+    xvfb-run -a -s "-screen 0 1920x1080x24" "$VENV/bin/python" -m unittest discover -s tests -t .
 else
     echo "The tests open windows: run this in a desktop session, or install xvfb (sudo apt install xvfb)."
     exit 1

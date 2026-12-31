@@ -1,6 +1,7 @@
 import io
 import json
 import math
+import sys
 import tempfile
 import unittest
 import zipfile
@@ -212,8 +213,10 @@ class ExportTests(unittest.TestCase):
         before = {p.name: p.read_bytes() for p in self.dir.iterdir()}
         self.assertIn("vault.lpv.bak", before)
         text = exporters.to_csv(sample_entries())
-        for target in (vault_path, self.dir / "VAULT.LPV", self.dir / "sub" / ".." / "vault.lpv",
-                       self.dir / "vault.lpv.bak"):
+        targets = [vault_path, self.dir / "sub" / ".." / "vault.lpv", self.dir / "vault.lpv.bak"]
+        if sys.platform == "win32":  # the same file there; on Linux VAULT.LPV is a different file
+            targets.append(self.dir / "VAULT.LPV")
+        for target in targets:
             with self.assertRaisesRegex(OSError, "the vault itself", msg=str(target)):
                 exporters.write_text_file(target, text, vault_path=vault_path)
         self.assertEqual({p.name: p.read_bytes() for p in self.dir.iterdir()}, before)  # nothing changed or left behind

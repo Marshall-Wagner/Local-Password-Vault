@@ -1,4 +1,5 @@
 import json
+import sys
 import tempfile
 import tkinter as tk
 import unittest
@@ -63,7 +64,10 @@ class PinLogicTests(unittest.TestCase):
     def test_config_storage_holds_no_plain_pin(self):
         pinlock.save_sealed(self.path, pinlock.seal_pin("2580", bytes(32)))
         self.assertIsNotNone(pinlock.load_sealed(self.path))
-        self.assertIsNotNone(pinlock.load_sealed(str(self.path).upper()))  # Windows paths ignore case
+        if sys.platform == "win32":  # Windows paths ignore case; Linux ones don't
+            self.assertIsNotNone(pinlock.load_sealed(str(self.path).upper()))
+        else:
+            self.assertIsNone(pinlock.load_sealed(str(self.path).upper()))
         self.assertNotIn("2580", appconfig.CONFIG_PATH.read_text(encoding="utf-8"))
         pinlock.forget(self.path)
         self.assertIsNone(pinlock.load_sealed(self.path))

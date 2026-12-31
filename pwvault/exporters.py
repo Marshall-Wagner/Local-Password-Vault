@@ -231,7 +231,7 @@ def to_proton_pgp_zip(entries: Iterable[Entry], passphrase: str) -> bytes:
 # ----------------------------------------------------------------------- writing
 def _same_file(a: Path, b: Path) -> bool:
     try:
-        if a.resolve() == b.resolve():  # Windows paths compare without regard to case
+        if a.resolve() == b.resolve():  # Windows paths compare without regard to case (Linux ones with)
             return True
         return a.exists() and b.exists() and os.path.samefile(a, b)
     except OSError:
